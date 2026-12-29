@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-labelledby="t">
+  <title id="t">Koverta sa pismom i papirni avion</title>
+  <circle cx="260" cy="226" r="180" fill="#e8f0fd"/>
+  <circle cx="430" cy="340" r="26" fill="#fff3cc"/>
+  <!-- pismo -->
+  <rect x="160" y="96" width="200" height="170" rx="10" fill="#ffffff" stroke="#d6e0f2" stroke-width="2"/>
+  <rect x="184" y="124" width="110" height="12" rx="6" fill="#1d6ae5"/>
+  <rect x="184" y="150" width="150" height="9" rx="4.5" fill="#c9d8f5"/>
+  <rect x="184" y="170" width="140" height="9" rx="4.5" fill="#c9d8f5"/>
+  <rect x="184" y="190" width="120" height="9" rx="4.5" fill="#c9d8f5"/>
+  <!-- koverta -->
+  <path d="M120 200l140 96 140-96v150a14 14 0 0 1-14 14H134a14 14 0 0 1-14-14z" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <path d="M120 200l140 96 140-96v150a14 14 0 0 1-14 14H134a14 14 0 0 1-14-14z" fill="#000b50"/>
+  <path d="M120 350l112-86M400 350l-112-86" stroke="#1d6ae5" stroke-width="4" opacity=".6"/>
+  <path d="M120 200l140 96 140-96" fill="none" stroke="#1d6ae5" stroke-width="4"/>
+  <circle cx="260" cy="322" r="18" fill="#ffc729"/>
+  <path d="M260 332s-8-4.5-8-10.5a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 6-8 10.5-8 10.5z" fill="#000b50"/>
+  <!-- papirni avion -->
+  <path d="M392 70l84-24-40 82-14-34z" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <path d="M392 70l84-24-40 82-14-34z" fill="#ffffff"/>
+  <path d="M422 94l54-48-40 48z" fill="#c9d8f5"/>
+  <path d="M388 120q-30 30-70 20" stroke="#1d6ae5" stroke-width="3" stroke-dasharray="6 8" fill="none" stroke-linecap="round"/>
+  <!-- pin -->
+  <path d="M82 170c0-24 18-40 38-40s38 16 38 40c0 28-38 62-38 62s-38-34-38-62z" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <path d="M82 170c0-24 18-40 38-40s38 16 38 40c0 28-38 62-38 62s-38-34-38-62z" fill="#1d6ae5"/>
+  <circle cx="120" cy="168" r="13" fill="#ffffff"/>
+</svg>

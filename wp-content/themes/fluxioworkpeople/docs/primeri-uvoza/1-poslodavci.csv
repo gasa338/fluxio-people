@@ -1,0 +1,7 @@
+﻿naslov;opis;nalog_email;nalog_lozinka;tip_lokala;tip_kuhinje;tip_sanka;dogadjaji;adresa;grad;telefon;email;potvrdjen
+Restoran Lipa;Komšijski restoran sa mediteranskim i ribljim menijem, baštom za 60 gostiju i stalnom ekipom.;lipa@example.test;Test1234!;restoran;Mediteranska · riblja;Vinska karta · domaća rakija;Redovan servis · privatne proslave;Njegoševa 10;Beograd, Vračar;+381 60 000 0101;lipa@example.test;da
+Kafe Bulevar;Kafić u centru sa jutarnjom kafom za poneti i koktelima uveče.;;;Kafić;;Espresso bar · kokteli;Žive svirke vikendom;Bulevar oslobođenja 25;Novi Sad, Centar;+381 60 000 0102;;da
+Bar Ponoć;Noćni koktel bar sa DJ programom četvrtkom, petkom i subotom.;ponoc@example.test;Test1234!;bar;;Koktel bar · craft pivo;Žurke · DJ večeri;Karađorđeva 40;Beograd, Savski venac;+381 60 000 0103;;
+Hotel Zlatni Klas;Gradski hotel sa restoranom, kongresnom salom i doručkom za goste.;;;hotel;Internacionalna · doručak;Lobby bar;Konferencije · poslovne večere;Obrenovićeva 5;Niš, Medijana;+381 60 000 0104;;da
+Sala Bagrem;Sala za proslave do 300 gostiju sa sopstvenom kuhinjom.;;;Sala za proslave;Srpska tradicionalna;Rakija · vino · točeno pivo;Svadbe · krštenja · rođendani;Kralja Petra I 12;Kragujevac;+381 60 000 0105;;
+Picerija Kvadrat;Picerija sa peći na drva i dostavom.;;;restoran;Italijanska · pica iz peći na drva;Točeno pivo;Redovan servis · dostava;Korzo 8;Subotica;+381 60 000 0106;;

@@ -1,0 +1,817 @@
+/*
+ * Smena – izgled po uzoru na "jobi" dizajn (2026-12).
+ *
+ *  1. Serifni font za velike naslove (hero, poziv na akciju)
+ *  2. Javni deo: tamnozeleno zaglavlje, hero sa pretragom, panel filtera (na mobilnom fioka sleva)
+ *  3. Kartice: oglas, radnik, lokal; paginacija
+ *  4. Donja navigacija (mobilni)
+ *  5. Kontrolna tabla: bočni meni, gornja traka, statistike, tabele
+ *
+ * Uvozi se iz src/tailwind.css. Boje su u src/tokeni.css.
+ */
+
+@font-face {
+	font-family: "Vollkorn";
+	src: url("../fonts/vollkorn/Vollkorn-VariableFont_wght.woff2") format("woff2");
+	font-weight: 400 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@layer components {
+	/* ---------------- 1. Naslovi ---------------- */
+	.smena-serif {
+		font-family: var(--font-serif);
+		font-weight: 500;
+		letter-spacing: -0.01em;
+	}
+
+	/* ---------------- 2. Javni deo ---------------- */
+	.smena-btn-lime {
+		@apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-highlight px-6 py-2.5 text-sm leading-5 font-bold text-highlight-foreground no-underline transition-colors hover:bg-highlight-hover;
+	}
+
+	.smena-btn-dark {
+		@apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm leading-5 font-bold text-brand-foreground no-underline transition-colors hover:bg-primary;
+	}
+
+	/* Zaglavlje na tamnoj podlozi */
+	.smena-brandnav {
+		@apply rounded-full px-3 py-2 text-[0.95rem] font-semibold text-white/85 no-underline transition-colors hover:text-white;
+	}
+
+	.smena-brandnav.is-active {
+		@apply text-highlight;
+	}
+
+	/* Padajući meni u zaglavlju (podstavke iz Izgled → Meniji) */
+	.smena-podmeni-link {
+		@apply flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-foreground no-underline hover:bg-secondary;
+	}
+
+	.smena-podmeni-link svg {
+		@apply text-primary;
+	}
+
+	.smena-podmeni-link.is-active {
+		@apply bg-secondary text-primary;
+	}
+
+	/* Hero: tamna traka sa naslovom i pretragom; šrafura dole levo kao u dizajnu */
+	.smena-hero {
+		@apply relative z-20 bg-brand pt-6 pb-14 text-brand-foreground md:pt-10 md:pb-20; /* bez overflow-hidden: padajući paneli pretrage prelaze preko liste */
+	}
+
+	.smena-hero::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 7rem;
+		height: 3.5rem;
+		background: repeating-linear-gradient(-60deg, rgb(255 255 255 / 0.13) 0 1px, transparent 1px 7px);
+	}
+
+	.smena-hero-title {
+		@apply text-center text-4xl leading-tight text-white sm:text-5xl md:text-6xl;
+		font-family: var(--font-serif);
+		font-weight: 500;
+	}
+
+	.smena-hero-lead {
+		@apply mx-auto mt-3 max-w-xl text-center text-base text-white/85 md:text-lg;
+	}
+
+	/* Brza pretraga u hero delu: "Kada?" + "Zanimanje" (padajući paneli sa čipovima, višestruki izbor) */
+	.smena-hero-search {
+		@apply relative mx-auto mt-7 grid max-w-3xl rounded-2xl bg-card text-foreground shadow-lift sm:grid-cols-[1fr_1fr_auto] sm:rounded-lg;
+	}
+
+	.smena-hero-polje {
+		@apply relative flex flex-col border-b border-border sm:border-r sm:border-b-0;
+	}
+
+	.smena-hero-polje > summary,
+	label.smena-hero-polje {
+		@apply flex cursor-pointer list-none flex-col gap-0.5 px-5 py-3 text-left sm:py-4;
+	}
+
+	.smena-hero-polje > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.smena-hero-oznaka {
+		@apply text-[11px] font-semibold text-muted-foreground;
+	}
+
+	.smena-hero-vrednost {
+		@apply flex items-center justify-between gap-2 truncate text-base font-medium text-muted-foreground;
+	}
+
+	.smena-hero-vrednost::after {
+		content: "";
+		@apply size-4 shrink-0 bg-current opacity-60;
+		mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.5'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+
+	.smena-hero-vrednost.is-izabrano {
+		@apply font-semibold text-foreground;
+	}
+
+	.smena-hero-polje[open] .smena-hero-vrednost::after {
+		@apply rotate-180;
+	}
+
+	.smena-hero-panel {
+		@apply absolute top-full left-0 z-30 mt-2 w-[min(26rem,calc(100vw-2.5rem))] rounded-2xl border border-border bg-card p-4 text-foreground shadow-lift;
+	}
+
+	.smena-hero-search input {
+		@apply w-full appearance-none bg-transparent text-base font-medium text-foreground placeholder:text-muted-foreground focus:outline-none;
+	}
+
+	.smena-hero-search button[type="submit"] {
+		@apply min-h-14 cursor-pointer rounded-b-2xl bg-highlight px-10 text-sm font-bold tracking-wider text-highlight-foreground uppercase transition-colors hover:bg-highlight-hover sm:rounded-r-lg sm:rounded-bl-none;
+	}
+
+	/* Izbor datuma: polje u filteru / hero + iskačući kalendar (views/partials/datum-izbor.php) */
+	.smena-datum-polje {
+		@apply flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:border-primary;
+	}
+
+	.smena-datum-polje.is-izabrano {
+		@apply border-primary/50 font-semibold text-foreground;
+	}
+
+	.smena-hero-dugme {
+		@apply flex w-full cursor-pointer flex-col gap-0.5 px-5 py-3 text-left sm:py-4;
+	}
+
+	.smena-mini-dan {
+		@apply flex aspect-square cursor-pointer flex-col items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors hover:border-primary hover:bg-secondary;
+	}
+
+	.smena-mini-dan.is-danas {
+		@apply border-primary/60;
+	}
+
+	.smena-mini-dan.is-izabran {
+		@apply border-primary bg-primary text-primary-foreground hover:bg-primary-hover;
+	}
+
+	/* Klizač cene: dva <input type="range"> na istoj traci (views/partials/cena-slider.php) */
+	.smena-cena-traka {
+		@apply relative mt-3 h-6;
+	}
+
+	.smena-cena-traka::before {
+		content: "";
+		@apply absolute top-1/2 right-0 left-0 h-1.5 -translate-y-1/2 rounded-full;
+		background: linear-gradient(to right, var(--border) var(--od), var(--primary) var(--od), var(--primary) var(--do), var(--border) var(--do));
+	}
+
+	.smena-cena-traka input[type="range"] {
+		@apply pointer-events-none absolute inset-0 m-0 h-6 w-full appearance-none bg-transparent;
+	}
+
+	.smena-cena-traka input[type="range"]::-webkit-slider-thumb {
+		@apply pointer-events-auto size-5 cursor-pointer appearance-none rounded-full border-2 border-primary bg-card shadow-sm;
+	}
+
+	.smena-cena-traka input[type="range"]::-moz-range-thumb {
+		@apply pointer-events-auto size-5 cursor-pointer rounded-full border-2 border-primary bg-card shadow-sm;
+	}
+
+	.smena-cena-traka input[type="range"]::-moz-range-track {
+		@apply bg-transparent;
+	}
+
+	.smena-cena-traka input[type="range"]:focus-visible::-webkit-slider-thumb {
+		@apply ring-4 ring-ring/30;
+	}
+
+	.smena-cena.is-zakljucano .smena-cena-traka {
+		@apply opacity-40;
+	}
+
+	.smena-cena.is-zakljucano input[type="range"]::-webkit-slider-thumb {
+		@apply cursor-not-allowed;
+	}
+
+	/* Baza znanja: dugme "Kako?", iskačuće uputstvo, stranice (pomoc/) */
+	.smena-pomoc-link {
+		@apply inline-flex w-fit cursor-pointer items-center gap-1 rounded-full bg-secondary px-2.5 py-1 text-xs font-bold text-secondary-foreground no-underline transition-colors hover:bg-primary hover:text-primary-foreground;
+	}
+
+	.smena-pomoc-dialog {
+		@apply sm:max-w-2xl;
+	}
+
+	.smena-uputstvo-tekst {
+		@apply flex flex-col gap-3 text-[0.95rem] leading-7 text-foreground;
+	}
+
+	.smena-uputstvo-tekst > * {
+		@apply m-0;
+	}
+
+	.smena-uputstvo-tekst h3 {
+		@apply mt-3 font-display text-lg font-bold;
+	}
+
+	.smena-uputstvo-tekst ol,
+	.smena-uputstvo-tekst ul {
+		@apply flex flex-col gap-1.5 pl-6;
+	}
+
+	.smena-uputstvo-tekst ol {
+		@apply list-decimal;
+	}
+
+	.smena-uputstvo-tekst ul {
+		@apply list-disc;
+	}
+
+	.smena-uputstvo-tekst li::marker {
+		@apply font-bold text-primary;
+	}
+
+	.smena-uputstvo-tekst a {
+		@apply font-semibold text-primary;
+	}
+
+	.smena-uputstvo-tekst .smena-savet {
+		@apply rounded-2xl border border-highlight/60 bg-accent p-4 text-sm leading-6 text-accent-foreground;
+	}
+
+	.smena-pomoc-stavka {
+		@apply flex items-start gap-2 text-sm font-semibold text-foreground no-underline hover:text-primary;
+	}
+
+	.smena-pomoc-stavka::before {
+		content: "→";
+		@apply text-primary;
+	}
+
+	.smena-pomoc-kartica {
+		@apply flex flex-col gap-1 rounded-2xl border border-border bg-card p-4 no-underline transition-colors hover:border-primary;
+	}
+
+	.smena-pomoc-kartica strong {
+		@apply text-foreground;
+	}
+
+	.smena-pomoc-kartica span {
+		@apply text-sm text-muted-foreground;
+	}
+
+	/* Deljenje (views/partials/podeli.php) */
+	.smena-podeli {
+		@apply relative;
+	}
+
+	.smena-podeli > summary {
+		@apply cursor-pointer list-none;
+	}
+
+	.smena-podeli > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.smena-podeli-meni {
+		@apply absolute right-0 left-0 z-40 mt-2 grid grid-cols-2 gap-1 rounded-2xl border border-border bg-card p-2 shadow-lift;
+	}
+
+	.smena-podeli-meni a,
+	.smena-podeli-meni button {
+		@apply cursor-pointer rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-foreground no-underline hover:bg-secondary;
+	}
+
+	.smena-podeli-meni button {
+		@apply col-span-2 text-center text-primary;
+	}
+
+	/* Broj izabranih u naslovu sekcije filtera ("Zanimanje 2") */
+	.smena-filter-broj {
+		@apply ml-1.5 inline-grid size-5 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground;
+	}
+
+	.smena-filteri summary .smena-filter-broj {
+		@apply mr-auto;
+	}
+
+	/* Panel filtera (desktop: bočna kolona; mobilni: fioka koja sa fade efektom ulazi sleva, ne do kraja ekrana) */
+	.smena-filteri {
+		@apply flex flex-col rounded-2xl bg-secondary/50 p-5;
+	}
+
+	.smena-filteri details {
+		@apply border-b border-border py-4;
+	}
+
+	.smena-filteri summary {
+		@apply flex cursor-pointer list-none items-center justify-between text-sm font-bold text-foreground;
+	}
+
+	.smena-filteri summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.smena-filteri summary::after {
+		content: "+";
+		@apply grid size-5 place-items-center rounded-full bg-primary text-sm leading-none font-bold text-white;
+	}
+
+	.smena-filteri details[open] summary::after {
+		content: "–";
+	}
+
+	.smena-fioka {
+		@apply fixed inset-y-0 left-0 z-[60] w-[86vw] max-w-sm -translate-x-6 overflow-y-auto rounded-r-3xl bg-card p-4 opacity-0 shadow-lift transition-all duration-300 ease-out;
+		visibility: hidden;
+	}
+
+	.smena-fioka.is-open {
+		@apply translate-x-0 opacity-100;
+		visibility: visible;
+	}
+
+	.smena-fioka-pozadina {
+		@apply fixed inset-0 z-50 bg-brand/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-300;
+		visibility: hidden;
+	}
+
+	.smena-fioka-pozadina.is-open {
+		@apply opacity-100;
+		visibility: visible;
+	}
+
+	@media (min-width: 1024px) {
+		.smena-fioka.lg-static {
+			position: static;
+			z-index: auto;
+			width: auto;
+			max-width: none;
+			transform: none;
+			opacity: 1;
+			visibility: visible;
+			overflow: visible;
+			border-radius: 0;
+			background: transparent;
+			box-shadow: none;
+			padding: 0;
+		}
+	}
+
+	/* Traka iznad rezultata: broj, sortiranje, dugme za filtere */
+	.smena-sort {
+		@apply max-w-[11rem] min-h-9 appearance-none rounded-full border border-input bg-card py-1.5 pr-8 pl-3 text-xs font-semibold text-foreground;
+		background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000B50'%20stroke-width='2'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E");
+		background-size: 14px;
+		background-position: right 10px center;
+		background-repeat: no-repeat;
+	}
+
+	/* Poziv na akciju pre podnožja */
+	.smena-cta-title {
+		@apply text-4xl leading-tight text-foreground md:text-5xl;
+		font-family: var(--font-serif);
+		font-weight: 500;
+	}
+
+	/* ---------------- 3. Kartice ---------------- */
+	.smena-kartica {
+		@apply relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift;
+	}
+
+	.smena-kartica.is-istaknuta {
+		@apply border-accent bg-accent/25;
+	}
+
+	/* Zeleni ugao sa zvezdicom (istaknut / traži posao) */
+	.smena-ugao {
+		@apply pointer-events-none absolute top-0 left-0 size-12 text-white;
+		background: linear-gradient(135deg, var(--primary) 50%, transparent 50%);
+	}
+
+	.smena-ugao svg {
+		@apply absolute top-1.5 left-1.5 size-3.5;
+	}
+
+	.smena-vrsta {
+		@apply inline-flex w-fit items-center rounded px-2 py-0.5 text-[11px] font-semibold;
+	}
+
+	.smena-vrsta.is-stalno {
+		@apply bg-success text-success-foreground;
+	}
+
+	.smena-vrsta.is-smena {
+		@apply bg-warning text-warning-foreground;
+	}
+
+	.smena-apply {
+		@apply inline-flex min-h-7 items-center rounded-full bg-primary px-3.5 text-[11px] font-bold tracking-wider text-white uppercase no-underline transition-colors hover:bg-brand;
+	}
+
+	/* Oglas traži drugo zanimanje (kuvar gleda oglas za šankera) */
+	.smena-apply.is-nije {
+		@apply bg-muted text-muted-foreground hover:bg-muted;
+	}
+
+	/* Okvir "Ovaj oglas nije za tebe" na stranici oglasa */
+	.smena-nije-za-tebe {
+		@apply flex flex-col gap-3 rounded-2xl border border-border bg-secondary p-5;
+	}
+
+	.smena-ikona-dugme {
+		@apply grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary;
+	}
+
+	.smena-ikona-dugme.is-active {
+		@apply border-primary bg-primary text-white;
+	}
+
+	/* Logo SAJTA (inc/logo.php): fiksna visina, širina sama. Slika se otprema 2× veća → oštra na retina ekranima. */
+	.smena-sajt-logo {
+		@apply block shrink-0;
+	}
+
+	.smena-sajt-logo img {
+		display: block;
+		width: auto;
+		height: 2.5rem; /* 40 px – mobilni */
+		max-width: 11rem;
+		object-fit: contain;
+		object-position: left center;
+	}
+
+	@media (min-width: 48rem) {
+		.smena-sajt-logo img {
+			height: 3rem; /* 48 px – otpremi 96 px */
+			max-width: 14rem;
+		}
+	}
+
+	/* Logo lokala / fotografija: placeholder ili zamućena prava slika */
+	.smena-logo {
+		@apply relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-secondary font-bold text-white;
+	}
+
+	.smena-logo img {
+		@apply size-full object-cover;
+	}
+
+	.smena-logo.is-zamuceno img {
+		filter: blur(6px) saturate(1.1);
+		transform: scale(1.25);
+	}
+
+	.smena-cip {
+		@apply inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-foreground/80;
+	}
+
+	.smena-cip.is-vise {
+		@apply bg-highlight text-highlight-foreground;
+	}
+
+	/* Red specijalnosti na kartici: najviše 2 čipa u jednom redu, ostale u bedžu "+N" na kraju reda */
+	.smena-cipovi {
+		@apply flex w-full items-center justify-center gap-1.5;
+	}
+
+	.smena-cipovi-lista {
+		@apply flex min-w-0 flex-nowrap justify-center gap-1.5 overflow-hidden;
+	}
+
+	.smena-cipovi-lista .smena-cip {
+		@apply max-w-[9rem] shrink truncate;
+	}
+
+	.smena-cip-bedz {
+		@apply grid h-6 min-w-6 shrink-0 cursor-help place-items-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-brand-foreground;
+	}
+
+	/* Liste sa kvačicama: dužnosti u smeni, šta poneti, šabloni lokala */
+	.smena-cekliste {
+		@apply m-0 flex list-none flex-col gap-2 p-0;
+	}
+
+	.smena-cekliste li {
+		@apply flex items-start gap-2 text-base leading-6 text-foreground;
+	}
+
+	.smena-cekliste li svg {
+		@apply mt-1;
+	}
+
+
+
+	/* Broj aktivnih oglasa lokala */
+	.smena-uzivo {
+		@apply inline-flex items-center gap-1.5 rounded-full bg-success px-2.5 py-1 text-[11px] font-bold text-success-foreground;
+	}
+
+	.smena-uzivo::before {
+		content: "";
+		@apply size-1.5 rounded-full bg-online;
+		box-shadow: 0 0 0 3px rgb(0 191 88 / 0.18);
+		animation: smena-puls 1.8s ease-in-out infinite;
+	}
+
+	/* Paginacija */
+	.smena-strana {
+		@apply grid size-9 place-items-center rounded-full text-sm font-bold text-primary no-underline hover:bg-secondary;
+	}
+
+	.smena-strana.is-active {
+		@apply bg-primary text-white;
+	}
+
+	/* ---------------- 4. Donja navigacija ---------------- */
+	.smena-dole {
+		@apply fixed inset-x-3 bottom-3 z-40 rounded-3xl border border-border bg-card/95 px-2 py-1.5 shadow-lift backdrop-blur-lg lg:hidden;
+		padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+	}
+
+	.smena-dole-link {
+		@apply relative flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-semibold text-muted-foreground no-underline transition-colors;
+	}
+
+	.smena-dole-link .smena-dole-ikona {
+		@apply grid h-8 w-12 place-items-center rounded-full transition-colors;
+	}
+
+	.smena-dole-link.is-active {
+		@apply font-extrabold text-brand;
+	}
+
+	.smena-dole-link.is-active .smena-dole-ikona {
+		@apply bg-brand text-highlight;
+	}
+
+	.smena-dole-plus {
+		@apply -mt-6 grid size-14 place-items-center rounded-full bg-highlight text-highlight-foreground shadow-lift ring-4 ring-card;
+	}
+
+	/* ---------------- 5. Kontrolna tabla ---------------- */
+	/* Kontrolna tabla je ispod zaglavlja (ista navigacija na svim stranicama); zaglavlje je visoko 5rem na desktopu. */
+	.smena-dash {
+		@apply bg-card lg:grid lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[260px_1fr];
+	}
+
+	.smena-dash-strana {
+		@apply hidden lg:sticky lg:top-20 lg:flex lg:h-[calc(100vh-5rem)] lg:flex-col lg:overflow-y-auto lg:px-5 lg:py-7;
+	}
+
+	.smena-dash-link {
+		@apply flex items-center gap-3 rounded-xl px-4 py-3 text-[0.95rem] font-semibold text-foreground no-underline transition-colors hover:bg-secondary;
+	}
+
+	.smena-dash-link.is-active {
+		@apply bg-brand text-white hover:bg-brand;
+	}
+
+	.smena-dash-link.is-opasno {
+		@apply text-destructive;
+	}
+
+	.smena-dash-glavno {
+		@apply min-w-0 bg-secondary pb-28 lg:rounded-tl-[2.5rem] lg:pt-8 lg:pb-10;
+	}
+
+	.smena-dash-traka {
+		@apply sticky top-16 z-30 flex h-16 items-center gap-3 bg-secondary/90 px-4 backdrop-blur-md md:px-8;
+	}
+
+	.smena-dash-sadrzaj {
+		@apply px-4 md:px-8 lg:px-10;
+	}
+
+	/* Ekrani unutar kontrolne table: bez sopstvenog spoljnog kontejnera i velikog razmaka */
+	.smena-dash-sadrzaj .smena-container {
+		@apply max-w-none px-0;
+	}
+
+	.smena-dash-naslov {
+		@apply font-display text-3xl font-semibold text-foreground md:text-4xl;
+	}
+
+	.smena-stat {
+		@apply flex items-center justify-between gap-3 rounded-3xl bg-card p-5 no-underline shadow-soft md:p-6;
+	}
+
+	.smena-stat-broj {
+		@apply font-display text-3xl font-semibold text-foreground md:text-4xl;
+	}
+
+	.smena-stat-ikona {
+		@apply grid size-12 shrink-0 place-items-center rounded-full bg-highlight text-highlight-foreground md:size-16;
+	}
+
+	.smena-tabela {
+		@apply w-full border-separate border-spacing-0 text-sm;
+	}
+
+	.smena-tabela thead th {
+		@apply bg-secondary px-4 py-3 text-left font-semibold text-foreground first:rounded-l-lg last:rounded-r-lg;
+	}
+
+	.smena-tabela tbody td {
+		@apply border-b border-border px-4 py-4 align-middle text-foreground;
+	}
+
+	.smena-tabela tbody tr:last-child td {
+		@apply border-b-0;
+	}
+
+	/* Tabela koja se na mobilnom pretvara u redove-kartice (kolone se raspoređuju max-md:col-start-* klasama u ćelijama) */
+	@media (max-width: 767px) {
+		.smena-tabela.is-kartice thead {
+			display: none;
+		}
+
+		.smena-tabela.is-kartice tr {
+			@apply grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 border-b border-border py-3 last:border-b-0;
+		}
+
+		.smena-tabela.is-kartice tbody td {
+			@apply border-0 p-0;
+		}
+	}
+
+	.smena-fioka-linkovi > a {
+		@apply rounded-xl px-4 py-3 text-base;
+	}
+
+	.smena-fioka-linkovi > a.is-active {
+		@apply bg-white/10;
+	}
+
+	/* Fioka: naslov grupe (stavka menija bez linka, npr. "Više") i uvučene podstavke */
+	.smena-fioka-grupa {
+		@apply mt-3 mb-0 px-4 pb-1 text-xs font-bold tracking-wide text-white/50 uppercase;
+	}
+
+	.smena-fioka-linkovi > a.smena-fioka-dete {
+		@apply py-2.5 pl-8 text-[0.95rem];
+	}
+
+	/* ---------------- 6. Čet (chat/views/poruke.php) ---------------- */
+	/* Visina: ekran minus zaglavlje, traka naloga i donji meni (mobilni) / zaglavlje i razmaci (desktop). */
+	.smena-chat-okvir {
+		@apply flex h-[calc(100dvh-15rem)] min-h-[26rem] overflow-hidden rounded-3xl bg-card shadow-soft lg:grid lg:h-[calc(100vh-12rem)] lg:min-h-[34rem] lg:grid-cols-[340px_1fr];
+	}
+
+	.smena-chat-okvir > * {
+		@apply w-full;
+	}
+
+	.smena-chat-filter {
+		@apply inline-flex min-h-8 cursor-pointer items-center rounded-full px-3 text-xs font-bold text-muted-foreground transition-colors hover:text-foreground;
+	}
+
+	.smena-chat-filter.is-active {
+		@apply bg-brand text-white;
+	}
+
+	.smena-razgovor {
+		@apply flex items-center gap-3 border-l-4 border-transparent px-4 py-3.5 no-underline transition-colors hover:bg-secondary;
+	}
+
+	.smena-razgovor.is-active {
+		@apply border-primary bg-secondary;
+	}
+
+	.smena-chat-poruke {
+		@apply flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto bg-muted px-3 py-4 md:px-6;
+	}
+
+	.smena-poruka {
+		@apply flex justify-start;
+	}
+
+	.smena-poruka.is-moja {
+		@apply justify-end;
+	}
+
+	.smena-oblacic {
+		@apply flex max-w-[82%] flex-col gap-0.5 rounded-2xl rounded-bl-md border border-border bg-card px-3.5 py-2 text-[0.95rem] leading-snug text-foreground shadow-sm md:max-w-[70%];
+	}
+
+	.smena-poruka.is-moja .smena-oblacic {
+		@apply rounded-br-md rounded-bl-2xl border-brand bg-brand text-white;
+	}
+
+	.smena-oblacic-vreme {
+		@apply self-end text-[10px] font-semibold text-muted-foreground;
+	}
+
+	.smena-poruka.is-moja .smena-oblacic-vreme {
+		@apply text-white/65;
+	}
+
+	.smena-dan-razdelnik {
+		@apply my-2 flex items-center gap-3 text-[11px] font-bold text-muted-foreground uppercase;
+	}
+
+	.smena-dan-razdelnik::before,
+	.smena-dan-razdelnik::after {
+		content: "";
+		@apply h-px flex-1 bg-border;
+	}
+
+	/* Vodoravni skrol bez trake (brza pitanja) – ne širi stranu */
+	.smena-skrol-x {
+		@apply min-w-0 overflow-x-auto pb-0.5;
+		scrollbar-width: none;
+	}
+
+	.smena-skrol-x::-webkit-scrollbar {
+		display: none;
+	}
+
+	/* ---------------- 7. Profil radnika / lokala ---------------- */
+	/* Okvir sekcije sa naslovom na gornjoj ivici (kao "Overview" u dizajnu) */
+	.smena-okvir {
+		@apply relative rounded-2xl border border-border px-5 pt-8 pb-6 sm:px-7;
+	}
+
+	.smena-okvir-naslov {
+		@apply absolute -top-4 left-4 bg-background px-2 font-display text-xl leading-8 font-semibold text-foreground sm:left-6 sm:text-2xl;
+	}
+
+	/* Vremenska linija (obrazovanje, radno iskustvo) */
+	.smena-vremeplov > li {
+		@apply relative grid grid-cols-[2.25rem_1fr] gap-x-4 pb-6 last:pb-0;
+	}
+
+	.smena-vremeplov > li::before {
+		content: "";
+		@apply absolute top-10 bottom-1 left-[1.08rem] w-px bg-border;
+	}
+
+	.smena-vremeplov > li:last-child::before {
+		display: none;
+	}
+
+	.smena-vremeplov-broj {
+		@apply grid size-9 place-items-center rounded-full border border-primary text-sm font-semibold text-primary;
+	}
+
+	/* "Prikaži još" za dug tekst na mobilnom (JS prikazuje dugme samo kad je tekst stvarno skraćen) */
+	@media (max-width: 767px) {
+		.smena-skrati:not(.is-otvoreno) {
+			max-height: 9.5rem;
+			overflow: hidden;
+			-webkit-mask-image: linear-gradient(#000 60%, transparent);
+			mask-image: linear-gradient(#000 60%, transparent);
+		}
+	}
+
+	/* Slajder (ocene): vodoravno listanje sa "magnetom" po kartici */
+	.smena-slajder {
+		@apply flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2;
+		scrollbar-width: none;
+	}
+
+	.smena-slajder::-webkit-scrollbar {
+		display: none;
+	}
+
+	.smena-slajder > * {
+		@apply w-[85%] shrink-0 snap-start sm:w-[calc(50%-0.5rem)];
+	}
+
+	/* Bočni panel profila (mint, kao u dizajnu) */
+	.smena-profil-panel {
+		@apply rounded-2xl bg-secondary p-5 sm:p-6;
+	}
+
+	.smena-profil-red {
+		@apply border-b border-border py-3 last:border-b-0;
+	}
+
+	.smena-profil-red dt {
+		@apply text-xs text-muted-foreground;
+	}
+
+	.smena-profil-red dd {
+		@apply mt-0.5 text-sm font-semibold text-foreground;
+	}
+
+	.smena-status {
+		@apply inline-flex items-center gap-2 text-sm;
+	}
+
+	.smena-status::before {
+		content: "";
+		@apply size-2 rounded-full bg-current;
+	}
+}
+
+@keyframes smena-puls {
+	50% {
+		box-shadow: 0 0 0 6px rgb(0 191 88 / 0);
+	}
+}

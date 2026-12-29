@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-labelledby="t">
+  <title id="t">Konobar sa poslužavnikom i kartica potvrđene smene</title>
+  <!-- pozadina -->
+  <circle cx="270" cy="220" r="185" fill="#e8f0fd"/>
+  <circle cx="430" cy="90" r="34" fill="#fff3cc"/>
+  <rect x="70" y="372" width="400" height="10" rx="5" fill="#c9d8f5"/>
+  <!-- lampa -->
+  <path d="M150 0v58" stroke="#000b50" stroke-width="3"/>
+  <path d="M126 82a24 24 0 0 1 48 0z" fill="#000b50"/>
+  <ellipse cx="150" cy="84" rx="16" ry="5" fill="#ffc729"/>
+  <!-- biljka -->
+  <path d="M96 372h44l-6-44h-32z" fill="#1d6ae5"/>
+  <path d="M118 328c-2-24-20-36-30-40 4 18 12 32 30 40zM118 328c2-30 18-46 30-50-2 22-12 40-30 50zM118 328c0-20-4-34-8-46" fill="#2f9e6b"/>
+  <!-- konobar: noge -->
+  <rect x="236" y="286" width="22" height="80" rx="8" fill="#000b50"/>
+  <rect x="264" y="286" width="22" height="80" rx="8" fill="#000b50"/>
+  <rect x="228" y="360" width="34" height="12" rx="6" fill="#1a1a2e"/>
+  <rect x="262" y="360" width="34" height="12" rx="6" fill="#1a1a2e"/>
+  <!-- telo -->
+  <path d="M222 176c6-10 22-14 39-14s33 4 39 14l8 120h-94z" fill="#ffffff"/>
+  <path d="M226 186l18-20 17 42 17-42 18 20-6 110h-58z" fill="#000b50"/>
+  <path d="M254 168l7 14 7-14z" fill="#1d6ae5"/>
+  <rect x="232" y="248" width="58" height="76" rx="6" fill="#1d6ae5"/>
+  <rect x="246" y="262" width="30" height="4" rx="2" fill="#e8f0fd"/>
+  <!-- leva ruka sa peškirom -->
+  <path d="M224 182c-14 20-20 52-18 84" stroke="#ffffff" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <circle cx="207" cy="270" r="10" fill="#e0a882"/>
+  <rect x="196" y="276" width="22" height="34" rx="4" fill="#ffc729"/>
+  <!-- desna ruka drži poslužavnik -->
+  <path d="M298 182c18 10 30 28 34 44" stroke="#ffffff" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <path d="M332 226c4-18 6-30 4-42" stroke="#e0a882" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <ellipse cx="338" cy="176" rx="52" ry="8" fill="#9db4dc"/>
+  <rect x="306" y="146" width="18" height="26" rx="3" fill="#ffffff" stroke="#000b50" stroke-width="2"/>
+  <rect x="306" y="152" width="18" height="10" fill="#ffc729"/>
+  <path d="M346 132h24l-12 22z" fill="#ffffff" stroke="#000b50" stroke-width="2"/>
+  <path d="M358 154v16M350 172h16" stroke="#000b50" stroke-width="2"/>
+  <!-- glava -->
+  <rect x="252" y="146" width="18" height="20" rx="6" fill="#e0a882"/>
+  <circle cx="261" cy="124" r="28" fill="#e0a882"/>
+  <path d="M232 120c0-20 14-32 30-32 18 0 30 12 28 30-8-10-26-14-40-8-8 4-14 8-18 10z" fill="#2b2140"/>
+  <circle cx="251" cy="128" r="2.5" fill="#2b2140"/>
+  <circle cx="271" cy="128" r="2.5" fill="#2b2140"/>
+  <path d="M253 139c5 4 11 4 16 0" stroke="#2b2140" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- kartica: smena večeras -->
+  <rect x="22" y="118" width="192" height="70" rx="16" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <rect x="22" y="118" width="192" height="70" rx="16" fill="#ffffff"/>
+  <rect x="36" y="132" width="42" height="42" rx="12" fill="#e8f0fd"/>
+  <rect x="45" y="143" width="24" height="22" rx="4" fill="none" stroke="#1d6ae5" stroke-width="2.5"/>
+  <path d="M45 150h24M51 139v7M63 139v7" stroke="#1d6ae5" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="90" y="150" font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="800" fill="#000b50">Smena večeras</text>
+  <text x="90" y="170" font-family="Manrope, Arial, sans-serif" font-size="12.5" fill="#5b6385">18:00 – 24:00</text>
+  <!-- kartica: ocena -->
+  <rect x="352" y="252" width="150" height="62" rx="16" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <rect x="352" y="252" width="150" height="62" rx="16" fill="#ffffff"/>
+  <path d="m376 266 4 8 9 1.3-6.5 6.3 1.5 8.9-8-4.2-8 4.2 1.5-8.9-6.5-6.3 9-1.3z" fill="#ffc729"/>
+  <text x="398" y="282" font-family="Manrope, Arial, sans-serif" font-size="18" font-weight="800" fill="#000b50">4,9</text>
+  <text x="368" y="302" font-family="Manrope, Arial, sans-serif" font-size="12" fill="#5b6385">ocena radnika</text>
+  <!-- čip: potvrđeno -->
+  <rect x="300" y="70" width="128" height="38" rx="19" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <rect x="300" y="70" width="128" height="38" rx="19" fill="#000b50"/>
+  <circle cx="320" cy="89" r="10" fill="#ffc729"/>
+  <path d="m315 89 3.5 3.5 6.5-7" stroke="#000b50" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="337" y="94" font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff">Potvrđeno</text>
+</svg>

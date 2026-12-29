@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-labelledby="t">
+  <title id="t">Oblačići sa pitanjem i odgovorom</title>
+  <circle cx="260" cy="220" r="180" fill="#e8f0fd"/>
+  <circle cx="96" cy="340" r="28" fill="#fff3cc"/>
+  <!-- veliki oblačić -->
+  <path d="M120 80h220a30 30 0 0 1 30 30v120a30 30 0 0 1-30 30H200l-48 40v-40h-32a30 30 0 0 1-30-30V110a30 30 0 0 1 30-30z" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <path d="M120 80h220a30 30 0 0 1 30 30v120a30 30 0 0 1-30 30H200l-48 40v-40h-32a30 30 0 0 1-30-30V110a30 30 0 0 1 30-30z" fill="#000b50"/>
+  <text x="230" y="208" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="120" font-weight="800" fill="#ffc729">?</text>
+  <!-- manji oblačić -->
+  <path d="M300 236h150a24 24 0 0 1 24 24v76a24 24 0 0 1-24 24h-20v34l-40-34h-90a24 24 0 0 1-24-24v-76a24 24 0 0 1 24-24z" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <path d="M300 236h150a24 24 0 0 1 24 24v76a24 24 0 0 1-24 24h-20v34l-40-34h-90a24 24 0 0 1-24-24v-76a24 24 0 0 1 24-24z" fill="#ffffff"/>
+  <rect x="300" y="262" width="130" height="10" rx="5" fill="#1d6ae5"/>
+  <rect x="300" y="284" width="150" height="10" rx="5" fill="#c9d8f5"/>
+  <rect x="300" y="306" width="104" height="10" rx="5" fill="#c9d8f5"/>
+  <circle cx="440" cy="252" r="22" fill="#2f9e6b"/>
+  <path d="m430 252 7 7 13-14" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- tačke -->
+  <circle cx="420" cy="100" r="8" fill="#1d6ae5"/>
+  <circle cx="450" cy="130" r="5" fill="#ffc729"/>
+  <circle cx="70" cy="200" r="6" fill="#1d6ae5"/>
+</svg>

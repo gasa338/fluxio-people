@@ -1,0 +1,288 @@
+/*
+ * Informativne / SEO stranice (patterns/smena-*.php, šablon page-info) – stil po dizajnu (styles.css / example.html).
+ *
+ * Pravila su VAN @layer-a da bi nadjačala WordPress global styles (dugmad, razmaci blokova).
+ * Koriste samo klase sekcija (.smena-sekcija …) pa rade i na sajtu i u editoru.
+ */
+
+.smena-info {
+	@apply bg-background;
+}
+
+/* Sekcije */
+.smena-sekcija {
+	@apply py-12 md:py-16;
+	margin-block: 0 !important;
+}
+
+.smena-sekcija-bela {
+	@apply border-y border-border bg-card;
+}
+
+.smena-sekcija.smena-hero {
+	@apply border-b border-border bg-secondary py-12 md:py-20;
+}
+
+.smena-sekcija .smena-container > * {
+	margin-block: 0;
+}
+
+.smena-sekcija .smena-container > * + * {
+	margin-block-start: 1.25rem;
+}
+
+/* Tipografija */
+.smena-sekcija .smena-nadnaslov {
+	@apply text-xs leading-5 font-bold tracking-wide text-primary uppercase;
+}
+
+.smena-sekcija .smena-display {
+	@apply max-w-3xl font-display text-4xl leading-tight font-bold text-foreground sm:text-5xl lg:text-6xl;
+}
+
+.smena-sekcija .smena-naslov-sekcije {
+	@apply max-w-2xl font-display text-3xl leading-tight font-bold text-foreground sm:text-4xl;
+}
+
+.smena-sekcija h3 {
+	@apply font-display text-xl leading-7 font-bold text-foreground;
+}
+
+.smena-sekcija .smena-uvod {
+	@apply max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg;
+}
+
+.smena-sekcija p {
+	@apply leading-7;
+}
+
+.smena-sekcija .smena-sitno {
+	@apply text-sm text-muted-foreground;
+}
+
+.smena-sekcija a:not(.wp-block-button__link) {
+	@apply font-bold text-primary underline-offset-4 hover:underline;
+}
+
+/* Kartice (kolone) – surface-card */
+.smena-sekcija .smena-kartice {
+	@apply gap-4 lg:gap-6;
+	margin-block-start: 2.25rem !important;
+}
+
+.smena-sekcija .smena-kartice > .wp-block-column {
+	@apply flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-8;
+}
+
+.smena-sekcija-bela .smena-kartice > .wp-block-column {
+	@apply bg-background shadow-none;
+}
+
+.smena-sekcija .smena-kartice > .wp-block-column > * {
+	margin-block: 0;
+}
+
+/* Dva dela (tekst | sadržaj) */
+.smena-sekcija .smena-dva-dela {
+	@apply gap-10 lg:gap-16;
+}
+
+/* Lista sa kvačicama */
+.smena-sekcija .smena-lista-check {
+	@apply flex flex-col gap-3 p-0;
+	list-style: none;
+}
+
+.smena-sekcija .smena-lista-check li {
+	@apply relative pl-8 leading-7;
+}
+
+.smena-sekcija .smena-lista-check li::before {
+	content: "";
+	@apply absolute top-1 left-0 size-5 rounded-full bg-secondary;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D6AE5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E");
+	background-size: 13px;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+/* Numerisani koraci – "01 / 02 / 03" sa linijom iznad (kao u dizajnu) */
+.smena-sekcija .smena-koraci {
+	@apply grid gap-8 p-0 md:grid-cols-2 lg:grid-cols-4;
+	list-style: none;
+	counter-reset: korak;
+	margin-block-start: 2.25rem !important;
+}
+
+.smena-sekcija .smena-koraci > li {
+	@apply flex flex-col gap-2 border-t border-border pt-5 leading-7 text-muted-foreground;
+	counter-increment: korak;
+}
+
+.smena-sekcija .smena-koraci > li::before {
+	content: counter(korak, decimal-leading-zero);
+	@apply mb-2 text-sm font-bold text-muted-foreground;
+}
+
+.smena-sekcija .smena-koraci > li strong {
+	@apply block font-display text-xl font-bold text-foreground;
+}
+
+/* Tagovi (zanimanja, gradovi) */
+.smena-sekcija .smena-tagovi {
+	@apply flex flex-wrap gap-2 p-0;
+	list-style: none;
+}
+
+.smena-sekcija .smena-tagovi li {
+	@apply rounded-full bg-secondary px-3 py-2 text-xs font-bold text-secondary-foreground;
+}
+
+/* Česta pitanja */
+.smena-sekcija .smena-faq {
+	@apply rounded-2xl border border-border bg-card shadow-soft;
+	margin-block-start: 0.75rem !important;
+}
+
+.smena-sekcija .smena-faq summary {
+	@apply relative cursor-pointer list-none p-5 pr-12 text-base font-bold text-foreground;
+}
+
+.smena-sekcija .smena-faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.smena-sekcija .smena-faq summary::after {
+	content: "+";
+	@apply absolute top-1/2 right-5 -translate-y-1/2 text-2xl font-normal text-primary;
+}
+
+.smena-sekcija .smena-faq[open] summary::after {
+	content: "–";
+}
+
+.smena-sekcija .smena-faq > :not(summary) {
+	@apply m-0 px-5 pb-5 leading-7 text-muted-foreground;
+}
+
+/* Dugmad – pilule sa strelicom */
+.smena-sekcija .wp-block-buttons {
+	@apply gap-3;
+	margin-block-start: 2rem !important;
+}
+
+.smena-sekcija .wp-block-button__link {
+	@apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary bg-primary px-6 py-2.5 text-sm leading-5 font-bold text-primary-foreground no-underline shadow-sm transition-all hover:bg-primary/90;
+}
+
+.smena-sekcija .wp-block-button__link::after {
+	content: "→";
+	@apply text-base leading-none;
+}
+
+.smena-sekcija .smena-dugme-obrub .wp-block-button__link {
+	@apply border-input bg-card text-foreground hover:bg-accent hover:text-accent-foreground;
+}
+
+/* Završna traka (poziv na akciju) – zaobljen zeleni blok */
+.smena-sekcija.smena-cta-traka {
+	@apply bg-transparent;
+}
+
+.smena-sekcija.smena-cta-traka > .smena-container {
+	@apply rounded-3xl bg-primary p-8 sm:p-12;
+}
+
+.smena-cta-traka :is(h2, h3, p, .smena-naslov-sekcije, .smena-uvod, .smena-nadnaslov) {
+	@apply text-primary-foreground;
+}
+
+.smena-cta-traka .wp-block-button__link {
+	@apply border-secondary bg-secondary text-secondary-foreground hover:bg-secondary/80;
+}
+
+.smena-cta-traka .smena-dugme-obrub .wp-block-button__link {
+	@apply border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10;
+}
+
+/* Podaci o firmi / kontakt kartice */
+.smena-sekcija .smena-podaci {
+	@apply block rounded-2xl border border-border bg-card p-6 leading-7 shadow-soft;
+}
+
+/* Dve susedne sekcije iste pozadine: bez duplog razmaka između njih. */
+.smena-sekcija:not(.smena-sekcija-bela, .smena-cta-traka, .smena-hero) + .smena-sekcija:not(.smena-sekcija-bela, .smena-cta-traka, .smena-hero),
+.smena-sekcija-bela + .smena-sekcija-bela {
+	padding-top: 0;
+}
+
+/* Na informativnim stranicama podnožje se nastavlja direktno na poslednju sekciju. */
+.wp-site-blocks:has(.smena-info) .smena-site-footer > .mt-16 {
+	margin-top: 0;
+}
+
+/* Hero u dve kolone: tekst | ilustracija (smena_b_hero) */
+.smena-sekcija .smena-hero-kolone {
+	@apply gap-8 lg:gap-12;
+	margin-block: 0 !important;
+}
+
+.smena-sekcija .smena-hero-kolone > .wp-block-column > * {
+	margin-block: 0;
+}
+
+.smena-sekcija .smena-hero-kolone > .wp-block-column > * + * {
+	margin-block-start: 1.25rem;
+}
+
+/* Ilustracija (assets/images/smena/*.svg ili slika iz medijateke) */
+.smena-sekcija .smena-ilustracija {
+	@apply m-0;
+}
+
+.smena-sekcija .smena-ilustracija img {
+	@apply mx-auto block h-auto w-full max-w-[32rem];
+}
+
+/* Ikonica na vrhu kartice (assets/images/smena/ikone/*.svg) */
+.smena-sekcija .smena-ikonica {
+	@apply m-0 grid size-12 shrink-0 place-items-center rounded-2xl bg-secondary;
+}
+
+.smena-sekcija .smena-ikonica img {
+	@apply block size-6;
+}
+
+/* Zakonske stranice (modul pravno/): uska kolona za čitanje, numerisani naslovi, obične liste */
+.smena-sekcija.smena-pravno .smena-container {
+	max-width: 48rem;
+}
+
+.smena-sekcija.smena-pravno .smena-container > h2 {
+	@apply font-display text-2xl leading-tight font-bold text-foreground;
+	margin-block-start: 2.5rem;
+	scroll-margin-top: 6rem;
+}
+
+.smena-sekcija.smena-pravno .smena-container > h2:first-child {
+	margin-block-start: 0;
+}
+
+.smena-sekcija.smena-pravno .smena-container > h2 + * {
+	margin-block-start: 0.75rem;
+}
+
+.smena-sekcija.smena-pravno ul.wp-block-list {
+	@apply flex flex-col gap-2 pl-6 leading-7;
+	list-style: disc;
+}
+
+.smena-sekcija.smena-pravno ul.smena-podaci-lista {
+	@apply gap-1 pl-0;
+	list-style: none;
+}
+
+/* Neupisan podatak o firmi – vidi samo administrator (kratki kod [smena_firma]) */
+.smena-popuni {
+	@apply rounded bg-highlight px-1 text-highlight-foreground;
+}

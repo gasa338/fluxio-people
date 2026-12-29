@@ -1,0 +1,29 @@
+/*
+Theme Name: Smena (Fluxio Work People)
+Theme URI: https://smena.rs/
+Author: Fluxio
+Description: Smena – mobile-first aplikacija koja spaja poslodavce u ugostiteljstvu sa radnicima (konobari, šankeri, barmeni, kuvari, bariste…). Blok tema napravljena po strukturi Twenty Twenty-Five, sa Tailwind CSS-om za aplikacione ekrane.
+Requires at least: 6.7
+Tested up to: 7.1
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: fluxioworkpeople
+Tags: one-column, custom-colors, custom-menu, custom-logo, editor-style, full-site-editing, block-patterns, translation-ready
+*/
+
+/*
+ * Ovaj fajl služi samo kao zaglavlje teme i za par globalnih sitnica.
+ * Stilovi aplikacije se pišu u src/tailwind.css i kompajliraju u assets/css/smena.css
+ * komandom: npm run build
+ */
+
+:where(.wp-site-blocks *:focus) {
+	outline-width: 2px;
+	outline-style: solid;
+}
+
+h1, h2, h3, h4, h5, h6, blockquote, caption, figcaption, p {
+	text-wrap: pretty;
+}

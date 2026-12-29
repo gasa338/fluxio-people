@@ -1,0 +1,316 @@
+/*
+ * META POLJA – jedan stil za polja u ADMINISTRACIJI (meta-kutije radnika, lokala, oglasa) i na SAJTU
+ * (forme profila, oglasa, filteri). HTML polja pravi smena_field_html() u inc/fields.php.
+ *
+ * Učitava se:
+ *  - na sajtu posle assets/css/smena.css (inc/setup.php),
+ *  - u administraciji na ekranima izmene radnika, lokala i oglasa (inc/fields.php).
+ *
+ * Sva pravila su u sloju "components" (isti sloj kao Tailwind komponente), pa pomoćne klase (w-32, mt-2…)
+ * i dalje važe. U administraciji WordPress zadržava svoj izgled polja za unos, a ovde su raspored, čipovi i kalendar.
+ *
+ * Boje: tokeni iz src/tokeni.css; u administraciji (gde tokena nema) važe vrednosti ispod.
+ */
+
+@layer components {
+	:root {
+		--primary: #1d6ae5;
+		--primary-foreground: #ffffff;
+		--secondary: #e8f0fd;
+		--foreground: #000b50;
+		--muted-foreground: #5a6280;
+		--border: #e3e6f0;
+		--input: #d3d8e6;
+		--card: #ffffff;
+		--background: #ffffff;
+		--ring: #1d6ae5;
+		--accent: #fff3cc;
+		--destructive: #e54848;
+		--warning: #fff0e9;
+		--warning-foreground: #d65b3e;
+		--warning-border: #ffd5c8;
+	}
+
+	/* ---------- Polje: oznaka, unos, pomoć ---------- */
+	.smena-field {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.smena-meta-polja .smena-field {
+		margin: 0 0 16px;
+	}
+
+	.smena-label {
+		display: block;
+		margin-bottom: 0.5rem;
+		font-size: 0.8rem;
+		line-height: 1.25rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		color: var(--foreground);
+	}
+
+	.smena-input {
+		width: 100%;
+		min-height: 3rem;
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--input);
+		border-radius: 1.25rem;
+		background: var(--card);
+		color: var(--foreground);
+		font-size: 1rem;
+		line-height: 1.5rem;
+		box-shadow: 0 1px 2px rgb(0 11 80 / 5%);
+		transition: border-color 0.15s, box-shadow 0.15s;
+	}
+
+	@media (min-width: 48rem) {
+		.smena-input {
+			font-size: 0.875rem;
+		}
+	}
+
+	.smena-input::placeholder {
+		color: var(--muted-foreground);
+	}
+
+	.smena-input:focus {
+		border-color: var(--ring);
+		outline: none;
+		box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent);
+	}
+
+	.smena-input[aria-invalid="true"] {
+		border-color: var(--destructive);
+		box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent);
+	}
+
+	select.smena-input {
+		appearance: none;
+		padding-right: 2.5rem;
+		background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%235A6280'%20stroke-width='2'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E");
+		background-size: 18px;
+		background-position: right 14px center;
+		background-repeat: no-repeat;
+	}
+
+	.smena-meta-polja .smena-input {
+		max-width: 560px;
+	}
+
+	.smena-help {
+		margin: 0.375rem 0 0;
+		font-size: 0.75rem;
+		line-height: 1.25rem;
+		color: var(--muted-foreground);
+	}
+
+	.smena-section-title {
+		margin: 0 0 0.25rem;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.025em;
+		text-transform: uppercase;
+		color: var(--primary);
+	}
+
+	.smena-meta-polja .smena-section-title {
+		margin: 24px 0 10px;
+		padding-top: 12px;
+		border-top: 1px solid var(--border);
+	}
+
+	/* ---------- Čekboks ---------- */
+	.smena-check {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		cursor: pointer;
+		font-size: 0.875rem;
+		font-weight: 500;
+		color: var(--foreground);
+	}
+
+	.smena-check input {
+		width: 1.25rem;
+		height: 1.25rem;
+		flex-shrink: 0;
+		accent-color: var(--primary);
+	}
+
+	/* ---------- Čipovi (više izbora) ---------- */
+	.smena-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.smena-chip-check input {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.smena-chip-check span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		padding: 0.5rem 0.75rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--background);
+		color: var(--muted-foreground);
+		font-size: 0.75rem;
+		line-height: 1.25rem;
+		font-weight: 700;
+		cursor: pointer;
+		transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+	}
+
+	.smena-chip-check span:hover {
+		color: var(--foreground);
+	}
+
+	.smena-chip-check input:checked + span {
+		border-color: var(--primary);
+		background: var(--secondary);
+		color: var(--primary);
+	}
+
+	.smena-chip-check input:focus-visible + span {
+		box-shadow: 0 0 0 2px var(--ring);
+	}
+
+	/* ---------- Dnevnica po zanimanju (polje "cene") ---------- */
+	.smena-cena-red {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.5rem 1rem;
+		border: 1px solid var(--border);
+		border-radius: 0.75rem;
+		background: var(--card);
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: var(--foreground);
+	}
+
+	.smena-cena-red .smena-input {
+		width: 8rem;
+		text-align: right;
+	}
+
+	/* ---------- Kalendar dostupnosti (polje "termini") ---------- */
+	.smena-days {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		gap: 0.375rem;
+	}
+
+	.smena-dani-traka {
+		display: flex;
+		gap: 0.375rem;
+		padding-bottom: 0.5rem;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: thin;
+	}
+
+	.smena-dani-traka > * {
+		flex-shrink: 0;
+		flex-basis: calc((100% - 9 * 0.25rem) / 7);
+		scroll-snap-align: start;
+	}
+
+	.smena-day input {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+
+	.smena-day span {
+		display: flex;
+		min-height: 4rem;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 0.125rem;
+		padding: 0.375rem;
+		border: 1px solid var(--border);
+		border-radius: 0.75rem;
+		background: var(--card);
+		color: var(--foreground);
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 700;
+		cursor: pointer;
+		transition: background-color 0.15s, border-color 0.15s;
+	}
+
+	.smena-day small {
+		font-size: 11px;
+		font-weight: 600;
+		color: var(--muted-foreground);
+	}
+
+	.smena-day em,
+	.smena-day i {
+		display: block;
+		font-size: 10px;
+		line-height: 0.75rem;
+		font-weight: 600;
+		font-style: normal;
+		color: var(--muted-foreground);
+	}
+
+	.smena-day input:checked + span {
+		border-color: var(--primary);
+		background: var(--primary);
+		color: var(--primary-foreground);
+	}
+
+	.smena-day input:checked + span small,
+	.smena-day input:checked + span :is(em, i) {
+		color: var(--accent);
+	}
+
+	.smena-day input:focus-visible + span {
+		box-shadow: 0 0 0 2px var(--ring);
+	}
+
+	.smena-day.is-zauzet span {
+		border-color: var(--warning-border);
+		background: var(--warning);
+		color: var(--warning-foreground);
+		cursor: not-allowed;
+	}
+
+	.smena-day.is-zauzet i {
+		font-weight: 700;
+		color: var(--warning-foreground);
+	}
+
+	/* ---------- Polja u panelu filtera (manja) ---------- */
+	.smena-filteri .smena-input {
+		min-height: 2.75rem;
+		padding-top: 0.5rem;
+		padding-bottom: 0.5rem;
+		border-color: var(--border);
+		border-radius: 0.375rem;
+		background: var(--card);
+		font-size: 0.875rem;
+		box-shadow: none;
+	}
+
+	/* ---------- Administracija: tabela meta polja (Tezgarenje → Meta polja) ---------- */
+	.smena-meta-tabela code {
+		font-size: 12px;
+	}
+}

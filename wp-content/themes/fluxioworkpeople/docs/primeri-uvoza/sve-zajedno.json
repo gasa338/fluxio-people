@@ -1,0 +1,957 @@
+{
+ "taksonomije": [
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Konobar",
+   "slug": "konobar",
+   "roditelj": "",
+   "grupe": "Sala",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Šanker",
+   "slug": "sanker",
+   "roditelj": "",
+   "grupe": "Šank i bar",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Barmen",
+   "slug": "barmen",
+   "roditelj": "",
+   "grupe": "Šank i bar",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Barista",
+   "slug": "barista",
+   "roditelj": "",
+   "grupe": "Šank i bar",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Kuvar",
+   "slug": "kuvar",
+   "roditelj": "",
+   "grupe": "Kuhinja",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Pomoćni kuvar",
+   "slug": "pomocni-kuvar",
+   "roditelj": "",
+   "grupe": "Kuhinja",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Pica majstor",
+   "slug": "picer",
+   "roditelj": "",
+   "grupe": "Kuhinja",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Poslastičar",
+   "slug": "poslasticar",
+   "roditelj": "",
+   "grupe": "Kuhinja",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Hostesa",
+   "slug": "hostesa",
+   "roditelj": "",
+   "grupe": "Sala",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Pomoćni konobar",
+   "slug": "pomocni-konobar",
+   "roditelj": "",
+   "grupe": "Sala",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Pomoćni radnik na šanku",
+   "slug": "pomocni-sanker",
+   "roditelj": "",
+   "grupe": "Šank i bar",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Pomoćni radnik",
+   "slug": "pomocni-radnik",
+   "roditelj": "",
+   "grupe": "Kuhinja|Sala",
+   "opis": ""
+  },
+  {
+   "taksonomija": "zanimanje",
+   "naziv": "Somelijer",
+   "slug": "somelijer",
+   "roditelj": "",
+   "grupe": "Sala|Šank i bar",
+   "opis": "Sommelier – preporuka i služenje vina"
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Barmen",
+   "slug": "barmen",
+   "roditelj": "Šank i bar",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Šanker",
+   "slug": "sanker",
+   "roditelj": "Šank i bar",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Barista",
+   "slug": "barista",
+   "roditelj": "Šank i bar",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Kokteli",
+   "slug": "kokteli",
+   "roditelj": "Šank i bar",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Latte art",
+   "slug": "latte-art",
+   "roditelj": "Šank i bar",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Restoranski servis",
+   "slug": "restoran",
+   "roditelj": "Sala",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Proslave i banketi",
+   "slug": "proslave",
+   "roditelj": "Sala",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Riblji meni",
+   "slug": "riblji-meni",
+   "roditelj": "Sala",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Poznavanje vina",
+   "slug": "vino",
+   "roditelj": "Sala",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Sparivanje vina i hrane",
+   "slug": "sparivanje-vina",
+   "roditelj": "Sala",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Riba",
+   "slug": "riba",
+   "roditelj": "Kuhinja",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Filetiranje ribe",
+   "slug": "filetiranje",
+   "roditelj": "Kuhinja",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Meso",
+   "slug": "meso",
+   "roditelj": "Kuhinja",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Tartar biftek",
+   "slug": "tartar",
+   "roditelj": "Kuhinja",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Roštilj",
+   "slug": "rostilj",
+   "roditelj": "Kuhinja",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Hladna kuhinja",
+   "slug": "hladna-kuhinja",
+   "roditelj": "Kuhinja",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "Topla kuhinja",
+   "slug": "topla-kuhinja",
+   "roditelj": "Kuhinja",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "specijalnost",
+   "naziv": "HACCP · sanitarna knjižica",
+   "slug": "haccp",
+   "roditelj": "Kuhinja",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "tip_lokala",
+   "naziv": "Restoran",
+   "slug": "restoran",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "tip_lokala",
+   "naziv": "Kafić",
+   "slug": "kafic",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "tip_lokala",
+   "naziv": "Kafiterija",
+   "slug": "kafiterija",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "tip_lokala",
+   "naziv": "Bar",
+   "slug": "bar",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "tip_lokala",
+   "naziv": "Klub",
+   "slug": "klub",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "tip_lokala",
+   "naziv": "Hotel",
+   "slug": "hotel",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "tip_lokala",
+   "naziv": "Sala za proslave",
+   "slug": "sala",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "tip_lokala",
+   "naziv": "Ketering",
+   "slug": "ketering",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "tip_lokala",
+   "naziv": "Vinoteka",
+   "slug": "vinoteka",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "angazovanje",
+   "naziv": "Jedna smena",
+   "slug": "jedna-smena",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "angazovanje",
+   "naziv": "Više smena",
+   "slug": "vise-smena",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "angazovanje",
+   "naziv": "Događaj / žurka",
+   "slug": "dogadjaj",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "angazovanje",
+   "naziv": "Sezona",
+   "slug": "sezona",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "angazovanje",
+   "naziv": "Part-time",
+   "slug": "part-time",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "doba_dana",
+   "naziv": "Dan",
+   "slug": "dan",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  },
+  {
+   "taksonomija": "doba_dana",
+   "naziv": "Noć",
+   "slug": "noc",
+   "roditelj": "",
+   "grupe": "",
+   "opis": ""
+  }
+ ],
+ "poslodavac": [
+  {
+   "naslov": "Restoran Lipa",
+   "opis": "Komšijski restoran sa mediteranskim i ribljim menijem, baštom za 60 gostiju i stalnom ekipom.",
+   "nalog_email": "lipa@example.test",
+   "nalog_lozinka": "Test1234!",
+   "tip_lokala": "restoran",
+   "tip_kuhinje": "Mediteranska · riblja",
+   "tip_sanka": "Vinska karta · domaća rakija",
+   "dogadjaji": "Redovan servis · privatne proslave",
+   "adresa": "Njegoševa 10",
+   "grad": "Beograd, Vračar",
+   "telefon": "+381 60 000 0101",
+   "email": "lipa@example.test",
+   "potvrdjen": "da"
+  },
+  {
+   "naslov": "Kafe Bulevar",
+   "opis": "Kafić u centru sa jutarnjom kafom za poneti i koktelima uveče.",
+   "tip_lokala": "Kafić",
+   "tip_sanka": "Espresso bar · kokteli",
+   "dogadjaji": "Žive svirke vikendom",
+   "adresa": "Bulevar oslobođenja 25",
+   "grad": "Novi Sad, Centar",
+   "telefon": "+381 60 000 0102",
+   "potvrdjen": "da"
+  },
+  {
+   "naslov": "Bar Ponoć",
+   "opis": "Noćni koktel bar sa DJ programom četvrtkom, petkom i subotom.",
+   "nalog_email": "ponoc@example.test",
+   "nalog_lozinka": "Test1234!",
+   "tip_lokala": "bar",
+   "tip_sanka": "Koktel bar · craft pivo",
+   "dogadjaji": "Žurke · DJ večeri",
+   "adresa": "Karađorđeva 40",
+   "grad": "Beograd, Savski venac",
+   "telefon": "+381 60 000 0103"
+  },
+  {
+   "naslov": "Hotel Zlatni Klas",
+   "opis": "Gradski hotel sa restoranom, kongresnom salom i doručkom za goste.",
+   "tip_lokala": "hotel",
+   "tip_kuhinje": "Internacionalna · doručak",
+   "tip_sanka": "Lobby bar",
+   "dogadjaji": "Konferencije · poslovne večere",
+   "adresa": "Obrenovićeva 5",
+   "grad": "Niš, Medijana",
+   "telefon": "+381 60 000 0104",
+   "potvrdjen": "da"
+  },
+  {
+   "naslov": "Sala Bagrem",
+   "opis": "Sala za proslave do 300 gostiju sa sopstvenom kuhinjom.",
+   "tip_lokala": "Sala za proslave",
+   "tip_kuhinje": "Srpska tradicionalna",
+   "tip_sanka": "Rakija · vino · točeno pivo",
+   "dogadjaji": "Svadbe · krštenja · rođendani",
+   "adresa": "Kralja Petra I 12",
+   "grad": "Kragujevac",
+   "telefon": "+381 60 000 0105"
+  },
+  {
+   "naslov": "Picerija Kvadrat",
+   "opis": "Picerija sa peći na drva i dostavom.",
+   "tip_lokala": "restoran",
+   "tip_kuhinje": "Italijanska · pica iz peći na drva",
+   "tip_sanka": "Točeno pivo",
+   "dogadjaji": "Redovan servis · dostava",
+   "adresa": "Korzo 8",
+   "grad": "Subotica",
+   "telefon": "+381 60 000 0106"
+  },
+  {
+   "naslov": "Vinoteka Podrum",
+   "opis": "Vinoteka i vinski bar sa 300 etiketa, degustacije petkom i subotom.",
+   "nalog_email": "podrum@example.test",
+   "nalog_lozinka": "Test1234!",
+   "tip_lokala": "Vinoteka",
+   "tip_kuhinje": "Sirevi i pršute",
+   "tip_sanka": "Vinska karta · degustacije",
+   "dogadjaji": "Degustacije · vinske večeri",
+   "adresa": "Kralja Petra 41",
+   "grad": "Beograd, Stari grad",
+   "telefon": "+381 60 000 0390",
+   "email": "podrum@example.test",
+   "potvrdjen": "da",
+   "pretplata_do": "+30"
+  }
+ ],
+ "radnik": [
+  {
+   "naslov": "Marko Jovanović",
+   "nalog_email": "marko@example.test",
+   "nalog_lozinka": "Test1234!",
+   "telefon": "+381 60 000 0201",
+   "grad": "Beograd, Zvezdara",
+   "zanimanje": "Konobar|Barmen",
+   "specijalizacije": "restoran|proslave|kokteli",
+   "iskustvo": "6",
+   "vestine": "Restoranski servis za 40+ gostiju, kokteli, rad na proslavama i banketima.",
+   "jezici": "Srpski, engleski",
+   "dnevnica": "5000",
+   "tip_lokala": "restoran|bar|sala",
+   "doba": "dan|noc",
+   "zive_svirke": "da",
+   "sati_od": "16:00",
+   "sati_do": "23:00",
+   "dan": "0|+1|+2 18:00-02:00|+4|+5|+8|+9|+12",
+   "angazovanja": "jedna-smena|vise-smena|dogadjaj",
+   "prosek": "4.8",
+   "broj_ocena": "15",
+   "zavrsene": "15"
+  },
+  {
+   "naslov": "Jelena Nikolić",
+   "nalog_email": "jelena@example.test",
+   "nalog_lozinka": "Test1234!",
+   "telefon": "+381 60 000 0202",
+   "grad": "Beograd, Vračar",
+   "zanimanje": "Kuvar",
+   "specijalizacije": "riba|filetiranje|topla-kuhinja|haccp",
+   "iskustvo": "9",
+   "vestine": "Riblji meni, filetiranje, rad na toploj liniji. Sanitarna knjižica važi.",
+   "jezici": "Srpski, italijanski",
+   "dnevnica": "7000",
+   "tip_lokala": "restoran|hotel",
+   "doba": "dan",
+   "sati_od": "08:00",
+   "sati_do": "16:00",
+   "dan": "+1|+2|+3|+5 10:00-18:00|+6|+7|+10",
+   "angazovanja": "vise-smena|sezona",
+   "prosek": "4.9",
+   "broj_ocena": "22",
+   "zavrsene": "24"
+  },
+  {
+   "naslov": "Stefan Ilić",
+   "telefon": "+381 60 000 0203",
+   "grad": "Novi Sad, Liman",
+   "zanimanje": "Šanker|Barista",
+   "specijalizacije": "sanker|barista|latte-art",
+   "iskustvo": "3",
+   "vestine": "Espresso aparati, latte art, rad za šankom u kafiću.",
+   "jezici": "Srpski, engleski, mađarski",
+   "dnevnica": "3800",
+   "tip_lokala": "kafic|kafiterija",
+   "doba": "dan",
+   "sati_od": "07:00",
+   "sati_do": "15:00",
+   "dan": "+1|+2|+3|+4|+7|+8",
+   "angazovanja": "jedna-smena|part-time",
+   "prosek": "4.5",
+   "broj_ocena": "7",
+   "zavrsene": "8"
+  },
+  {
+   "naslov": "Ana Marković",
+   "telefon": "+381 60 000 0204",
+   "grad": "Beograd, Novi Beograd",
+   "zanimanje": "Hostesa|Konobar",
+   "specijalizacije": "restoran|proslave|vino",
+   "iskustvo": "2",
+   "vestine": "Doček gostiju, rad na konferencijama i proslavama, poznavanje vina.",
+   "jezici": "Srpski, engleski, nemački",
+   "dnevnica": "4500",
+   "tip_lokala": "hotel|sala|restoran",
+   "doba": "dan|noc",
+   "sati_od": "17:00",
+   "sati_do": "23:00",
+   "dan": "+3|+6 08:00-16:00|+9 14:00-02:00|+10|+13",
+   "angazovanja": "dogadjaj|jedna-smena",
+   "prosek": "4.6",
+   "broj_ocena": "5",
+   "zavrsene": "5"
+  },
+  {
+   "naslov": "Nikola Popović",
+   "telefon": "+381 60 000 0205",
+   "grad": "Subotica",
+   "zanimanje": "Picer|Pomoćni kuvar",
+   "specijalizacije": "topla-kuhinja|rostilj",
+   "iskustvo": "4",
+   "vestine": "Pica iz peći na drva, priprema testa, roštilj.",
+   "jezici": "Srpski, mađarski",
+   "dnevnica": "4000",
+   "tip_lokala": "restoran",
+   "doba": "dan|noc",
+   "sati_od": "12:00",
+   "sati_do": "22:00",
+   "dan": "+1|+2|+3|+4|+5|+14|+15",
+   "angazovanja": "sezona|part-time",
+   "prosek": "4.2",
+   "broj_ocena": "6",
+   "zavrsene": "6"
+  },
+  {
+   "naslov": "Milica Stojanović",
+   "telefon": "+381 60 000 0206",
+   "grad": "Niš, Medijana",
+   "zanimanje": "Poslastičar",
+   "specijalizacije": "hladna-kuhinja|haccp",
+   "iskustvo": "5",
+   "vestine": "Torte i kolači za proslave, hladna kuhinja, švedski sto.",
+   "jezici": "Srpski",
+   "dnevnica": "4500",
+   "tip_lokala": "hotel|sala|ketering",
+   "doba": "dan",
+   "sati_od": "06:00",
+   "sati_do": "14:00",
+   "dan": "+2|+3|+6|+9|+16",
+   "angazovanja": "vise-smena|dogadjaj",
+   "prosek": "4.7",
+   "broj_ocena": "9",
+   "zavrsene": "10"
+  },
+  {
+   "naslov": "Luka Đorđević",
+   "telefon": "+381 60 000 0207",
+   "grad": "Beograd, Savski venac",
+   "zanimanje": "Barmen",
+   "specijalizacije": "barmen|kokteli",
+   "iskustvo": "1",
+   "vestine": "Klasični kokteli, brza usluga na žurkama.",
+   "jezici": "Srpski, engleski",
+   "dnevnica": "4000",
+   "tip_lokala": "bar|klub",
+   "doba": "noc",
+   "zive_svirke": "da",
+   "sati_od": "20:00",
+   "sati_do": "04:00",
+   "dan": "+3|+4|+5|+10|+11|+12",
+   "angazovanja": "dogadjaj|jedna-smena"
+  },
+  {
+   "naslov": "Ivana Pavlović",
+   "telefon": "+381 60 000 0208",
+   "grad": "Kragujevac",
+   "zanimanje": "Konobar",
+   "specijalizacije": "restoran|riblji-meni|proslave",
+   "iskustvo": "7",
+   "vestine": "Svadbe i proslave, rad sa velikim grupama, riblji meni.",
+   "jezici": "Srpski",
+   "dnevnica": "4800",
+   "tip_lokala": "sala|restoran",
+   "doba": "dan|noc",
+   "sati_od": "15:00",
+   "sati_do": "01:00",
+   "dan": "+5|+6|+9|+12|+13|+19|+20",
+   "angazovanja": "dogadjaj|vise-smena",
+   "prosek": "4.4",
+   "broj_ocena": "11",
+   "zavrsene": "12"
+  },
+  {
+   "naslov": "Vuk Radović",
+   "nalog_email": "vuk.somelijer@example.test",
+   "nalog_lozinka": "Test1234!",
+   "telefon": "+381 60 000 0490",
+   "grad": "Beograd, Dorćol",
+   "zanimanje": "Somelijer|Konobar",
+   "specijalizacije": "vino|sparivanje-vina|restoran",
+   "iskustvo": "6",
+   "vestine": "WSET 2, vođenje degustacija, sparivanje vina sa menijem.",
+   "jezici": "Srpski, engleski, italijanski",
+   "tip_lokala": "Vinoteka|restoran|hotel",
+   "doba": "noc",
+   "sati_od": "17:00",
+   "sati_do": "24:00",
+   "dan": "+1|+2|+4|+5|+8|+9|+11|+12",
+   "angazovanja": "jedna-smena|dogadjaj",
+   "prosek": "4.9",
+   "broj_ocena": "11",
+   "zavrsene": "12",
+   "dnevnice": "Somelijer:9000|Konobar:6000",
+   "stalno": "da"
+  }
+ ],
+ "oglas": [
+  {
+   "naslov": "Konobar za večernju smenu",
+   "opis": "Posluživanje hrane i pića u bašti i sali, rad sa stalnom ekipom.",
+   "poslodavac": "Restoran Lipa",
+   "zanimanje": "konobar",
+   "broj_radnika": "2",
+   "vestine": "Iskustvo u restoranu, poznavanje ribljeg menija je prednost.",
+   "vrsta": "jedna-smena",
+   "datum": "+2",
+   "trajanje": "jedno veče",
+   "vreme_od": "18:00",
+   "vreme_do": "23:00",
+   "naknada": "5000",
+   "naknada_tip": "po-smeni",
+   "isplata": "Isplata po završetku smene",
+   "adresa": "Njegoševa 10",
+   "grad": "Beograd, Vračar",
+   "dogadjaj": "Redovan večernji servis",
+   "dodatni_uslovi": "Obrok obezbeđen. Crne pantalone i bela košulja."
+  },
+  {
+   "naslov": "Kuvar za riblji meni – vikend",
+   "opis": "Priprema ribljih jela na toploj liniji, rad u paru sa šefom kuhinje.",
+   "poslodavac": "Restoran Lipa",
+   "zanimanje": "kuvar",
+   "broj_radnika": "1",
+   "vestine": "Filetiranje ribe, sanitarna knjižica.",
+   "vrsta": "vise-smena",
+   "datum": "+5",
+   "trajanje": "3 vikenda",
+   "vreme_od": "10:00",
+   "vreme_do": "18:00",
+   "naknada": "900",
+   "naknada_tip": "po-satu",
+   "isplata": "Nedeljno, na račun",
+   "adresa": "Njegoševa 10",
+   "grad": "Beograd, Vračar",
+   "dogadjaj": "Vikend servis"
+  },
+  {
+   "naslov": "Barmen za DJ veče",
+   "opis": "Rad za glavnim šankom tokom DJ programa.",
+   "poslodavac": "Bar Ponoć",
+   "zanimanje": "barmen",
+   "broj_radnika": "2",
+   "vestine": "Klasični kokteli, brzina pod gužvom.",
+   "vrsta": "dogadjaj",
+   "datum": "+4",
+   "trajanje": "jedna noć",
+   "vreme_od": "21:00",
+   "vreme_do": "03:00",
+   "naknada": "7000",
+   "naknada_tip": "po-smeni",
+   "isplata": "Gotovina posle smene",
+   "adresa": "Karađorđeva 40",
+   "grad": "Beograd, Savski venac",
+   "dogadjaj": "DJ veče",
+   "zive_svirke": "da",
+   "dodatni_uslovi": "Prevoz kući obezbeđen posle smene."
+  },
+  {
+   "naslov": "Barista – jutarnja smena",
+   "opis": "Espresso pića i kafa za poneti, otvaranje lokala.",
+   "poslodavac": "Kafe Bulevar",
+   "zanimanje": "barista",
+   "broj_radnika": "1",
+   "vestine": "Rad na espresso aparatu, latte art je prednost.",
+   "vrsta": "part-time",
+   "datum": "+1",
+   "trajanje": "radnim danima, mesec dana",
+   "vreme_od": "07:00",
+   "vreme_do": "13:00",
+   "naknada": "3500",
+   "naknada_tip": "po-smeni",
+   "isplata": "Dva puta mesečno",
+   "adresa": "Bulevar oslobođenja 25",
+   "grad": "Novi Sad, Centar",
+   "dogadjaj": "Jutarnji servis"
+  },
+  {
+   "naslov": "Konobari za svadbu",
+   "opis": "Svadba za 250 gostiju: posluživanje po stolovima, piće i desert.",
+   "poslodavac": "Sala Bagrem",
+   "zanimanje": "konobar",
+   "broj_radnika": "4",
+   "vestine": "Iskustvo na svadbama i banketima.",
+   "vrsta": "dogadjaj",
+   "datum": "+9",
+   "trajanje": "jedan dan",
+   "vreme_od": "15:00",
+   "vreme_do": "01:00",
+   "naknada": "6000",
+   "naknada_tip": "po-smeni",
+   "isplata": "Posle proslave",
+   "adresa": "Kralja Petra I 12",
+   "grad": "Kragujevac",
+   "dogadjaj": "Svadba",
+   "zive_svirke": "da",
+   "dodatni_uslovi": "Večera za osoblje. Belo-crna uniforma."
+  },
+  {
+   "naslov": "Picer za sezonu",
+   "opis": "Pica iz peći na drva, priprema testa i održavanje peći.",
+   "poslodavac": "Picerija Kvadrat",
+   "zanimanje": "picer",
+   "broj_radnika": "1",
+   "vestine": "Rad sa peći na drva.",
+   "vrsta": "sezona",
+   "datum": "+14",
+   "trajanje": "tri meseca",
+   "vreme_od": "12:00",
+   "vreme_do": "22:00",
+   "naknada": "85000",
+   "naknada_tip": "mesecno",
+   "isplata": "Mesečno, na račun",
+   "adresa": "Korzo 8",
+   "grad": "Subotica",
+   "dogadjaj": "Redovan servis"
+  },
+  {
+   "naslov": "Hostesa za konferenciju",
+   "opis": "Doček i registracija učesnika, usmeravanje gostiju.",
+   "poslodavac": "Hotel Zlatni Klas",
+   "zanimanje": "hostesa",
+   "broj_radnika": "2",
+   "vestine": "Engleski jezik, prijatan nastup.",
+   "vrsta": "jedna-smena",
+   "datum": "+6",
+   "trajanje": "jedan dan",
+   "vreme_od": "08:00",
+   "vreme_do": "16:00",
+   "naknada": "4000",
+   "naknada_tip": "dnevnica",
+   "isplata": "Isplata po završetku smene",
+   "adresa": "Obrenovićeva 5",
+   "grad": "Niš, Medijana",
+   "dogadjaj": "Poslovna konferencija",
+   "dodatni_uslovi": "Ručak obezbeđen."
+  },
+  {
+   "naslov": "Konobar – prošla smena (test ocena)",
+   "opis": "Završena smena, služi za probu ocenjivanja i evidencije.",
+   "poslodavac": "Restoran Lipa",
+   "zanimanje": "konobar",
+   "broj_radnika": "1",
+   "vrsta": "jedna-smena",
+   "datum": "-3",
+   "vreme_od": "18:00",
+   "vreme_do": "23:00",
+   "naknada": "5000",
+   "naknada_tip": "po-smeni",
+   "isplata": "Isplata po završetku smene",
+   "adresa": "Njegoševa 10",
+   "grad": "Beograd, Vračar",
+   "dogadjaj": "Redovan večernji servis"
+  },
+  {
+   "naslov": "Somelijer za vinsku večer",
+   "opis": "Vinska večer za 40 gostiju: pet vina, sparivanje sa sirevima.",
+   "poslodavac": "Vinoteka Podrum",
+   "zanimanje": "Somelijer",
+   "broj_radnika": "1",
+   "vestine": "Iskustvo u vođenju degustacija.",
+   "vrsta": "dogadjaj",
+   "datum": "+4",
+   "trajanje": "jedno veče",
+   "vreme_od": "18:00",
+   "vreme_do": "23:00",
+   "naknada": "9000",
+   "naknada_tip": "po-smeni",
+   "isplata": "Isplata po završetku smene",
+   "adresa": "Kralja Petra 41",
+   "grad": "Beograd, Stari grad",
+   "dogadjaj": "Vinska večer",
+   "dodatni_uslovi": "Crna košulja. Večera obezbeđena.",
+   "duznosti": "Predstavljanje vina gostima|Točenje i sparivanje sa sirevima|Vođenje kratke degustacije",
+   "poneti": "Sanitarna knjižica|Crna košulja|Sommelier nož"
+  }
+ ],
+ "prijava": [
+  {
+   "naslov": "Marko – večernja smena u Lipi",
+   "oglas": "Konobar za večernju smenu",
+   "radnik": "Marko Jovanović",
+   "tip": "prijava",
+   "status": "potvrdjena",
+   "potvrda_radnik": "1",
+   "potvrda_poslodavac": "1",
+   "poruka": "Slobodan sam, radio sam u sličnom restoranu."
+  },
+  {
+   "naslov": "Jelena – riblji meni",
+   "oglas": "Kuvar za riblji meni – vikend",
+   "radnik": "Jelena Nikolić",
+   "tip": "prijava",
+   "status": "dogovor",
+   "potvrda_radnik": "1",
+   "poruka": "Imam iskustva sa ribljim menijem."
+  },
+  {
+   "naslov": "Luka – DJ veče",
+   "oglas": "Barmen za DJ veče",
+   "radnik": "Luka Đorđević",
+   "tip": "prijava",
+   "status": "ceka",
+   "poruka": "Može, slobodan sam te noći."
+  },
+  {
+   "naslov": "Poziv: Ana – konferencija",
+   "oglas": "Hostesa za konferenciju",
+   "radnik": "Ana Marković",
+   "tip": "poziv",
+   "status": "ceka",
+   "poruka": "Videli smo vaš profil, da li ste slobodni?"
+  },
+  {
+   "naslov": "Stefan – jutarnja smena",
+   "oglas": "Barista – jutarnja smena",
+   "radnik": "Stefan Ilić",
+   "tip": "prijava",
+   "status": "odbijena"
+  },
+  {
+   "naslov": "Marko – prošla smena u Lipi",
+   "oglas": "Konobar – prošla smena (test ocena)",
+   "radnik": "Marko Jovanović",
+   "tip": "prijava",
+   "status": "zavrsena",
+   "potvrda_radnik": "1",
+   "potvrda_poslodavac": "1"
+  },
+  {
+   "naslov": "Vuk – vinska večer u Podrumu",
+   "oglas": "Somelijer za vinsku večer",
+   "radnik": "Vuk Radović",
+   "tip": "prijava",
+   "status": "ceka",
+   "poruka": "Vodio sam degustacije za grupe do 60 ljudi."
+  }
+ ],
+ "ocena": [
+  {
+   "prijava": "Marko – prošla smena u Lipi",
+   "ocenjuje": "radnik",
+   "ocena": "5",
+   "opis": "Odlična ekipa, isplata odmah posle smene."
+  },
+  {
+   "prijava": "Marko – prošla smena u Lipi",
+   "ocenjuje": "poslodavac",
+   "ocena": "5",
+   "opis": "Tačan i profesionalan, gosti su bili zadovoljni."
+  }
+ ],
+ "poruka": [
+  {
+   "radnik": "Marko Jovanović",
+   "poslodavac": "Restoran Lipa",
+   "oglas": "Konobar za večernju smenu",
+   "od": "radnik",
+   "opis": "Zdravo, da li je potrebna bela košulja za subotu?"
+  },
+  {
+   "radnik": "Marko Jovanović",
+   "poslodavac": "Restoran Lipa",
+   "oglas": "Konobar za večernju smenu",
+   "od": "poslodavac",
+   "opis": "Zdravo Marko, jeste – bela košulja i crne pantalone. Vidimo se u 17:45."
+  },
+  {
+   "radnik": "Marko Jovanović",
+   "poslodavac": "Restoran Lipa",
+   "oglas": "Konobar za večernju smenu",
+   "od": "radnik",
+   "opis": "Važi, hvala!"
+  },
+  {
+   "radnik": "Jelena Nikolić",
+   "poslodavac": "Restoran Lipa",
+   "oglas": "Kuvar za riblji meni – vikend",
+   "od": "poslodavac",
+   "opis": "Jelena, možete li da dođete pola sata ranije prvog vikenda?"
+  },
+  {
+   "radnik": "Jelena Nikolić",
+   "poslodavac": "Restoran Lipa",
+   "oglas": "Kuvar za riblji meni – vikend",
+   "od": "radnik",
+   "opis": "Mogu, potvrđujem."
+  },
+  {
+   "radnik": "Luka Đorđević",
+   "poslodavac": "Bar Ponoć",
+   "oglas": "Barmen za DJ veče",
+   "od": "radnik",
+   "opis": "Da li radim na glavnom ili pomoćnom šanku?"
+  }
+ ]
+}

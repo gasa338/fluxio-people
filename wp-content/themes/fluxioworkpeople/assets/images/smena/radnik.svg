@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-labelledby="t">
+  <title id="t">Kuvar sa telefonom dobija obaveštenje o novoj smeni</title>
+  <circle cx="260" cy="230" r="180" fill="#e8f0fd"/>
+  <circle cx="96" cy="96" r="26" fill="#fff3cc"/>
+  <rect x="80" y="380" width="360" height="10" rx="5" fill="#c9d8f5"/>
+  <!-- noge -->
+  <rect x="226" y="296" width="24" height="82" rx="8" fill="#2b2140"/>
+  <rect x="258" y="296" width="24" height="82" rx="8" fill="#2b2140"/>
+  <rect x="218" y="370" width="36" height="12" rx="6" fill="#1a1a2e"/>
+  <rect x="256" y="370" width="36" height="12" rx="6" fill="#1a1a2e"/>
+  <!-- bluza kuvara -->
+  <path d="M206 186c8-12 26-18 48-18s40 6 48 18l8 118h-112z" fill="#ffffff" stroke="#d6e0f2" stroke-width="2"/>
+  <circle cx="246" cy="206" r="3" fill="#1d6ae5"/><circle cx="262" cy="206" r="3" fill="#1d6ae5"/>
+  <circle cx="246" cy="226" r="3" fill="#1d6ae5"/><circle cx="262" cy="226" r="3" fill="#1d6ae5"/>
+  <rect x="214" y="256" width="80" height="66" rx="6" fill="#1d6ae5"/>
+  <path d="M240 176l14 16 14-16" fill="#ffc729"/>
+  <!-- ruke i telefon -->
+  <path d="M212 194c-10 24-6 54 14 66" stroke="#ffffff" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <path d="M298 194c14 22 10 52-14 66" stroke="#ffffff" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <rect x="236" y="232" width="38" height="62" rx="7" fill="#000b50"/>
+  <rect x="241" y="239" width="28" height="44" rx="3" fill="#ffc729"/>
+  <circle cx="232" cy="262" r="9" fill="#c98e66"/><circle cx="278" cy="262" r="9" fill="#c98e66"/>
+  <!-- glava i kapa -->
+  <rect x="244" y="150" width="20" height="22" rx="6" fill="#c98e66"/>
+  <circle cx="254" cy="128" r="28" fill="#c98e66"/>
+  <path d="M226 106h56v-12a14 14 0 0 0-4-28 18 18 0 0 0-24-8 18 18 0 0 0-24 8 14 14 0 0 0-4 28z" fill="#ffffff" stroke="#d6e0f2" stroke-width="2"/>
+  <rect x="226" y="98" width="56" height="12" rx="3" fill="#ffffff" stroke="#d6e0f2" stroke-width="2"/>
+  <circle cx="245" cy="132" r="2.5" fill="#2b2140"/><circle cx="263" cy="132" r="2.5" fill="#2b2140"/>
+  <path d="M245 143c6 4 12 4 18 0" stroke="#2b2140" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- obaveštenje -->
+  <rect x="300" y="86" width="196" height="72" rx="16" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <rect x="300" y="86" width="196" height="72" rx="16" fill="#ffffff"/>
+  <rect x="314" y="100" width="44" height="44" rx="12" fill="#000b50"/>
+  <path d="M326 128v-8a10 10 0 0 1 20 0v8l3 3h-26z" fill="none" stroke="#ffc729" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="370" y="118" font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="800" fill="#000b50">Nova smena</text>
+  <text x="370" y="138" font-family="Manrope, Arial, sans-serif" font-size="12.5" fill="#5b6385">Vračar · subota</text>
+  <!-- kalendar slobodnih dana -->
+  <rect x="24" y="226" width="164" height="128" rx="16" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <rect x="24" y="226" width="164" height="128" rx="16" fill="#ffffff"/>
+  <text x="40" y="252" font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="800" fill="#000b50">Slobodan sam</text>
+  <g font-family="Manrope, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+    <rect x="38" y="264" width="24" height="24" rx="7" fill="#e8f0fd"/><text x="50" y="280" fill="#5b6385">P</text>
+    <rect x="68" y="264" width="24" height="24" rx="7" fill="#1d6ae5"/><text x="80" y="280" fill="#ffffff">U</text>
+    <rect x="98" y="264" width="24" height="24" rx="7" fill="#e8f0fd"/><text x="110" y="280" fill="#5b6385">S</text>
+    <rect x="128" y="264" width="24" height="24" rx="7" fill="#1d6ae5"/><text x="140" y="280" fill="#ffffff">Č</text>
+    <rect x="158" y="264" width="24" height="24" rx="7" fill="#e8f0fd" transform="translate(-8 0)"/><text x="162" y="280" fill="#5b6385">P</text>
+    <rect x="38" y="296" width="24" height="24" rx="7" fill="#ffc729"/><text x="50" y="312" fill="#000b50">S</text>
+    <rect x="68" y="296" width="24" height="24" rx="7" fill="#ffc729"/><text x="80" y="312" fill="#000b50">N</text>
+  </g>
+  <text x="40" y="340" font-family="Manrope, Arial, sans-serif" font-size="11.5" fill="#5b6385">4 dana ove nedelje</text>
+</svg>

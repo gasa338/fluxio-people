@@ -1,0 +1,423 @@
+/*
+ * Smena – Tailwind CSS (v4)
+ *
+ * Build:  npm run build   → assets/css/smena.css (+ assets/css/editor-info.css)
+ * Watch:  npm run watch
+ *
+ * Dizajn sistem (boje, fontovi, radijusi, senke) je u src/tokeni.css – po uzoru na styles.css iz dizajna.
+ * Komponente .smena-* su ispod; ekrani (views/*.php) koriste te klase + Tailwind utilitije.
+ */
+
+@import "tailwindcss" source(none);
+@import "./tokeni.css";
+@import "./info.css"; /* Informativne / SEO stranice (pravila van slojeva). */
+@import "./izgled.css"; /* Izgled po uzoru na "jobi": hero, filteri, kartice, kontrolna tabla. */
+
+@source "../views";
+@source "../chat";
+@source "../planer";
+@source "../cv";
+@source "../dashboard";
+@source "../pomoc";
+@source "../mejlovi";
+@source "../whatsapp";
+@source "../sistem";
+@source "../inc";
+@source "../templates";
+@source "../parts";
+@source "../assets/js";
+@source "../patterns/smena-*.php";
+
+/* ---------------------------------------------------------------------
+ * Osnova
+ * ------------------------------------------------------------------ */
+@layer base {
+	* {
+		border-color: var(--color-border);
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	/* fieldset po defaultu ne može biti uži od sadržaja (min-content) – na uskom ekranu pravi vodoravni skrol */
+	fieldset {
+		min-width: 0;
+	}
+
+	body {
+		@apply bg-background font-sans text-foreground antialiased;
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+
+	h1,
+	h2,
+	h3,
+	.font-display {
+		font-family: var(--font-display);
+		letter-spacing: 0;
+	}
+
+	a {
+		@apply text-primary;
+	}
+
+	button,
+	a,
+	input,
+	textarea,
+	select {
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-ring);
+		outline-offset: 2px;
+	}
+}
+
+/*
+ * Pravila VAN slojeva – moraju da nadjačaju WP global styles (koji takođe nisu u sloju).
+ * Blok tema dodaje razmak između header/main/footer – aplikaciji ne treba.
+ */
+.wp-site-blocks > * {
+	margin-block-start: 0;
+}
+
+/*
+ * Lepljiva navigacija: omotač zaglavlja (<header class="smena-site-header">) je visok koliko i sam meni,
+ * pa se sticky traka unutar njega ne bi lepila. "display: contents" uklanja omotač iz rasporeda –
+ * traka se lepi za vrh cele stranice (promo traka iznad nje odlazi pri skrolovanju).
+ */
+.smena-site-header {
+	display: contents;
+}
+
+/* Prijavljen administrator: WP traka je fiksirana na vrhu (32 px; na užem ekranu od 782 px nije fiksirana). */
+@media (min-width: 783px) {
+	.admin-bar .smena-zaglavlje {
+		top: 32px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+/* ---------------------------------------------------------------------
+ * Komponente (koriste se u /views i u fields.php)
+ * ------------------------------------------------------------------ */
+@layer components {
+	/* Raspored: puna širina na mobilnom (mobile first), do 1320px na desktopu. */
+	.smena-container {
+		@apply mx-auto w-full max-w-[1320px] px-5 md:px-8;
+	}
+
+	/* Tipografija */
+	.smena-h1 {
+		@apply font-display text-3xl leading-tight font-bold text-foreground sm:text-4xl;
+	}
+
+	.smena-lead {
+		@apply text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8;
+	}
+
+	.smena-muted {
+		@apply text-sm leading-6 text-muted-foreground;
+	}
+
+	.smena-kicker {
+		@apply text-xs leading-5 font-bold tracking-wide text-primary uppercase;
+	}
+
+	/* Kartica (surface-card iz dizajna) */
+	.smena-card {
+		@apply rounded-2xl border border-border bg-card text-card-foreground shadow-soft;
+	}
+
+	.smena-tag {
+		@apply inline-flex w-fit items-center rounded-xl bg-secondary px-3 py-1 text-xs leading-5 font-bold text-secondary-foreground;
+	}
+
+	.smena-badge {
+		@apply inline-flex min-w-5 items-center justify-center rounded-full bg-highlight px-1.5 text-xs leading-5 font-bold text-highlight-foreground;
+	}
+
+	/* Dugmad – zaobljena ("pilule"), bold */
+	.smena-btn,
+	.smena-btn-outline {
+		@apply inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm leading-5 font-bold no-underline transition-all disabled:cursor-not-allowed disabled:opacity-50;
+	}
+
+	.smena-btn {
+		@apply bg-primary text-primary-foreground shadow-sm hover:bg-primary/90;
+	}
+
+	.smena-btn-outline {
+		@apply border border-input bg-card text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground;
+	}
+
+	.smena-btn-sm {
+		@apply min-h-10 px-4 py-2 text-sm;
+	}
+
+	.smena-link {
+		@apply cursor-pointer text-sm leading-6 font-bold text-primary no-underline underline-offset-4 hover:underline;
+	}
+
+	/* Prekidač Radnici | Poslovi */
+	.smena-tab,
+	.smena-tab-radio span {
+		@apply flex flex-1 cursor-pointer justify-center rounded-full px-4 py-2.5 text-sm leading-5 font-bold text-muted-foreground no-underline transition-colors hover:text-foreground;
+	}
+
+	.smena-tab.is-active,
+	.smena-tab-radio input:checked + span {
+		@apply bg-card text-primary shadow-sm;
+	}
+
+	.smena-tab-radio {
+		@apply flex flex-1;
+	}
+
+	.smena-tab-radio input {
+		@apply sr-only;
+	}
+
+	/* Čipovi / pilule */
+	/* Polja forme (smena-chip-check, smena-input…) su u assets/css/backend-meta.css – isti stil u administraciji i na sajtu. */
+	.smena-pill {
+		@apply inline-flex cursor-pointer items-center gap-1 rounded-full border border-border bg-background px-3 py-2 text-xs leading-5 font-bold text-muted-foreground no-underline transition-colors hover:text-foreground;
+	}
+
+	.smena-pill.is-active {
+		@apply border-primary bg-secondary text-primary;
+	}
+
+	/* Mobilni meni (☰ / ✕) */
+	.smena-meni > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.smena-meni:not([open]) .smena-meni-zatvori,
+	.smena-meni[open] .smena-meni-otvori {
+		@apply hidden;
+	}
+
+	/* Logo (logo-mark iz dizajna) */
+	.smena-logo-mark {
+		@apply inline-flex size-9 items-center justify-center rounded-[0.85rem] bg-primary text-primary-foreground;
+		transform: rotate(-4deg);
+	}
+
+	/* Gornja navigacija (desktop) */
+	.smena-topnav {
+		@apply inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground no-underline transition-colors hover:text-foreground;
+	}
+
+	.smena-topnav.is-active {
+		@apply bg-secondary text-primary;
+	}
+
+	.smena-legenda {
+		@apply ml-2 inline-flex items-center gap-1 whitespace-nowrap;
+	}
+
+	.smena-legenda::before {
+		content: "";
+		@apply inline-block size-3 rounded border;
+	}
+
+	.smena-legenda.is-slobodan::before {
+		@apply border-primary bg-primary;
+	}
+
+	.smena-legenda.is-zauzet::before {
+		@apply border-warning-border bg-warning;
+	}
+
+	/* Zvezdice za ocenu (radio dugmad u obrnutom redu: 5 → 1) */
+	.smena-stars {
+		@apply flex flex-row-reverse justify-end gap-1 border-0 p-0;
+	}
+
+	.smena-stars input {
+		@apply sr-only;
+	}
+
+	.smena-stars label {
+		@apply cursor-pointer text-4xl leading-none text-border transition;
+	}
+
+	.smena-stars input:checked ~ label,
+	.smena-stars label:hover,
+	.smena-stars label:hover ~ label {
+		@apply text-highlight;
+	}
+
+	/* Poruke posle slanja forme */
+	.smena-notice {
+		@apply rounded-2xl border border-success bg-success p-4 text-sm font-semibold text-success-foreground;
+	}
+
+	.smena-notice-error {
+		@apply border-warning-border bg-warning text-warning-foreground;
+	}
+
+	/* Linkovi u sadržaju pravljenom Gutenberg blokovima (paragraf, lista, tabela) – linkovi bez klase.
+	   Linkovi u ekranima aplikacije uvek imaju svoje klase, pa ih ovo ne dira. */
+	.wp-block-post-content :is(p, li, td, figcaption) > a:not([class]) {
+		@apply font-semibold text-primary underline-offset-4 hover:text-primary-hover hover:underline;
+	}
+
+	/* Tekstualne stranice (blog, uslovi korišćenja) */
+	.smena-prose {
+		@apply flex flex-col gap-5 py-10 lg:py-14;
+	}
+
+	.smena-prose p,
+	.smena-prose li {
+		@apply leading-8;
+	}
+
+	.smena-prose h2 {
+		@apply mt-4 font-display text-2xl font-bold;
+	}
+
+	.smena-prose h3 {
+		@apply mt-3 font-display text-xl font-bold;
+	}
+
+	.smena-prose ul {
+		@apply list-disc pl-6;
+	}
+
+	.smena-prose ol {
+		@apply list-decimal pl-6;
+	}
+
+	.smena-prose a {
+		@apply underline underline-offset-4;
+	}
+
+	.smena-prose .wp-block-post-template {
+		@apply flex flex-col gap-4;
+	}
+
+	.smena-prose .smena-card {
+		@apply p-5;
+	}
+
+	/* Iskačući prozor (planer): na mobilnom kao "sheet" odozdo, na desktopu centriran */
+	.smena-dialog {
+		@apply m-0 mt-auto max-h-[88vh] w-full max-w-none overflow-y-auto rounded-t-3xl border border-border bg-card p-5 text-foreground shadow-lift sm:m-auto sm:max-w-lg sm:rounded-3xl sm:p-7;
+	}
+
+	.smena-dialog::backdrop {
+		background: color-mix(in oklab, var(--foreground) 45%, transparent);
+		backdrop-filter: blur(2px);
+	}
+
+	/* Ćelija kalendara */
+	.smena-kal-dan {
+		@apply flex min-h-16 flex-col items-stretch gap-1 rounded-xl border border-border bg-card p-1.5 text-left transition-colors sm:min-h-24 sm:p-2;
+	}
+
+	button.smena-kal-dan {
+		@apply cursor-pointer hover:border-primary hover:shadow-soft;
+	}
+
+	.smena-kal-dan.is-slobodan {
+		@apply border-primary/40 bg-secondary;
+	}
+
+	.smena-kal-dan.is-van {
+		@apply border-transparent bg-transparent opacity-40;
+	}
+
+	.smena-kal-dan.is-danas .smena-kal-broj {
+		@apply rounded-full bg-primary px-1.5 text-primary-foreground;
+	}
+
+	.smena-kal-oznaka {
+		@apply block truncate rounded-md px-1 py-0.5 text-[10px] leading-3 font-bold sm:text-[11px];
+	}
+
+	/* Donja navigacija na mobilnom (safe-bottom iz dizajna) */
+	.smena-safe-bottom {
+		padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+	}
+}
+
+/*
+ * WooCommerce poruke (prijava, registracija, lozinka, plaćanje) u izgledu .smena-notice.
+ * Namerno VAN @layer: WooCommerce CSS nije u sloju, pa bi inače uvek pobedio.
+ */
+.woocommerce-notices-wrapper:empty {
+	display: none;
+}
+
+.woocommerce-notices-wrapper .woocommerce-error,
+.woocommerce-notices-wrapper .woocommerce-message,
+.woocommerce-notices-wrapper .woocommerce-info,
+.woocommerce-notices-wrapper .wc-block-components-notice-banner {
+	@apply m-0 flex list-none items-start gap-3 rounded-2xl border border-success bg-success p-4 text-sm leading-6 font-semibold text-success-foreground;
+	padding: 1rem !important; /* WooCommerce ovde koristi !important */
+}
+
+.woocommerce-notices-wrapper .woocommerce-error,
+.woocommerce-notices-wrapper .wc-block-components-notice-banner.is-error {
+	@apply border-warning-border bg-warning text-warning-foreground;
+}
+
+.woocommerce-notices-wrapper .woocommerce-error::before,
+.woocommerce-notices-wrapper .woocommerce-message::before,
+.woocommerce-notices-wrapper .woocommerce-info::before {
+	display: none;
+}
+
+.woocommerce-notices-wrapper .wc-block-components-notice-banner > svg {
+	@apply mt-0.5 size-5 shrink-0 rounded-full bg-transparent fill-current p-0;
+}
+
+.woocommerce-notices-wrapper .wc-block-components-notice-banner > .wc-block-components-notice-banner__content {
+	@apply flex min-w-0 flex-1 flex-col gap-1 p-0;
+}
+
+.woocommerce-notices-wrapper .wc-block-components-notice-banner > .wc-block-components-notice-banner__content ul,
+.woocommerce-notices-wrapper .wc-block-components-notice-banner > .wc-block-components-notice-banner__content ol {
+	@apply m-0 flex list-none flex-col gap-1 p-0;
+}
+
+.woocommerce-notices-wrapper .wc-block-components-notice-banner > .wc-block-components-notice-banner__content .wc-block-components-notice-banner__summary {
+	@apply m-0 font-bold;
+}
+
+.woocommerce-notices-wrapper .woocommerce-error li,
+.woocommerce-notices-wrapper .woocommerce-message li,
+.woocommerce-notices-wrapper .woocommerce-info li {
+	@apply m-0 p-0;
+}
+
+.woocommerce-notices-wrapper a {
+	@apply underline;
+}
+
+.smena-nalog .woocommerce-privacy-policy-text,
+.smena-nalog .woocommerce-privacy-policy-text p {
+	@apply m-0 text-xs leading-5 text-muted-foreground;
+}
+
+/* WooCommerce stavlja fokus na poruku (čitači ekrana je odmah pročitaju) – bez vidljivog okvira. */
+.woocommerce-notices-wrapper [role="alert"]:focus,
+.woocommerce-notices-wrapper [tabindex="-1"]:focus {
+	outline: none;
+	box-shadow: none;
+}

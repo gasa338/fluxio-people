@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-labelledby="t">
+  <title id="t">Radnik i vlasnica lokala se rukuju</title>
+  <circle cx="260" cy="226" r="182" fill="#e8f0fd"/>
+  <rect x="70" y="376" width="380" height="10" rx="5" fill="#c9d8f5"/>
+  <!-- leva osoba: radnik (prsluk) -->
+  <rect x="146" y="290" width="22" height="82" rx="8" fill="#000b50"/>
+  <rect x="174" y="290" width="22" height="82" rx="8" fill="#000b50"/>
+  <rect x="140" y="366" width="32" height="12" rx="6" fill="#1a1a2e"/><rect x="172" y="366" width="32" height="12" rx="6" fill="#1a1a2e"/>
+  <path d="M132 180c6-10 22-14 39-14s33 4 39 14l8 118h-94z" fill="#ffffff"/>
+  <path d="M136 190l18-20 17 40 17-40 18 20-6 108h-58z" fill="#1d6ae5"/>
+  <path d="M136 188c-12 26-14 60-4 84" stroke="#ffffff" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <path d="M206 192c18 16 34 34 46 52" stroke="#ffffff" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <rect x="162" y="148" width="18" height="22" rx="6" fill="#e0a882"/>
+  <circle cx="171" cy="126" r="27" fill="#e0a882"/>
+  <path d="M144 122c-2-20 12-32 28-32 18 0 28 12 26 28-10-8-26-10-38-6-6 2-12 6-16 10z" fill="#2b2140"/>
+  <circle cx="162" cy="130" r="2.5" fill="#2b2140"/><circle cx="180" cy="130" r="2.5" fill="#2b2140"/>
+  <path d="M163 141c5 4 11 4 16 0" stroke="#2b2140" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- desna osoba: vlasnica (sako) -->
+  <rect x="322" y="290" width="22" height="82" rx="8" fill="#2b2140"/>
+  <rect x="350" y="290" width="22" height="82" rx="8" fill="#2b2140"/>
+  <rect x="316" y="366" width="32" height="12" rx="6" fill="#1a1a2e"/><rect x="348" y="366" width="32" height="12" rx="6" fill="#1a1a2e"/>
+  <path d="M308 180c6-10 22-14 39-14s33 4 39 14l8 118h-94z" fill="#000b50"/>
+  <path d="M334 170l13 26 13-26z" fill="#fff3cc"/>
+  <path d="M386 188c12 26 14 60 4 84" stroke="#000b50" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <path d="M312 192c-18 16-34 34-46 52" stroke="#000b50" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <rect x="338" y="148" width="18" height="22" rx="6" fill="#c98e66"/>
+  <circle cx="347" cy="126" r="27" fill="#c98e66"/>
+  <path d="M318 132c-4-26 10-42 30-42s34 16 28 44c-2-14-8-24-16-28-10 6-28 8-42 26z" fill="#5a2d1a"/>
+  <path d="M374 130c4 14 2 30-4 40" stroke="#5a2d1a" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="338" cy="130" r="2.5" fill="#2b2140"/><circle cx="356" cy="130" r="2.5" fill="#2b2140"/>
+  <path d="M339 141c5 4 11 4 16 0" stroke="#2b2140" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- rukovanje -->
+  <circle cx="252" cy="246" r="12" fill="#e0a882"/>
+  <circle cx="266" cy="246" r="12" fill="#c98e66"/>
+  <!-- srce -->
+  <circle cx="259" cy="118" r="34" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <circle cx="259" cy="118" r="34" fill="#ffffff"/>
+  <path d="M259 134s-16-9-16-21a8.5 8.5 0 0 1 16-4 8.5 8.5 0 0 1 16 4c0 12-16 21-16 21z" fill="#ffc729"/>
+  <!-- ocene -->
+  <rect x="22" y="58" width="112" height="44" rx="14" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <rect x="22" y="58" width="112" height="44" rx="14" fill="#ffffff"/>
+  <path d="m44 70 3 6 6.6 1-4.8 4.6 1.1 6.5-5.9-3.1-5.9 3.1 1.1-6.5-4.8-4.6 6.6-1z" fill="#ffc729"/>
+  <text x="60" y="86" font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="800" fill="#000b50">4,8</text>
+  <rect x="390" y="58" width="112" height="44" rx="14" fill="#000b50" fill-opacity=".1" transform="translate(0 7)"/>
+  <rect x="390" y="58" width="112" height="44" rx="14" fill="#ffffff"/>
+  <path d="m412 70 3 6 6.6 1-4.8 4.6 1.1 6.5-5.9-3.1-5.9 3.1 1.1-6.5-4.8-4.6 6.6-1z" fill="#ffc729"/>
+  <text x="428" y="86" font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="800" fill="#000b50">4,9</text>
+</svg>

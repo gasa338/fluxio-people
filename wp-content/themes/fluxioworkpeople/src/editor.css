@@ -1,0 +1,19 @@
+/*
+ * Stilovi informativnih stranica za blok editor (bez Tailwind preflight-a).
+ * Build: npm run build → assets/css/editor-info.css
+ */
+@import "tailwindcss/theme" source(none);
+@import "tailwindcss/utilities" source(none);
+@import "./tokeni.css";
+@import "./info.css"; /* Informativne / SEO stranice (pravila van slojeva). */
+
+@source "../patterns/smena-*.php";
+
+.smena-container {
+	@apply mx-auto w-full max-w-[74rem] px-5 md:px-8;
+}
+
+.editor-styles-wrapper {
+	font-family: var(--font-sans);
+	color: var(--foreground);
+}
