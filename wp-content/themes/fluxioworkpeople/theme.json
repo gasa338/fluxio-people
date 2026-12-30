@@ -777,40 +777,5 @@
 				}
 			}
 		}
-	},
-	"templateParts": [
-		{
-			"area": "header",
-			"name": "header",
-			"title": "Zaglavlje aplikacije"
-		},
-		{
-			"area": "footer",
-			"name": "footer",
-			"title": "Podnožje i navigacija"
-		}
-	],
-	"customTemplates": [
-		{
-			"name": "page-no-title",
-			"postTypes": [
-				"page"
-			],
-			"title": "Ekran aplikacije (bez naslova)"
-		},
-		{
-			"name": "page-tekst",
-			"postTypes": [
-				"page"
-			],
-			"title": "Tekstualna stranica (sa naslovom)"
-		},
-		{
-			"name": "page-info",
-			"postTypes": [
-				"page"
-			],
-			"title": "Informativna stranica (SEO)"
-		}
-	]
+	}
 }

@@ -48,7 +48,7 @@ Novo uputstvo: napravi ga u Baza znanja sa željenom adresom i stavi `smena_pomo
 | `inc/cpt.php` | tip sadržaja `uputstvo` (`/uputstvo/{adresa}/`), teme `uputstvo_tema`, kolona „Ključ“ |
 | `inc/sadrzaj.php` | početna uputstva i teme (`smena_pomoc_upisi_pocetna`, opcija `smena_pomoc_v1`) |
 | `inc/prikaz.php` | `smena_pomoc_link()`, iskačući prozor (`wp_footer`), REST `GET /wp-json/smena/v1/pomoc/{ključ}`, stranica /pomoc/, linkovi u podnožju i kontrolnoj tabli, admin stranica |
-| `views/pocetna.php`, `views/uputstvo.php` | stranice baze znanja |
-| `templates/single-uputstvo.html` | šablon blok teme za jedno uputstvo |
+| `views/pocetna.php` | /pomoc/ i teme (`taxonomy-uputstvo_tema.php`) |
+| `single-uputstvo.php` (koren teme) | jedno uputstvo |
 
 JS: `assets/js/smena.js`, odeljak 9 (fetch, keš, rezerva: stranica uputstva). CSS: `src/izgled.css`, odeljak „Baza znanja“.

@@ -5,7 +5,7 @@
  * Watch:  npm run watch
  *
  * Dizajn sistem (boje, fontovi, radijusi, senke) je u src/tokeni.css – po uzoru na styles.css iz dizajna.
- * Komponente .smena-* su ispod; ekrani (views/*.php) koriste te klase + Tailwind utilitije.
+ * Komponente .smena-* su ispod; šabloni teme (*.php u korenu, template-parts/) i moduli koriste te klase + Tailwind utilitije.
  */
 
 @import "tailwindcss" source(none);
@@ -13,7 +13,11 @@
 @import "./info.css"; /* Informativne / SEO stranice (pravila van slojeva). */
 @import "./izgled.css"; /* Izgled po uzoru na "jobi": hero, filteri, kartice, kontrolna tabla. */
 
-@source "../views";
+@source "../*.php"; /* Šabloni u korenu teme: header.php, footer.php, single-*.php, archive-*.php… */
+@source "../ekrani"; /* Ekrani naloga (kratki kodovi [smena_profil]…) */
+@source "../template-parts";
+@source "../page-templates";
+@source "../woocommerce";
 @source "../chat";
 @source "../planer";
 @source "../cv";
@@ -23,8 +27,6 @@
 @source "../whatsapp";
 @source "../sistem";
 @source "../inc";
-@source "../templates";
-@source "../parts";
 @source "../assets/js";
 @source "../patterns/smena-*.php";
 
@@ -79,14 +81,31 @@
 
 /*
  * Pravila VAN slojeva – moraju da nadjačaju WP global styles (koji takođe nisu u sloju).
- * Blok tema dodaje razmak između header/main/footer – aplikaciji ne treba.
+ * Omotač cele strane (header.php → <div class="smena-sajt">): bez razmaka između header/main/footer.
  */
-.wp-site-blocks > * {
+.smena-sajt > * {
 	margin-block-start: 0;
 }
 
+/* "Preskoči na sadržaj" (header.php): skriveno dok se ne dođe tasterom Tab. */
+.smena-preskoci {
+	position: absolute;
+	top: -100px;
+	left: 0.5rem;
+	z-index: 100;
+	padding: 0.75rem 1.25rem;
+	border-radius: 0.75rem;
+	background: var(--color-card);
+	color: var(--color-foreground);
+	font-weight: 700;
+}
+
+.smena-preskoci:focus {
+	top: 0.5rem;
+}
+
 /*
- * Lepljiva navigacija: omotač zaglavlja (<header class="smena-site-header">) je visok koliko i sam meni,
+ * Lepljiva navigacija: omotač zaglavlja (header.php → <header class="smena-site-header">) je visok koliko i sam meni,
  * pa se sticky traka unutar njega ne bi lepila. "display: contents" uklanja omotač iz rasporeda –
  * traka se lepi za vrh cele stranice (promo traka iznad nje odlazi pri skrolovanju).
  */
@@ -189,6 +208,28 @@
 
 	.smena-tab-radio input {
 		@apply sr-only;
+	}
+
+	/* Polje za lozinku sa dugmetom „oko“ (template-parts/polje-lozinka.php, smena.js odeljak 13) */
+	.smena-lozinka {
+		@apply relative;
+	}
+
+	.smena-lozinka .smena-input {
+		@apply pr-12;
+	}
+
+	.smena-lozinka-oko {
+		@apply absolute inset-y-0 right-0 flex w-12 cursor-pointer items-center justify-center rounded-r-[1.25rem] bg-transparent text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary;
+	}
+
+	.smena-lozinka-oko .smena-oko-sakrij,
+	.smena-lozinka-oko[aria-pressed="true"] .smena-oko-pokazi {
+		@apply hidden;
+	}
+
+	.smena-lozinka-oko[aria-pressed="true"] .smena-oko-sakrij {
+		@apply block;
 	}
 
 	/* Čipovi / pilule */
@@ -362,6 +403,35 @@
  */
 .woocommerce-notices-wrapper:empty {
 	display: none;
+}
+
+/* Logo sajta (inc/logo.php): fiksna visina, širina sama. Slika se otprema 2× veća → oštra na retina ekranima.
+   Van sloja zbog WooCommerce pravila .woocommerce-page img { height: auto } (korpa, plaćanje, prijava, registracija). */
+.smena-sajt-logo img {
+	display: block;
+	width: auto;
+	height: 2.5rem; /* 40 px – mobilni */
+	max-width: 11rem;
+	object-fit: contain;
+	object-position: left center;
+}
+
+@media (min-width: 48rem) {
+	.smena-sajt-logo img {
+		height: 3rem; /* 48 px – otpremi 96 px */
+		max-width: 14rem;
+	}
+}
+
+/* Prijava i registracija ([woocommerce_my_account] → woocommerce/myaccount/form-login.php):
+   WooCommerce formama dodaje okvir, unutrašnji razmak i marginu – izgled daje tema. */
+.woocommerce .smena-nalog form.login,
+.woocommerce .smena-nalog form.register {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	text-align: left;
 }
 
 .woocommerce-notices-wrapper .woocommerce-error,

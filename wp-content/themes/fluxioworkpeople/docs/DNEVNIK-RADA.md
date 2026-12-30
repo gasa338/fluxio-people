@@ -1782,3 +1782,112 @@ Logo u `views/partials/header.php` bio je upisan u kod (ikonica + naziv) i nije 
 
 ### Otvoreno
 - Otpremiti pravi logo: Izgled → Prilagodi → Identitet sajta (po potrebi i svetlu verziju za zelenu traku).
+
+## Unos 37 – 2026-12-30 – Klasična PHP tema: header.php / footer.php, šablon po CPT-u, SEO prepušten dodatku
+
+### Zahtev
+`inc/seo.php` je upravljao SEO-om cele teme; SEO će raditi dodatak (Yoast / Rank Math). Vratiti klasičnu strukturu: `header.php` i `footer.php` u korenu teme, svaki CPT ima svoj šablon i ceo HTML + PHP ekrana je u njemu (pomoćne funkcije ostaju u `inc/`). Dogovoreno: noindex i JobPosting ostaju u teme; tema postaje klasična (bez `templates/*.html` i `parts/*.html`); deo koji se koristi samo na jednom mestu ide direktno u šablon, deo sa 2+ mesta u `template-parts/`; ekrani aplikacije su `page-{slug}.php`, moduli ostaju u folderima.
+
+### Urađeno
+- **Obrisano:** `inc/seo.php`, `templates/`, `parts/`, ceo folder `views/` (uključujući `views/pocetna.php` i `smena_landing_html()`), `pomoc/views/uputstvo.php`; iz `theme.json` izbačeni `templateParts` i `customTemplates`.
+- **Koren teme:** `header.php` (head, viewport, link „Preskoči na sadržaj“, meni, logo, fioka), `footer.php` (podnožje, donja navigacija na telefonu, `wp_footer`), `index.php` (blog, arhiva, pretraga – srpska forma), `single.php`, `page.php`, `front-page.php`, `404.php`.
+- **Šablon po CPT-u (ceo HTML):** `single-oglas.php` (sa karticom „O lokalu“), `single-radnik.php` (sa trakom dana), `single-poslodavac.php`, `single-uputstvo.php`; `archive-oglas.php`, `archive-radnik.php` (kartica radnika u šablonu), `archive-poslodavac.php` (kartica lokala u šablonu); `taxonomy-zanimanje.php` / `taxonomy-tip_lokala.php` učitavaju odgovarajuću arhivu, `taxonomy-uputstvo_tema.php` bazu znanja.
+- **Ekrani aplikacije:** `page-objavi-smenu.php`, `page-moje-smene.php`, `page-istorija.php`, `page-profil.php`, `page-ocene.php`, `page-pretplata.php`, `page-prijava.php`, `page-registracija.php` (WordPress ih bira po slugu stranice).
+- **`page-templates/`:** `info.php` („Informativna stranica (SEO)“) i `tekst.php` („Tekstualna stranica (sa naslovom)“).
+- **`template-parts/`** (premešteno iz `views/partials/`, čita `$args`): card-oglas, vrsta-oznaka, cena-istaknuta, podeli, profil-hero, ocene-lista, hero, berza-filteri (klizač cene uključen u fajl), rezultati-traka, pagination, datum-izbor, tabs-smene, prijava-card, forma-prijava, kontakt-forma, najnovije-smene. Svi pozivi → `get_template_part()`, i u modulima.
+- **`inc/pretrazivaci.php` (novo):** noindex (WordPress, Yoast, Rank Math) za privatne ekrane, profile radnika, istekle/popunjene oglase i filtrirane liste; izbacivanje iz mape sajta; JobPosting za aktivan oglas. Filteri `smena_noindex_stranice`, `smena_indeksiraj_radnike`, `smena_job_posting`. `lang="sr-Latn-RS"` premešten u `inc/setup.php`.
+- **`inc/shortcodes.php`:** ostali samo kratki kodovi modula i delova u sadržaju (`smena_kontakt`, `smena_najnovije`, `smena_raspored`, `smena_poruke`, `smena_cv`, kontrolna tabla, pomoć); omot ekrana `smena_ekran_pocetak()` / `smena_ekran_kraj()` (obaveštenja, tipografski navodnici, `loading`/`srcset` slika – kao što je radila blok tema).
+- **Jednokratni prelaz** (`smena_prelaz_klasicna_tema`, opcija `smena_klasicna_tema_v1`): stranice sa starim blok šablonima prebačene na `page-templates/info.php` (12) ili podrazumevani (6); stranicama čiji je jedini sadržaj bio stari kratki kod sadržaj je ispražnjen (profil, prijava, ocene…).
+- **CSS:** `.wp-site-blocks` → `.smena-sajt`, `.smena-preskoci`; Tailwind `@source` čita koren teme, `template-parts/`, `page-templates/`, `woocommerce/`. Dugmad na 404 bez podvlačenja.
+- **Usput ispravljeno:** na listi lokala „Warning: Undefined variable $smena_po“ i „Prikazano 1 od …“ (sada 18 od 42).
+- **Dokumentacija:** `readme.txt`, `docs/STRANICE-I-SEO.md` (šta tema još radi, šta podesiti u SEO dodatku), `docs/PREGLED-APLIKACIJE.md`, `docs/DIZAJN.md`, `docs/NAPLATA.md`, `docs/OGLAS-I-LOKAL.md`, `docs/za-nove-projekte/README.md` (odeljak 2 i 6 – klasična tema), README modula, komentari u `smena.js`, `izgled.css`, `inc/arhive.php`.
+
+### Provereno
+- `php -l` svih novih i izmenjenih fajlova, `npm run build`.
+- 72 adrese (gost, radnik, poslodavac – izolovani nalozi TEST-STRUKT) snimljene pre i posle: isti statusi (69 × 200, nepostojeća 404), bez PHP grešaka; `<main>`, zaglavlje i podnožje isti, osim očekivanih razlika (klase omotača, `fetchpriority` hero slike, lenji logo u podnožju, ispravka lokala, forma pretrage).
+- Skup CSS klasa isti kao ranije (osim `wp-site-blocks` → `smena-sajt`, `smena-preskoci`).
+- Plaćanje (privremeno isključen „Uskoro“ režim prodavnice, pa vraćen na „yes“): blok plaćanja se prikazuje kroz `page.php`.
+- Snimci: početna, oglas, berza, 404, prijava.
+- Test nalozi obrisani (0 korisnika, 0 objava, 0 WooCommerce sesija, 0 redova istorije).
+
+### Otvoreno
+- Instalirati SEO dodatak i podesiti naslovnu (bez toga je naslov samo „Tezgarenje“), tipove sadržaja, arhive i sliku za deljenje – vidi `docs/STRANICE-I-SEO.md` odeljak 3. JobPosting ne uključivati u dodatku (daje ga tema).
+- Uređivač sajta (Izgled → Uređivač) više ne postoji; meniji (Izgled → Meniji), Prilagodi i blok editor za stranice rade.
+- WooCommerce je u režimu „Uskoro – samo prodavnica“: kupci ne mogu da plate. Na produkciji prebaciti na „Uživo“ (WooCommerce → Podešavanja → Vidljivost sajta).
+- `styles/` (stilske varijante Twenty Twenty-Five) se više ne koriste – mogu da se obrišu.
+
+## Unos 38 – 2026-12-30 – Ekrani naloga kao kratki kodovi (kao WooCommerce), potvrda i prikaz lozinke, zakonske stranice u administraciji
+
+### Zahtev
+Zakonske stranice treba da se vide i uređuju kroz administraciju. Stranice kao registracija i prijava treba da budu popunjene kao WooCommerce stranice, sa svojim kratkim kodom. Na registraciji treba potvrda lozinke i mogućnost da se lozinka vidi.
+
+### Urađeno
+- **Ekrani naloga → kratki kodovi** (folder `ekrani/`, umesto `page-{slug}.php` iz Unosa 37): `[smena_prijava]`, `[smena_registracija]`, `[smena_profil]`, `[smena_objavi_smenu]`, `[smena_moje_smene]`, `[smena_istorija]`, `[smena_ocene]`, `[smena_pretplata]`. Ceo HTML ekrana je u `ekrani/{slug}.php`; okvir (poruke, bočni meni kontrolne table) dodaje `inc/shortcodes.php`. Stranice prikazuje `page.php`.
+- `smena_app_pages()` ima kratki kod za svaku stranicu (aktivacija teme ga upisuje); jednokratno `smena_prelaz_kratki_kodovi()` (opcija `smena_kratki_kodovi_v1`) upisalo je kratke kodove u 8 postojećih praznih stranica – stranice sa sadržajem se ne diraju.
+- **Lozinka:** nov deo `template-parts/polje-lozinka.php` (polje + dugme „oko“, `aria-pressed`, ikonica `oko-skriveno` u `inc/ui.php`), CSS `.smena-lozinka` (`src/tailwind.css`), JS odeljak 13 u `smena.js` (prikaz/sakrivanje, provera „Ponovi lozinku“ odmah). Koriste ga registracija (lozinka + **Ponovi lozinku**), prijava, nova lozinka (WooCommerce), Podešavanja naloga, Brisanje naloga. Polje je bez klase `woocommerce-Input`, pa WooCommerce ne dodaje svoje drugo dugme.
+- **Server:** `inc/auth.php` – registracija odbija različite lozinke („Lozinke se ne poklapaju…“); poređenje u istom obliku u kom WooCommerce daje lozinku (bez `wp_unslash`), da lozinka sa navodnikom radi.
+- **Zakonske stranice:** već su obične stranice sa punim tekstom; na **Tezgarenje → Pravni podaci** tabela sada ima stanje, datum poslednje izmene, dugmad **Uredi tekst** i **Pogledaj**, i „Napravi stranice koje nedostaju“ (admin-post `smena_pravne_napravi`, postojeće stranice se ne menjaju).
+- Tailwind `@source "../ekrani"`.
+- Dokumentacija: `readme.txt`, `functions.php`, `docs/PREGLED-APLIKACIJE.md`, `docs/NAPLATA.md`, `docs/DIZAJN.md`, `docs/za-nove-projekte/README.md`, `pravno/README.md`.
+
+### Provereno
+- `php -l`, `npm run build` (izgrađen CSS isti pre dodavanja stilova lozinke – nijedna klasa nije izgubljena).
+- 8 ekrana × gost / radnik / poslodavac (izolovani nalozi TEST-STRUKT) pre i posle: isti statusi (200/302), isti `<main>` – jedina razlika je omot sadržaja stranice `entry-content` (kao Poruke i CV).
+- U pregledaču (headless Edge, CDP): „oko“ prebacuje polje u tekst i nazad, `aria-pressed` / natpis se menjaju, ikonica se menja; različite lozinke → „Lozinke se ne poklapaju.“, iste → ispravno; 0 WooCommerce dugmadi (nema duplikata).
+- Server: iste → bez greške; različite i prazna potvrda → greška; lozinka sa `"`, `'` i `\` → bez greške.
+- Podešavanja naloga (3 polja) i Brisanje naloga (1) imaju dugme; snimci prijave i registracije.
+- Tabela na Pravni podaci: 5 stranica, objavljene, dugmad.
+- Test nalozi obrisani (0 korisnika, objava, sesija, redova istorije).
+
+### Otvoreno
+- Ako se kratki kod obriše iz sadržaja stranice (npr. `[smena_prijava]`), ekran se ne prikazuje – isto kao kod WooCommerce stranica.
+
+## Unos 39 – 2026-12-30 – Bočni meni naloga (sve iz Brzih veza, popunjenost na vrhu, Obriši nalog na dnu), prijava i registracija kroz [woocommerce_my_account]
+
+### Zahtev
+Sve iz „Brze veze“ (kontrolna tabla) treba da bude i u bočnom meniju. „Obriši nalog“ skroz na dnu, izdvojeno. Popunjenost profila na vrhu. Prijava i registracija treba da idu preko WooCommerce / WordPress kratkog koda, jer će se dodavati prijava Google nalogom.
+
+### Urađeno
+- **Tabovi** (`dashboard/inc/tabovi.php`): podstranice (`'pod'`) su postale stavke menija – poslodavac: + Pronađi radnike, Istorija i podaci, Ocene i pouzdanost; radnik: + Prijave i pozivi, Moj raspored, Istorija i podaci, Ocene i pouzdanost, Paketi. Nova oznaka `'veza' => true` (Pronađi radnike → berza radnika): samo link, berza ne postaje stranica kontrolne table (bez bočnog menija, nije zaštićena, nije `noindex`) – preskače se u `smena_dash_stranice()`, `smena_dash_aktivna()`, `smena_dash_aktivni_tab()`.
+- **Okvir** (`dashboard/views/okvir.php`): popunjenost profila odmah ispod imena (kartica, traka + %, „Dopuni profil →“ dok nije 100%); „Obriši nalog“ izdvojen na dnu (`mt-auto`, linija, manja slova), ne u listi.
+- **Prijava i registracija:** stranice `/prijava/` i `/registracija/` u sadržaju imaju `[woocommerce_my_account]` (jednokratno `smena_prelaz_woo_prijava`, opcija `smena_woo_prijava_v1`; `smena_app_pages()` za nove instalacije). Ceo HTML obe forme je u prepisanom WooCommerce šablonu `woocommerce/myaccount/form-login.php` (na `/registracija/` registracija, inače prijava), sa svim WooCommerce kukama – dodaci za Google / Facebook prijavu se kače bez izmena. Obrisani `ekrani/prijava.php`, `ekrani/registracija.php`, `template-parts/forma-prijava.php` i kratki kodovi `[smena_prijava]` / `[smena_registracija]`.
+- `inc/auth.php`: preusmeravanje gosta sa „Moj nalog“ na `/prijava/` vezano za ID stranice „Moj nalog“ (inače bi se `/prijava/` preusmeravala sama na sebe, jer je `is_account_page()` tačno na svakoj stranici sa `[woocommerce_my_account]`).
+- **CSS** (van `@layer`, `src/tailwind.css`): WooCommerce okvir / razmak forme `form.login` / `form.register` poništen; visina logoa sajta premeštena van sloja – WooCommerce `.woocommerce-page img { height: auto }` je logo prikazivao u punoj veličini (to se dešavalo i na korpi i plaćanju).
+- Dokumentacija: `dashboard/README.md`, `readme.txt`, `functions.php`, `docs/PREGLED-APLIKACIJE.md`, `docs/za-nove-projekte/README.md`.
+
+### Provereno
+- `php -l`, `npm run build`.
+- Prijava / registracija pre i posle: isti `<main>` osim omota (`.woocommerce` umesto `smena-screen`), poruka „Lozinka je promenjena“ i dalje se prikazuje; `/my-account/` → `/prijava/` (302), zaboravljena lozinka 200.
+- Pravi test kroz WooCommerce (imejlovi za @example.invalid presretnuti privremenim mu-pluginom, posle obrisanim zajedno sa folderom `mu-plugins`): registracija sa različitim lozinkama → „Lozinke se ne poklapaju“, nalog se ne pravi; ispravna → 302 na profil, uloga radnik, profil, prihvaćeni uslovi; prijava pogrešnom lozinkom → greška na srpskom; ispravnom → berza poslova; sa `redirect_to` → tražena strana.
+- U pregledaču: forma bez WooCommerce okvira, 2 dugmeta „oko“, 0 WooCommerce dugmadi; logo 40 px na prijavi, korpi i naslovnoj.
+- Kontrolna tabla (radnik i poslodavac, računar i fioka na telefonu): snimci; aktivna stavka tačna na istoriji, ocenama, pretplati, prijavama, rasporedu, brisanju naloga; berza radnika za gosta 200, za poslodavca bez bočnog menija; istorija za gosta → prijava, ocene javne.
+- Test nalozi obrisani (0 korisnika, objava, sesija, redova istorije).
+
+### Otvoreno
+- Dodatak za Google prijavu: u njegovim podešavanjima uključiti prikaz na WooCommerce formama za prijavu i registraciju (kuke `woocommerce_login_form_end` / `woocommerce_register_form_end`). Nova polja registracije (uloga, ime, uslovi) Google prijava ne šalje – posle prve prijave Google nalogom korisniku treba izbor uloge (dogovoriti kad se izabere dodatak).
+
+## Unos 40 – 2026-12-30 – Administracija: Prijave i pozivi (pregled svih aktivnosti i upravljanje, i posle potvrde obe strane)
+
+### Zahtev
+U administraciji pregled svih aktivnosti: ko se gde prijavio na smenu i ko je kome poslao poziv, da se prati celo dešavanje. Upravljanje svim prijavama, i kada je sve prihvaćeno sa obe strane, ako postoji opravdan razlog.
+
+### Urađeno
+- Novi modul **`aktivnosti/`** (`aktivnosti.php`, `inc/upit.php`, `inc/upravljanje.php`, `views/lista.php`, `views/detalji.php`, `views/vidzet.php`, `README.md`), učitan iz `functions.php`.
+- **Tezgarenje → Prijave i pozivi** (broj otvorenih pored naziva): kartice (čeka, dogovor, potvrđene predstojeće, otkazano + nedolazak), statusi sa brojevima, filteri (vrsta, datum smene od–do, pretraga po radniku, lokalu, oglasu ili broju), tabela od 30 redova po strani.
+- **Detalji prijave:** obe strane (profil, uređivanje, imejl, pouzdanost, ograničen nalog), smena i slobodna mesta, cena, poruka, potvrde, ocene, razlog, penal; **tok događaja** (istorija + izmene administratora); poslednjih 30 poruka u četu.
+- **Upravljanje** (`smena_akt_promeni_status()`): bilo koji status, uz obavezan razlog. Otkazivanje: administrator (opravdano, bez penala) / na teret radnika / na teret lokala (penal). Nedolazak sa ili bez penala. Poništavanje penala upisanog zbog te prijave. Ispravka brojača završenih smena, potvrda i popunjenosti oglasa. Sistemska poruka u četu obema stranama (imejl ako nisu u aplikaciji), zapis u Istoriji obe strane (oznaka „!“, vrsta `admin_izmena`) i u polju `admin_izmene`. Kuka `smena_akt_status_promenjen`.
+- **Vidžet** na Kontrolnoj tabli WordPress-a: brojevi + poslednjih 8 promena.
+- Stari ekran CPT-a `prijava` sklonjen iz menija, preusmerava na novi; stari meta box „Detalji“ (izmena statusa bez penala i obaveštenja) uklonjen iz `inc/cpt-prijava.php`.
+- `ekrani/istorija.php`: oznaka za `admin_izmena`.
+- Dokumentacija: `aktivnosti/README.md`, `docs/PREGLED-APLIKACIJE.md` (tok smene, administracija, moduli), `readme.txt`.
+
+### Provereno
+- `php -l`; prikaz kao administrator bez upozorenja: lista (379 prijava, filteri po statusu, vrsti i datumu, 3. strana), detalji, vidžet; oko 0,7 s.
+- Pretraga po lokalu, radniku, oglasu i broju nalazi tačnu prijavu.
+- Funkcionalni test na izdvojenim test nalozima (radnik, lokal, oglas, prijava): prazan razlog odbijen; opravdano otkazivanje → 0 penala, oglas ponovo otvoren; ponovo potvrđeno → popunjen; otkazivanje na teret radnika → penal 1; poništavanje → 0; nedolazak sa penalom → 1; završena uz poništavanje → 0 nedolazaka, 1 završena kod obe strane; vraćeno na potvrđeno → 0 završenih; 6 poruka u četu, zapisi u Istoriji radnika (snimak `/istorija/` sa „!“), imejl ograničen na 1 u 15 min.
+- Forma preko HTTP-a (privremeni administrator): ispravna → 302 sa porukom „sačuvano“; prazan razlog → poruka o grešci; loš nonce → 403.
+- Snimci liste, detalja i vidžeta.
+- Svi test podaci obrisani (korisnici, profili, oglas, prijava, čet, istorija, sesije, privremeni administrator): 0 ostataka.
+
+### Otvoreno
+- Nema masovnih akcija (izmena više prijava odjednom) – svaka izmena traži poseban razlog, namerno.

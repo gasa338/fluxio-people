@@ -82,14 +82,14 @@ Sva ostala polja pripadaju samo CV-u i čuvaju se u tabeli `wp_smena_cv`.
 
 ## 5. Prikaz
 
-- **Profil radnika** (`views/radnik.php`): kartica „CV" sa sažetkom, trenutnim/poslednjim radnim mestom, brojem radnih mesta, obrazovanjem, jezicima i sertifikatima. „Pogledaj ceo CV" otvara iskačući prozor (na mobilnom kao list odozdo). Link `…/radnik/ime/#cv` otvara prozor odmah.
+- **Profil radnika** (`single-radnik.php`): kartica „CV" sa sažetkom, trenutnim/poslednjim radnim mestom, brojem radnih mesta, obrazovanjem, jezicima i sertifikatima. „Pogledaj ceo CV" otvara iskačući prozor (na mobilnom kao list odozdo). Link `…/radnik/ime/#cv` otvara prozor odmah.
 - Privatna polja se ne prikazuju bez pristupa (`smena_vidi_kontakt_radnika`).
 - Radnik bez CV-a na svom profilu vidi poziv „Napravi CV →", a drugi ne vide ništa.
 - **Profil (forma)** ima karticu „04 / CV" sa procentom popunjenosti.
 
 ## 5a. Profil radnika (2026-12)
 
-Javni profil (`views/radnik.php`) prikazuje CV direktno: Pregled (sažetak), Radno iskustvo i Obrazovanje kao vremensku liniju, Veštine i Sertifikate. Podaci se uzimaju iz `smena_cv_pdf_model()`; koriste se samo javna polja. Kartica `views/sazetak.php` se više ne koristi na profilu i ostaje za druge ekrane.
+Javni profil (`single-radnik.php`) prikazuje CV direktno: Pregled (sažetak), Radno iskustvo i Obrazovanje kao vremensku liniju, Veštine i Sertifikate. Podaci se uzimaju iz `smena_cv_pdf_model()`; koriste se samo javna polja. Kartica `views/sazetak.php` se više ne koristi na profilu i ostaje za druge ekrane.
 
 ## 6. Funkcije
 

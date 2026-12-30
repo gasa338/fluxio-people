@@ -34,7 +34,7 @@ defined( 'ABSPATH' ) || exit;
 			</div>
 			<div>
 				<label class="smena-label" for="b-lozinka">Lozinka</label>
-				<input id="b-lozinka" type="password" name="lozinka" class="smena-input" required autocomplete="current-password">
+				<?php get_template_part( 'template-parts/polje-lozinka', null, array( 'id' => 'b-lozinka', 'name' => 'lozinka', 'autocomplete' => 'current-password' ) ); ?>
 			</div>
 			<button type="submit" class="smena-btn bg-destructive hover:bg-destructive/90 md:col-span-2 md:w-auto md:justify-self-start">Trajno obriši nalog</button>
 		</form>

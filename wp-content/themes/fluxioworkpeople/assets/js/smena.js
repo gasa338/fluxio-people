@@ -240,7 +240,7 @@
 		}
 	} );
 
-	// 6. Izbor datuma: polje → iskačući kalendar (više dana), "Očisti", "Primeni" (views/partials/datum-izbor.php).
+	// 6. Izbor datuma: polje → iskačući kalendar (više dana), "Očisti", "Primeni" (template-parts/datum-izbor.php).
 	document.querySelectorAll( '[data-datum-izbor]' ).forEach( function ( box ) {
 		var dialog = box.querySelector( '[data-datum-dialog]' );
 		var inputi = box.querySelector( '[data-datum-inputi]' );
@@ -309,7 +309,7 @@
 		} );
 	} );
 
-	// 8. Klizač cene (views/partials/cena-slider.php): dva klizača na istoj traci, ne mogu da se ukrste;
+	// 8. Klizač cene (template-parts/berza-filteri.php): dva klizača na istoj traci, ne mogu da se ukrste;
 	//    ceo opseg se ne šalje (nema filtera po ceni).
 	document.querySelectorAll( '[data-cena]' ).forEach( function ( box ) {
 		var min = +box.getAttribute( 'data-min' );
@@ -400,7 +400,7 @@
 		} );
 	}
 
-	// 10. "Učitaj još" (views/partials/pagination.php): sledeća strana se učitava u pozadini i kartice se dodaju u listu.
+	// 10. "Učitaj još" (template-parts/pagination.php): sledeća strana se učitava u pozadini i kartice se dodaju u listu.
 	//     Bez JS-a dugme je običan link na sledeću stranu.
 	document.addEventListener( 'click', function ( e ) {
 		var dugme = e.target.closest( '[data-ucitaj-jos]' );
@@ -519,7 +519,7 @@
 		polje.focus();
 	} );
 
-	// 7. Deljenje (views/partials/podeli.php): na telefonu meni telefona (Web Share), inače meni sa kanalima; "Kopiraj link".
+	// 7. Deljenje (template-parts/podeli.php): na telefonu meni telefona (Web Share), inače meni sa kanalima; "Kopiraj link".
 	document.querySelectorAll( '[data-podeli]' ).forEach( function ( d ) {
 		var dodir = window.matchMedia && window.matchMedia( '(pointer: coarse)' ).matches;
 		d.querySelector( 'summary' ).addEventListener( 'click', function ( e ) {
@@ -553,5 +553,46 @@
 				d.open = false;
 			}
 		} );
+	} );
+
+	// 13. Lozinka (template-parts/polje-lozinka.php): dugme „oko“ prikazuje / sakriva lozinku;
+	//     polje sa data-smena-potvrda mora da ponovi lozinku iz drugog polja (npr. „Ponovi lozinku“ na registraciji).
+	document.addEventListener( 'click', function ( e ) {
+		var dugme = e.target.closest( '.smena-lozinka-oko' );
+		if ( ! dugme ) {
+			return;
+		}
+		var polje = document.getElementById( dugme.getAttribute( 'aria-controls' ) );
+		if ( ! polje ) {
+			return;
+		}
+		var prikazi = 'password' === polje.type;
+		polje.type  = prikazi ? 'text' : 'password';
+		dugme.setAttribute( 'aria-pressed', prikazi ? 'true' : 'false' );
+		dugme.setAttribute( 'aria-label', prikazi ? 'Sakrij lozinku' : 'Prikaži lozinku' );
+		dugme.setAttribute( 'title', prikazi ? 'Sakrij lozinku' : 'Prikaži lozinku' );
+		polje.focus();
+	} );
+	document.querySelectorAll( '[data-smena-potvrda]' ).forEach( function ( potvrda ) {
+		var lozinka = document.getElementById( potvrda.getAttribute( 'data-smena-potvrda' ) );
+		if ( ! lozinka ) {
+			return;
+		}
+		var proveri = function () {
+			var razlicito = '' !== potvrda.value && potvrda.value !== lozinka.value;
+			potvrda.setCustomValidity( razlicito ? 'Lozinke se ne poklapaju.' : '' );
+		};
+		potvrda.addEventListener( 'input', proveri );
+		lozinka.addEventListener( 'input', proveri );
+		// Lozinka upisana, a potvrda prazna (npr. na registraciji) – forma se ne šalje.
+		if ( potvrda.form ) {
+			potvrda.form.addEventListener( 'submit', function ( ev ) {
+				if ( lozinka.value && potvrda.value !== lozinka.value ) {
+					potvrda.setCustomValidity( 'Lozinke se ne poklapaju.' );
+					potvrda.reportValidity();
+					ev.preventDefault();
+				}
+			} );
+		}
 	} );
 } )();

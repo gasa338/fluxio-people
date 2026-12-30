@@ -1,6 +1,6 @@
 # Informativne stranice, meniji i SEO
 
-Kod: [`inc/info-stranice.php`](../inc/info-stranice.php), [`inc/seo.php`](../inc/seo.php), šabloni u [`patterns/smena-*.php`](../patterns/), stilovi u [`src/info.css`](../src/info.css).
+Kod: [`inc/info-stranice.php`](../inc/info-stranice.php), [`inc/pretrazivaci.php`](../inc/pretrazivaci.php), šabloni stranica [`page-templates/`](../page-templates/), šabloni u [`patterns/smena-*.php`](../patterns/), stilovi u [`src/info.css`](../src/info.css).
 
 ---
 
@@ -42,9 +42,9 @@ Pri aktivaciji teme (`smena_napravi_info_stranice()`) prave se stranice koje ve�
 
 ### Početna strana
 
-- Naslovna je **obična WordPress stranica „Početna"**, izabrana u **Podešavanja → Čitanje → Statična stranica**. Šablon `templates/front-page.html` prikazuje njen sadržaj (blok „Sadržaj stranice"), pa se naslovna **uređuje u blok editoru** (Stranice → Početna): dodaješ, brišeš i premeštaš blokove kao na bilo kojoj stranici.
+- Naslovna je **obična WordPress stranica „Početna"**, izabrana u **Podešavanja → Čitanje → Statična stranica**. Šablon `front-page.php` prikazuje njen sadržaj, pa se naslovna **uređuje u blok editoru** (Stranice → Početna): dodaješ, brišeš i premeštaš blokove kao na bilo kojoj stranici.
 - **Svi vide isto** – gost, Google, radnik i poslodavac. Liste aplikacije su u meniju (Radnici, Oglasi, Poslodavci); naslovna više ne otvara berzu za prijavljene.
-- Ako u Čitanju izabereš drugu stranicu, ona postaje naslovna (tema to ne menja). SEO opis naslovne = sažetak te stranice.
+- Ako u Čitanju izabereš drugu stranicu, ona postaje naslovna (tema to ne menja). SEO opis naslovne se upisuje u SEO dodatku.
 - Adresa `/pocetna/` se preusmerava na `/` (301), da ne bi postojao dupli sadržaj.
 - Blok **„Aktuelne smene"** se puni sam iz berze poslova: 6 najbolje ocenjenih aktuelnih oglasa.
 - Jednokratni prelaz na postojećem sajtu: opcija `smena_pocetna_v2` (postavlja „Početna" za naslovnu ako naslovna nije izabrana).
@@ -60,11 +60,11 @@ Pri aktivaciji teme (`smena_napravi_info_stranice()`) prave se stranice koje ve�
 
 ### Šablon stranice „Informativna stranica (SEO)"
 
-Fajl je `templates/page-info.html`, a sadrži zaglavlje, sadržaj stranice preko cele širine i podnožje.
+Fajl je `page-templates/info.php`, a sadrži zaglavlje, sadržaj stranice preko cele širine i podnožje. Za pravne i obične tekstove postoji i „Tekstualna stranica (sa naslovom)" (`page-templates/tekst.php`).
 Novu stranicu ovog tipa praviš ovako:
 1. Stranice → Dodaj novu. WordPress nudi šablone iz kategorije **„Smena – stranice"**. Izaberi jedan kao početni sadržaj.
 2. U desnoj koloni izaberi **Šablon → Informativna stranica (SEO)**.
-3. U delu **Sažetak** upiši meta opis do 155 znakova.
+3. Meta opis upiši u polju SEO dodatka (Yoast / Rank Math) ispod editora.
 
 ### Uređivanje tekstova
 
@@ -99,38 +99,40 @@ Konkretni podaci o firmi grade poverenje i kod ljudi i kod Google-a.
 
 ### Kontakt forma
 
-- Blok `smena/ekran` sa vrednošću `smena_kontakt`. Šalje imejl na **administratorsku adresu** (Podešavanja → Opšte). Drugu adresu postavljaš filterom `smena_kontakt_email`.
+- Kratki kod `[smena_kontakt]` (blok „Kratki kod"). Šalje imejl na **administratorsku adresu** (Podešavanja → Opšte). Drugu adresu postavljaš filterom `smena_kontakt_email`.
 - **Zaštita od spama:** skriveno polje za botove i najviše jedna poruka u minutu sa iste IP adrese.
 - **Reply-To** je adresa pošiljaoca, pa „Odgovori" u imejlu ide direktno korisniku.
 - Na produkciji je potreban SMTP dodatak, inače imejlovi ne stižu pouzdano.
 
-## 3. SEO (`inc/seo.php`)
+## 3. SEO – radi SEO dodatak, tema samo dopunjuje (`inc/pretrazivaci.php`)
 
-Radi bez dodatnih pluginova. Ako se instalira **Yoast, Rank Math, AIOSEO ili SEOPress**, tema prestaje da ispisuje meta oznake i JSON-LD, da ne bi bilo duplikata. Pravila za noindex i sitemap ostaju aktivna.
+Tema **ne ispisuje** naslove, meta opise, Open Graph, canonical ni WebSite/Organization/FAQ. Sve to radi SEO dodatak (preporuka **Yoast SEO** ili **Rank Math**). Bez dodatka WordPress daje samo osnovni `<title>` („Naziv stranice – Naziv sajta").
+
+Tema i dalje radi samo ono što dodatak ne zna o aplikaciji:
 
 | Šta | Kako |
 |---|---|
-| `<title>` | naslovna: „Smena – Posao u ugostiteljstvu i radnici za lokale" (ili slogan iz Podešavanja → Opšte); oglas: „Naslov – Lokal, Grad"; lokal: „Naziv – Tip lokala, Grad" |
-| meta opis | **Sažetak** stranice. Za oglas i lokal pravi se sam iz podataka. Za ekrane aplikacije postoje gotovi opisi |
-| Open Graph / Twitter | naslov, opis, URL, slika (istaknuta slika → logo lokala za oglas → logo sajta → ikonica sajta) |
-| `lang` | `sr-Latn-RS`, i kada je admin na engleskom |
-| canonical | WordPress za stranice, tema za naslovnu |
-| JSON-LD naslovna | `Organization` + `WebSite` sa pretragom (berza poslova po gradu) |
-| JSON-LD oglas | **`JobPosting`** (Google for Jobs): naziv, opis, datum objave, važi do, vrsta angažovanja, lokal, grad. **Bez naknade i tačne adrese**, jer pravila aplikacije dozvoljavaju da ih vide samo prijavljeni korisnici |
-| JSON-LD pitanja | `FAQPage` iz svih blokova „Detalji" na stranici (najmanje 2) |
-| noindex | Profil, Poruke, Moje smene, Objavi smenu, Prijava, korpa, plaćanje, Moj nalog, prodavnica, **profili radnika** (lični podaci), **istekli i popunjeni oglasi**, filtrirane verzije berzi (`?grad=…`) |
-| sitemap | `/wp-sitemap.xml`: stranice (bez noindex), lokali, aktuelni oglasi. Bez profila radnika i proizvoda |
+| `lang` | `sr-Latn-RS`, i kada je admin na engleskom (`inc/setup.php`, filter `smena_jezik`) |
+| noindex | Objavi smenu, Moje smene, Raspored, Istorija, Poruke, Profil, CV, Prijava, korpa, plaćanje, Moj nalog, prodavnica, **profili radnika** (lični podaci), **istekli i popunjeni oglasi**, filtrirane i stranične verzije berzi (`?grad=…`, `/page/2/`). Radi za WordPress, Yoast i Rank Math. |
+| mapa sajta | iz mape (WordPress, Yoast, Rank Math) izbačeni su privatni ekrani, profili radnika i istekli oglasi |
+| JSON-LD oglas | **`JobPosting`** (Google for Jobs) za objavljen, aktivan oglas: naziv, opis, datum objave, važi do, vrsta angažovanja, lokal, grad. **Bez naknade i tačne adrese**, jer pravila aplikacije dozvoljavaju da ih vide samo prijavljeni korisnici |
 
-**Filteri za podešavanje:**
-- `smena_seo_aktivan`, `smena_seo_noindex_stranice`, `smena_seo_indeksiraj_radnike`;
-- `smena_seo_opis`, `smena_seo_slika`, `smena_seo_organizacija`, `smena_seo_job_posting`, `smena_seo_jezik`.
+**Filteri:** `smena_noindex_stranice` (lista slugova), `smena_indeksiraj_radnike` (true = profili radnika se indeksiraju), `smena_job_posting` (izmena JobPosting podataka).
+
+### Šta podesiti u SEO dodatku
+
+1. **Naslovna:** naslov i opis (npr. „Tezgarenje – Posao u ugostiteljstvu i radnici za lokale"). Bez toga je naslov samo „Tezgarenje", jer slogan u Podešavanja → Opšte nije upisan.
+2. **Tipovi sadržaja:** obrazac naslova i opisa za Oglas i Lokal (poslodavac); za **Radnik** isključi prikaz u pretrazi (tema ionako daje noindex).
+3. **Arhive:** naslovi berzi (`/berza-poslova/`, `/lokali/`) i stranica pojmova (`/zanimanje/…`, `/tip-lokala/…`).
+4. **Schema:** ostavi Organization/WebSite dodatku; JobPosting ne uključuj u dodatku (već ga daje tema – inače bi bio dupli).
+5. **Društvene mreže:** podrazumevana slika za deljenje (logo ili ilustracija).
 
 ### Pre puštanja u rad (produkcija)
 
 1. **Podešavanja → Čitanje → isključi „Obeshrabri pretraživače"**. Lokalno je uključeno, pa je zato ceo sajt sada `noindex` i sitemap je prazan.
-2. Podešavanja → Opšte: naziv sajta i slogan. Izgled → Uređivač → logo i ikonica sajta (koriste se za Google i deljenje linkova).
+2. Podešavanja → Opšte: naziv sajta i slogan. Izgled → Prilagodi → Identitet sajta: logo i ikonica sajta (koriste se za Google i deljenje linkova).
 3. Popuni podatke u [uglastim zagradama] (O nama, Kontakt).
-4. **Google Search Console:** dodaj domen i pošalji `https://DOMEN/wp-sitemap.xml`.
+4. **Google Search Console:** dodaj domen i pošalji mapu sajta iz SEO dodatka (Yoast i Rank Math: `/sitemap_index.xml`; bez dodatka `/wp-sitemap.xml`).
 5. Proveri oglas u [Rich Results Test](https://search.google.com/test/rich-results) (JobPosting).
 6. Obriši ili sakrij „Sample Page" i podesi „Privacy Policy" na srpskom (pravni tekst neka pregleda pravnik).
 

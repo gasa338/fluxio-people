@@ -21,11 +21,11 @@ defined( 'ABSPATH' ) || exit;
 	<form method="post" class="woocommerce-ResetPassword lost_reset_password flex flex-col gap-4">
 		<div class="smena-field">
 			<label class="smena-label" for="password_1">Nova lozinka</label>
-			<input class="smena-input woocommerce-Input input-text" type="password" name="password_1" id="password_1" autocomplete="new-password" required aria-required="true">
+			<?php get_template_part( 'template-parts/polje-lozinka', null, array( 'id' => 'password_1', 'name' => 'password_1', 'autocomplete' => 'new-password' ) ); ?>
 		</div>
 		<div class="smena-field">
 			<label class="smena-label" for="password_2">Ponovi novu lozinku</label>
-			<input class="smena-input woocommerce-Input input-text" type="password" name="password_2" id="password_2" autocomplete="new-password" required aria-required="true">
+			<?php get_template_part( 'template-parts/polje-lozinka', null, array( 'id' => 'password_2', 'name' => 'password_2', 'autocomplete' => 'new-password', 'potvrda' => 'password_1' ) ); ?>
 		</div>
 
 		<input type="hidden" name="reset_key" value="<?php echo esc_attr( $args['key'] ); ?>">

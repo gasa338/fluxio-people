@@ -217,7 +217,7 @@
 }
 
 /* Na informativnim stranicama podnožje se nastavlja direktno na poslednju sekciju. */
-.wp-site-blocks:has(.smena-info) .smena-site-footer > .mt-16 {
+.smena-sajt:has(.smena-info) .smena-site-footer > .mt-16 {
 	margin-top: 0;
 }
 

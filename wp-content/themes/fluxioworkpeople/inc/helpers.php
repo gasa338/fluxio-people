@@ -318,20 +318,21 @@ function smena_period_dates( $period ) {
 }
 
 /* -------------------------------------------------------------------------
- * Prikaz (views) i poruke
+ * Prikaz ekrana modula i poruke
  * ---------------------------------------------------------------------- */
 
 /**
- * Učitava fajl iz /views i vraća HTML kao string.
+ * Učitava PHP fajl ekrana i vraća HTML kao string – za ekrane MODULA (npr. "chat/views/poruke",
+ * "dashboard/views/okvir") i delove koji idu u sadržaj stranice (npr. "template-parts/kontakt-forma").
+ * Putanja je od korena teme, bez ".php". Promenljive iz $vars su dostupne u fajlu.
+ *
+ * Šabloni teme (single-oglas.php, archive-oglas.php…) ne koriste ovu funkciju – zajedničke delove
+ * učitavaju sa get_template_part( 'template-parts/…', null, $args ).
  */
 function smena_view( $name, $vars = array() ) {
-	$file = SMENA_DIR . '/views/' . $name . '.php';
-	if ( ! file_exists( $file ) ) {
-		// Ekrani modula (npr. "chat/views/poruke") – putanja od korena teme. Bez izlaska iz teme.
-		$file = SMENA_DIR . '/' . $name . '.php';
-		if ( false !== strpos( $name, '..' ) || ! file_exists( $file ) ) {
-			return '';
-		}
+	$file = SMENA_DIR . '/' . $name . '.php';
+	if ( false !== strpos( $name, '..' ) || ! file_exists( $file ) ) {
+		return ''; // Bez izlaska iz teme.
 	}
 	extract( $vars, EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract
 	ob_start();

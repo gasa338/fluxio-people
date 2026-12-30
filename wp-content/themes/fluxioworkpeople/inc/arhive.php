@@ -2,13 +2,13 @@
 /**
  * ARHIVE tipova sadržaja (WordPress standard) na postojećim adresama:
  *
- *   /berza-poslova/  = arhiva CPT "oglas"       (templates/archive-oglas.html      → views/berza-poslova.php)
- *   /berza-radnika/  = arhiva CPT "radnik"      (templates/archive-radnik.html     → views/berza-radnika.php)
- *   /lokali/         = arhiva CPT "poslodavac"  (templates/archive-poslodavac.html → views/berza-lokala.php)
+ *   /berza-poslova/  = arhiva CPT "oglas"       (šablon archive-oglas.php)
+ *   /berza-radnika/  = arhiva CPT "radnik"      (šablon archive-radnik.php)
+ *   /lokali/         = arhiva CPT "poslodavac"  (šablon archive-poslodavac.php)
  *
  * Stranice pojmova taksonomija koriste iste ekrane (inc/taksonomije.php):
- *   /zanimanje/{pojam}/  (templates/taxonomy-zanimanje.html  → berza poslova za to zanimanje)
- *   /tip-lokala/{pojam}/ (templates/taxonomy-tip_lokala.html → lokali tog tipa)
+ *   /zanimanje/{pojam}/  (taxonomy-zanimanje.php  → berza poslova za to zanimanje)
+ *   /tip-lokala/{pojam}/ (taxonomy-tip_lokala.php → lokali tog tipa)
  *
  * Liste više nisu WordPress STRANICE sa kratkim kodom: koristi se hijerarhija šablona i GLAVNI upit arhive,
  * koji se podešava u pre_get_posts (filteri iz adrese, sortiranje, paginacija /page/2/).
@@ -174,7 +174,7 @@ add_action(
 				$strana = max( 1, absint( $_GET['str'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 			}
 			$f                             = smena_arhiva_filteri( $slug );
-			$GLOBALS['smena_arhiva_filteri'] = $f; // Ekran (views/berza-*.php) koristi iste filtere.
+			$GLOBALS['smena_arhiva_filteri'] = $f; // Šablon (archive-*.php) koristi iste filtere.
 			smena_upit_postavi( $q, smena_arhiva_args( $slug, $f, $strana ) );
 			$q->set( 'paged', $strana );
 			return;

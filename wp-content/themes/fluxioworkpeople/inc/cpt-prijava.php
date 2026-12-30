@@ -56,47 +56,10 @@ function smena_prijava_statusi() {
 	);
 }
 
-/**
- * Pregled prijave u adminu (samo čitanje + promena statusa).
+/*
+ * Pregled i upravljanje u administraciji: modul aktivnosti/ (Tezgarenje → Prijave i pozivi).
+ * Tamo administrator menja status (i posle obostrane potvrde), uz razlog, penale i obaveštenje obema stranama.
  */
-add_action(
-	'add_meta_boxes_prijava',
-	function () {
-		add_meta_box(
-			'smena_prijava',
-			'Detalji',
-			function ( $post ) {
-				$p = smena_prijava_data( $post->ID );
-				wp_nonce_field( 'smena_prijava_admin', 'smena_prijava_nonce' );
-				echo '<p><strong>Tip:</strong> ' . esc_html( $p['tip'] ) . '</p>';
-				echo '<p><strong>Oglas:</strong> ' . esc_html( get_the_title( $p['oglas_id'] ) ) . '</p>';
-				echo '<p><strong>Radnik:</strong> ' . esc_html( get_the_title( $p['radnik_id'] ) ) . ' &nbsp; <strong>Poslodavac:</strong> ' . esc_html( get_the_title( $p['poslodavac_id'] ) ) . '</p>';
-				echo '<p><strong>Poruka:</strong> ' . esc_html( $p['poruka'] ) . '</p>';
-				if ( $p['razlog'] ) {
-					echo '<p><strong>Razlog otkazivanja (' . esc_html( $p['otkazao'] ) . '):</strong> ' . esc_html( $p['razlog'] ) . '</p>';
-				}
-				echo '<p><label><strong>Status:</strong> <select name="smena_status">';
-				foreach ( smena_prijava_statusi() as $k => $label ) {
-					echo '<option value="' . esc_attr( $k ) . '"' . selected( $p['status'], $k, false ) . '>' . esc_html( $label ) . '</option>';
-				}
-				echo '</select></label></p><p class="description">Ručna promena statusa ne menja penale – njih ispravi na profilu radnika/poslodavca.</p>';
-			},
-			'prijava'
-		);
-	}
-);
-
-add_action(
-	'save_post_prijava',
-	function ( $post_id ) {
-		if ( isset( $_POST['smena_prijava_nonce'], $_POST['smena_status'] ) && wp_verify_nonce( sanitize_key( $_POST['smena_prijava_nonce'] ), 'smena_prijava_admin' ) && current_user_can( 'manage_options' ) ) {
-			$status = sanitize_key( $_POST['smena_status'] );
-			if ( isset( smena_prijava_statusi()[ $status ] ) ) {
-				smena_update_meta( $post_id, 'status', $status );
-			}
-		}
-	}
-);
 
 /**
  * Svi podaci prijave u jednom nizu.

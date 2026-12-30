@@ -46,7 +46,7 @@ $smena_kalendar = array(
 <div class="smena-container py-8 md:py-12">
 	<div class="flex flex-col gap-8">
 		<div class="flex flex-col gap-3">
-			<?php echo smena_view( 'partials/tabs-smene', array( 'aktivan' => 'raspored' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<?php get_template_part( 'template-parts/tabs-smene', null, array( 'aktivan' => 'raspored' ) ); ?>
 			<h1 class="smena-h1">Moj raspored</h1>
 			<?php echo smena_pomoc_link( 'moj-raspored', 'Kako se koristi raspored?' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Uputstvo (pomoc/). ?>
 			<p class="smena-lead">Klikni na dan da označiš kada si slobodan, vidiš dogovorene smene ili upišeš smenu van Tezgarenja. Kalendar uvek pokazuje narednih <?php echo (int) SMENA_DOSTUPNOST_DANA; ?> dana.</p>

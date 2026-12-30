@@ -8,16 +8,33 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Podrška teme (kao u Twenty Twenty-Five) + editor stil.
+ * Podrška teme + editor stil. Klasična PHP tema: header.php/footer.php, šabloni u korenu teme.
  */
 function smena_theme_setup() {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'title-tag' );
+	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'editor-styles' );
 	// Logo sajta: inc/logo.php (Izgled → Prilagodi → Identitet sajta).
 	add_editor_style( array( 'assets/css/editor-style.css', 'assets/css/editor-info.css' ) );
 	load_theme_textdomain( 'fluxioworkpeople', SMENA_DIR . '/languages' );
 }
 add_action( 'after_setup_theme', 'smena_theme_setup' );
+
+/**
+ * <html lang="sr-Latn-RS"> – sadržaj je na srpskom latinici i kada je administracija na engleskom.
+ */
+add_filter(
+	'language_attributes',
+	function ( $output ) {
+		if ( is_admin() || 0 === strpos( get_locale(), 'sr' ) ) {
+			return $output;
+		}
+		return preg_replace( '/lang="[^"]*"/', 'lang="' . esc_attr( apply_filters( 'smena_jezik', 'sr-Latn-RS' ) ) . '"', $output );
+	}
+);
 
 /**
  * CSS i JS na frontendu.
@@ -70,13 +87,17 @@ function smena_pattern_categories() {
 add_action( 'init', 'smena_pattern_categories' );
 
 /**
- * Stranice aplikacije: slug => [naslov, shortcode].
+ * Stranice aplikacije: slug => [naslov, kratki kod].
  * Kreiraju se automatski pri aktivaciji teme.
+ *
+ * Svaka stranica u sadržaju ima svoj kratki kod (kao WooCommerce stranice), pa se vidi i menja u
+ * Stranice → Uredi. Kratki kod učitava ekran (ekrani/, chat/, planer/, cv/… – inc/shortcodes.php),
+ * a stranicu prikazuje page.php. Ako se kratki kod obriše iz sadržaja, ekran se ne prikazuje.
  */
 function smena_app_pages() {
 	return apply_filters( 'smena_app_pages', array(
-		// Berza poslova, berza radnika i lokali su ARHIVE tipova sadržaja (inc/arhive.php), ne stranice.
-		'objavi-smenu'  => array( 'Objavi smenu', 'smena_forma_oglas' ),
+		// Berza poslova, berza radnika i lokali su ARHIVE tipova sadržaja (archive-oglas.php…), ne stranice.
+		'objavi-smenu'  => array( 'Objavi smenu', 'smena_objavi_smenu' ),
 		'moje-smene'    => array( 'Moje smene', 'smena_moje_smene' ),
 		'raspored'      => array( 'Moj raspored', 'smena_raspored' ),
 		'istorija'      => array( 'Istorija i podaci', 'smena_istorija' ),
@@ -85,8 +106,9 @@ function smena_app_pages() {
 		'cv'            => array( 'Moj CV', 'smena_cv' ),
 		'ocene'         => array( 'Ocene i pouzdanost', 'smena_ocene' ),
 		'pretplata'     => array( 'Pretplata', 'smena_pretplata' ),
-		'prijava'       => array( 'Prijava', 'smena_login' ),
-		'registracija'  => array( 'Registracija', 'smena_registracija' ),
+		// Prijava i registracija: WooCommerce kratki kod; izgled je u woocommerce/myaccount/form-login.php.
+		'prijava'       => array( 'Prijava', 'woocommerce_my_account' ),
+		'registracija'  => array( 'Registracija', 'woocommerce_my_account' ),
 	) );
 }
 
@@ -123,7 +145,7 @@ function smena_activate_theme() {
 				'post_status'  => 'publish',
 				'post_name'    => $slug,
 				'post_title'   => $page[0],
-				'post_content' => '<!-- wp:shortcode -->[' . $page[1] . ']<!-- /wp:shortcode -->',
+				'post_content' => $page[1] ? '<!-- wp:shortcode -->[' . $page[1] . ']<!-- /wp:shortcode -->' : '',
 			)
 		);
 	}
@@ -166,3 +188,92 @@ add_action(
 		}
 	}
 );
+
+/**
+ * Jednokratni prelaz sa blok teme na klasičnu PHP temu (opcija smena_klasicna_tema_v1):
+ *  1. šabloni stranica: blok šabloni "page-info" i "page-tekst" → PHP šabloni u folderu page-templates/,
+ *     "page-no-title" → podrazumevani page.php;
+ *  2. stari kratki kodovi ekrana (npr. [smena_login]) su obrisani iz sadržaja; nove kratke kodove
+ *     upisuje smena_prelaz_kratki_kodovi() ispod.
+ */
+function smena_prelaz_klasicna_tema() {
+	if ( get_option( 'smena_klasicna_tema_v1' ) ) {
+		return;
+	}
+	global $wpdb;
+	$mapa = array(
+		'page-info'     => 'page-templates/info.php',
+		'page-tekst'    => 'page-templates/tekst.php',
+		'page-no-title' => 'default',
+	);
+	foreach ( $mapa as $staro => $novo ) {
+		$wpdb->update( $wpdb->postmeta, array( 'meta_value' => $novo ), array( 'meta_key' => '_wp_page_template', 'meta_value' => $staro ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	}
+
+	$stari_kodovi = array(
+		'objavi-smenu' => 'smena_forma_oglas',
+		'moje-smene'   => 'smena_moje_smene',
+		'istorija'     => 'smena_istorija',
+		'profil'       => 'smena_profil',
+		'ocene'        => 'smena_ocene',
+		'pretplata'    => 'smena_pretplata',
+		'prijava'      => 'smena_login',
+		'registracija' => 'smena_registracija',
+	);
+	foreach ( $stari_kodovi as $slug => $kod ) {
+		$strana = get_page_by_path( $slug );
+		if ( $strana && '<!-- wp:shortcode -->[' . $kod . ']<!-- /wp:shortcode -->' === trim( $strana->post_content ) ) {
+			wp_update_post( array( 'ID' => $strana->ID, 'post_content' => '' ) );
+		}
+	}
+
+	wp_cache_flush();
+	update_option( 'smena_klasicna_tema_v1', current_time( 'mysql' ) );
+}
+add_action( 'init', 'smena_prelaz_klasicna_tema', 50 );
+
+/**
+ * Jednokratno: stranice ekrana naloga (prijava, registracija, profil…) dobijaju svoj kratki kod u sadržaju.
+ * Upisuje se samo u PRAZNU stranicu – sadržaj koji je neko već upisao se ne dira.
+ */
+function smena_prelaz_kratki_kodovi() {
+	if ( get_option( 'smena_kratki_kodovi_v1' ) ) {
+		return;
+	}
+	foreach ( smena_app_pages() as $slug => $page ) {
+		$strana = get_page_by_path( $slug );
+		if ( $strana && $page[1] && '' === trim( $strana->post_content ) ) {
+			wp_update_post(
+				array(
+					'ID'           => $strana->ID,
+					'post_content' => '<!-- wp:shortcode -->[' . $page[1] . ']<!-- /wp:shortcode -->',
+				)
+			);
+		}
+	}
+	update_option( 'smena_kratki_kodovi_v1', current_time( 'mysql' ) );
+}
+add_action( 'init', 'smena_prelaz_kratki_kodovi', 51 );
+
+/**
+ * Jednokratno: prijava i registracija prelaze na WooCommerce kratki kod [woocommerce_my_account]
+ * (dodaci za Google / Facebook prijavu se kače na WooCommerce formu). Menja se samo stari kratki kod teme.
+ */
+function smena_prelaz_woo_prijava() {
+	if ( get_option( 'smena_woo_prijava_v1' ) ) {
+		return;
+	}
+	foreach ( array( 'prijava' => 'smena_prijava', 'registracija' => 'smena_registracija' ) as $slug => $stari ) {
+		$strana = get_page_by_path( $slug );
+		if ( $strana && '<!-- wp:shortcode -->[' . $stari . ']<!-- /wp:shortcode -->' === trim( $strana->post_content ) ) {
+			wp_update_post(
+				array(
+					'ID'           => $strana->ID,
+					'post_content' => '<!-- wp:shortcode -->[woocommerce_my_account]<!-- /wp:shortcode -->',
+				)
+			);
+		}
+	}
+	update_option( 'smena_woo_prijava_v1', current_time( 'mysql' ) );
+}
+add_action( 'init', 'smena_prelaz_woo_prijava', 52 );

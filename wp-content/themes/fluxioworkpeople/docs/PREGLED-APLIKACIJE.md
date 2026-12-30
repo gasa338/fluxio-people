@@ -44,7 +44,7 @@
 | **Šta je** | Berza smena za ugostiteljstvo u Srbiji: lokali (restorani, kafići, barovi, hoteli, sale, ketering) brzo nalaze radnike za jednu smenu, više smena, događaj, sezonu ili part-time; radnici biraju poslove po svom rasporedu. |
 | **Za koga** | **Radnici** (konobar, šanker, barmen, barista, kuvar, pomoćni kuvar, pica majstor, poslastičar, hostesa, pomoćni radnik) i **poslodavci** (lokali). |
 | **Model zarade** | Radnici: osnovno besplatno, plaćaju dodatke (oznaka „traži posao", privatni raspored, CV u PDF-u). Lokali: mesečna pretplata za kontakte, oglase, pozive i čet. |
-| **Platforma** | WordPress blok tema + sopstveni moduli; Tailwind CSS v4; WooCommerce za naplatu (pouzeće i uplata na račun). |
+| **Platforma** | WordPress klasična PHP tema (stranice u blok editoru) + sopstveni moduli; Tailwind CSS v4; WooCommerce za naplatu (pouzeće i uplata na račun). |
 | **Uređaji** | Mobile first (telefon je glavni uređaj), pun desktop raspored do 1320 px. |
 | **Jezik** | Srpski, latinica (`sr-Latn-RS`). |
 | **Okruženje** | Lokalno: `smena.test` (Laragon). Produkcija: `tezgarenje.rs`. |
@@ -69,10 +69,11 @@
 - Prijavljen korisnik koji otvori `/prijava/` ili `/registracija/` vraća se na profil.
 
 **Prijava, registracija i lozinka rade preko WooCommerce-a / WordPress-a (nisu ručno pravljene):**
-- `/prijava/` i `/registracija/` su samo stilizovane WooCommerce forme (ista polja, nonce i kuke kao „Moj nalog“). Obrađuje ih WooCommerce: `wp_signon()` za prijavu, `wc_create_new_customer()` za registraciju. Zato rade svi dodaci koji se kače na te kuke (captcha, 2FA, zaštita od napada), a novi korisnik dobija WooCommerce imejl „Novi nalog“.
+- `/prijava/` i `/registracija/` u sadržaju imaju **WooCommerce kratki kod `[woocommerce_my_account]`**; WooCommerce za gosta prikazuje šablon `woocommerce/myaccount/form-login.php` (prepisan u temi), koji na `/registracija/` daje formu za registraciju, a na `/prijava/` formu za prijavu – ista polja, nonce i kuke kao original. Zato se **dodaci za prijavu Google / Facebook nalogom** (npr. Nextend Social Login) kače na ove forme bez izmena u temi. Obrađuje ih WooCommerce: `wp_signon()` za prijavu, `wc_create_new_customer()` za registraciju. Zato rade svi dodaci koji se kače na te kuke (captcha, 2FA, zaštita od napada), a novi korisnik dobija WooCommerce imejl „Novi nalog“.
 - Tema samo dopunjuje tok zvaničnim kukama:
   - uloga i ime: `woocommerce_new_customer_data`;
-  - obavezna polja (ime, uslovi, lozinka od najmanje 8 znakova): `woocommerce_process_registration_errors`;
+  - obavezna polja (ime, uslovi, lozinka od najmanje 8 znakova, ista ponovljena lozinka): `woocommerce_process_registration_errors`;
+  - sva polja za lozinku imaju dugme „oko“ za prikaz lozinke (`template-parts/polje-lozinka.php`);
   - profil i promo za nove: `woocommerce_created_customer` → `smena_registrovan`;
   - kuda posle prijave ili registracije: `woocommerce_login_redirect` / `woocommerce_registration_redirect`.
 - **Posle prijave:** lokal ide na berzu radnika, radnik na berzu poslova, administrator u admin. Ako je gost krenuo na zaštićenu stranicu, vraća se na nju (`?redirect_to=`).
@@ -109,9 +110,9 @@
 | Adresa | Stranica | Ko |
 |---|---|---|
 | `/` | Naslovna: gost vidi prodajnu stranicu, prijavljen korisnik listu (radnik poslove, lokal radnike) | svi |
-| `/berza-poslova/` | Lista oglasa – **arhiva CPT-a `oglas`** (`archive-oglas.html`, strane `/page/N/`) | svi |
-| `/berza-radnika/` | Lista radnika – **arhiva CPT-a `radnik`** (`archive-radnik.html`) | svi |
-| `/lokali/` | Lista lokala sa brojem aktivnih oglasa – **arhiva CPT-a `poslodavac`** (`archive-poslodavac.html`) | svi |
+| `/berza-poslova/` | Lista oglasa – **arhiva CPT-a `oglas`** (`archive-oglas.php`, strane `/page/N/`) | svi |
+| `/berza-radnika/` | Lista radnika – **arhiva CPT-a `radnik`** (`archive-radnik.php`) | svi |
+| `/lokali/` | Lista lokala sa brojem aktivnih oglasa – **arhiva CPT-a `poslodavac`** (`archive-poslodavac.php`) | svi |
 | `/smena/{naziv}/` | Oglas | svi |
 | `/radnik/{ime}/` | Profil radnika | svi (noindex) |
 | `/lokal/{naziv}/` | Profil lokala | svi |
@@ -272,6 +273,7 @@ Poziv lokala ─────┘        │                │                   
 - **Zabrana preklapanja:** radnik ne može da prihvati smenu koja se vremenski preklapa sa drugom potvrđenom smenom ili privatnom smenom (radi i preko ponoći). Lokal ne vidi detalje privatne smene.
 - **Dogovorena cena** iz četa se pamti i ulazi u evidenciju zarade.
 - Dok ne oceni završene smene, korisnik **ne može** da se prijavi na novi oglas, odnosno da objavi novi oglas.
+- **Administrator** može da promeni status svake prijave, i potvrđene (opravdan razlog → otkazivanje bez penala, poništavanje penala); razlog je obavezan, obe strane ga vide u četu i u Istoriji. Vidi [23. Administracija](#23-administracija).
 
 ---
 
@@ -464,13 +466,12 @@ U aplikaciji: broj nepročitanih poruka (zaglavlje, donji meni, zvono), traka �
 
 - **Stranice:** Početna (prodajna), Kako funkcioniše, Za radnike, Za poslodavce, O nama, Česta pitanja, Kontakt. Imaju šablon „Informativna stranica (SEO)" i uređuju se u blok editoru.
 - **Zakonske stranice** (modul `pravno/`): Uslovi korišćenja, Politika privatnosti, Politika kolačića, Uslovi pretplate i plaćanja, Podaci o pružaocu usluge – linkovi u donjoj traci podnožja. Podaci o firmi se upisuju jednom u **Tezgarenje → Pravni podaci**. Registracija traži prihvatanje Uslova (pamte se datum i verzija) i nudi neoznačeno polje za promotivne imejlove. Detalji: [pravno/README.md](../pravno/README.md).
-- **Naslovna** je stranica „Početna" (Podešavanja → Čitanje → statična stranica, šablon `front-page.html`). Uređuje se blokovima i svi posetioci vide isto.
+- **Naslovna** je stranica „Početna" (Podešavanja → Čitanje → statična stranica, šablon `front-page.php`). Uređuje se blokovima i svi posetioci vide isto.
 - **Glavni meni** se ceo vodi iz Izgled → Meniji: prvi nivo u traci zaglavlja (Radnici · Oglasi · Poslodavci · O nama · Kontakt), podstavke u padajućem meniju (Više ▾). Ikonica stavke = CSS klasa `ikona-{ime}`.
 - **Slike:** ilustracije u hero delu i ikonice na karticama (`assets/images/smena/`), kao blokovi „Slika" koji se menjaju iz Medijateke.
 - **Kontakt forma:** zaštita od botova (skriveno polje), 1 poruka u minutu.
-- **SEO:** meta opis, Open Graph i Twitter kartice, canonical, `lang="sr-Latn-RS"`, čitljivi naslovi oglasa i lokala; JSON-LD: Organization + WebSite (pretraga), **JobPosting** za oglase, FAQPage za česta pitanja.
-- **noindex:** privatni ekrani, profili radnika, istekli i popunjeni oglasi, filtrirane liste; sitemap bez njih.
-- **SEO radi Yoast** (ili Rank Math, AIOSEO, SEOPress): tema tada prepušta pluginu naslove, meta opis, Open Graph, WebSite/Organization i FAQ. Tema i dalje daje ono što plugin ne zna o aplikaciji: **JobPosting** za oglase (Google for Jobs) i **noindex / izbacivanje iz Yoast sitemap-a** za privatne ekrane, profile radnika, istekle i popunjene oglase.
+- **SEO radi SEO dodatak** (Yoast SEO ili Rank Math): naslovi, meta opisi, Open Graph, canonical, mapa sajta, WebSite/Organization, FAQ. Tema ne ispisuje meta oznake.
+- **Tema dopunjuje** (`inc/pretrazivaci.php`) samo ono što dodatak ne zna o aplikaciji: `lang="sr-Latn-RS"`, **JobPosting** za aktivne oglase (Google for Jobs) i **noindex + izbacivanje iz mape sajta** za privatne ekrane, profile radnika, istekle i popunjene oglase i filtrirane liste. Šta podesiti u dodatku: [STRANICE-I-SEO.md](STRANICE-I-SEO.md#3-seo--radi-seo-dodatak-tema-samo-dopunjuje-incpretrazivaciphp).
 
 ---
 
@@ -509,6 +510,7 @@ Boje i fontovi aplikacije su u `src/tokeni.css` (posle izmene `npm run build`). 
 
 | Meni | Šta je tu |
 |---|---|
+| **Tezgarenje → Prijave i pozivi** | sve prijave i pozivi (ko se gde prijavio, ko je koga pozvao): brojevi, filteri po statusu, vrsti i datumu, pretraga; detalji sa tokom događaja i četom; **upravljanje** u bilo kom statusu, i posle potvrde obe strane – opravdano otkazivanje bez penala, otkazivanje na teret radnika ili lokala, nedolazak, poništavanje penala, obaveštenje obema stranama. Detalji: [aktivnosti/README.md](../aktivnosti/README.md) |
 | **Tezgarenje → Promo period** | globalni promo i promo za nove korisnike, statistika |
 | **Tezgarenje → Pitanja u četu** | brza pitanja za radnike i lokale |
 | **Tezgarenje → CV liste** | stručne veštine, meke veštine, sertifikati |
@@ -521,7 +523,7 @@ Boje i fontovi aplikacije su u `src/tokeni.css` (posle izmene `npm run build`). 
 | **WooCommerce → Porudžbine** | potvrda uplata („Završeno"), otkazivanje, refundacija |
 | **WooCommerce → Proizvodi** | cene paketa (polje „Smena paket" povezuje proizvod sa aplikacijom) |
 | **Izgled → Meniji** | Glavni meni (u „Više") i meni podnožja |
-| **Kontrolna tabla (vidžet)** | stanje promo-a i pretplata |
+| **Kontrolna tabla (vidžeti)** | stanje promo-a i pretplata; prijave i pozivi (brojevi + poslednje promene) |
 
 Svakodnevni posao: kada uplata na račun legne, porudžbinu označiti kao „Završeno" (paket se aktivira sam). Uputstvo: [WOOCOMMERCE-PODESAVANJE.md](WOOCOMMERCE-PODESAVANJE.md).
 
@@ -562,16 +564,20 @@ Detalji: [UVOZ-PODATAKA.md](UVOZ-PODATAKA.md), [primeri-uvoza/README.md](primeri
 
 | Folder | Namena |
 |---|---|
-| `inc/` | jezgro: polja, profili, oglasi, prijave, ocene, penali, pretplata, promo, naplata, auth, forme, SEO, uvoz, istorija, dostupnost, kompatibilnost |
+| `inc/` | jezgro: polja, profili, oglasi, prijave, ocene, penali, pretplata, promo, naplata, auth, forme, pretraživači (noindex, JobPosting), uvoz, istorija, dostupnost, kompatibilnost |
 | `chat/` | čet, pregovor, brza pitanja, REST |
 | `planer/` | raspored, kalendari, preklapanje, podsetnici, privatne smene, REST |
 | `cv/` | CV, forma u koracima, PDF i šabloni (Dompdf u `cv/vendor`) |
 | `dashboard/` | kontrolna tabla, tabovi, sačuvano, obaveštenja o poslovima, nalog |
 | `mejlovi/` | slanje imejlova, Tezgarenje → Imejlovi, WooCommerce imejlovi kupcu na srpskom |
+| `aktivnosti/` | administracija: Tezgarenje → Prijave i pozivi – pregled svih prijava i poziva i upravljanje njima |
 | `pravno/` | zakonske stranice, podaci o firmi (Tezgarenje → Pravni podaci), saglasnost za promotivne imejlove |
-| `views/` | ekrani i delovi (kartice, filteri, hero, zaglavlje, podnožje) |
+| koren teme | `header.php`, `footer.php`; šabloni po hijerarhiji: `single-{cpt}.php`, `archive-{cpt}.php`, `taxonomy-{tax}.php`; `index.php`, `page.php`, `front-page.php`, `404.php` |
+| `ekrani/` | ekrani naloga kao kratki kodovi, kao WooCommerce stranice: stranica `/profil/` u sadržaju ima `[smena_profil]` (isto objavi smenu, moje smene, istorija, ocene, pretplata); prijava i registracija imaju `[woocommerce_my_account]` |
+| `template-parts/` | delovi koji se koriste na 2+ mesta (kartica oglasa, filteri, hero, paginacija, deljenje…) |
+| `page-templates/` | šabloni koje urednik bira za stranicu: „Informativna stranica (SEO)", „Tekstualna stranica" |
 | `src/` → `assets/css/` | Tailwind izvor → izgrađen CSS |
-| `patterns/`, `templates/`, `parts/` | informativne stranice i šabloni blok teme |
+| `patterns/` | gotovi sadržaji informativnih stranica (blok šabloni u editoru) |
 
 **Kuke za proširenja:** `smena_app_pages`, `smena_shortcodes`, `smena_ekran_html`, `smena_messages`, `smena_dash_tabovi`, `smena_cv_struktura`, `smena_cv_sabloni`, `smena_wc_paketi`, `smena_zanimanje_grupe` i druge.
 
@@ -630,9 +636,9 @@ Detalji: [UVOZ-PODATAKA.md](UVOZ-PODATAKA.md), [primeri-uvoza/README.md](primeri
 
 ## WordPress standardi (arhitektura za dalju nadogradnju)
 
-- **Liste su arhive tipova sadržaja (CPT)**, a ne stranice sa blok-šablonom: `/berza-poslova/` = arhiva `oglas`, `/berza-radnika/` = arhiva `radnik`, `/lokali/` = arhiva `poslodavac` (`has_archive`, šabloni `templates/archive-*.html`). Glavni upit podešava `pre_get_posts` u `inc/arhive.php` (filteri iz adrese, sortiranje, 12/18 po strani, `/page/N/`). Stare stranice sa istim adresama su jednokratno prebačene u nacrt.
-- **Baza znanja** je poseban CPT `uputstvo` (modul `pomoc/`), teme su taksonomija `uputstvo_tema` (`/pomoc/tema/…`, šablon `taxonomy-uputstvo_tema.html`).
-- **Tipovi sadržaja (CPT):** `radnik`, `poslodavac`, `oglas`, `prijava`, `ocena`, `uputstvo`. Šabloni po WordPress hijerarhiji: `single-{tip}.html`, `archive-{tip}.html`, `taxonomy-{taksonomija}.html`.
+- **Liste su arhive tipova sadržaja (CPT)**, a ne stranice sa blok-šablonom: `/berza-poslova/` = arhiva `oglas`, `/berza-radnika/` = arhiva `radnik`, `/lokali/` = arhiva `poslodavac` (`has_archive`, šabloni `archive-*.php`). Glavni upit podešava `pre_get_posts` u `inc/arhive.php` (filteri iz adrese, sortiranje, 12/18 po strani, `/page/N/`). Stare stranice sa istim adresama su jednokratno prebačene u nacrt.
+- **Baza znanja** je poseban CPT `uputstvo` (modul `pomoc/`), teme su taksonomija `uputstvo_tema` (`/pomoc/tema/…`, šablon `taxonomy-uputstvo_tema.php`; jedno uputstvo `single-uputstvo.php`).
+- **Tipovi sadržaja (CPT):** `radnik`, `poslodavac`, `oglas`, `prijava`, `ocena`, `uputstvo`. Šabloni po WordPress hijerarhiji (klasična tema): `single-{tip}.php`, `archive-{tip}.php`, `taxonomy-{taksonomija}.php` – ceo HTML ekrana je u šablonu, pomoćne funkcije u `inc/`, a delovi koji se ponavljaju u `template-parts/`.
 - **Taksonomije (liste izbora):** `zanimanje`, `specijalnost` (grupa → specijalnost), `tip_lokala`, `angazovanje`, `doba_dana` – `inc/taksonomije.php`. Uređuju se u administraciji (Radnici → Zanimanja…), bez koda. Javne stranice pojmova: `/zanimanje/konobar/` (poslovi za konobare), `/tip-lokala/restoran/` (lokali). Detalji: [BAZA-PODATAKA.md](BAZA-PODATAKA.md#1a-taksonomije-liste-izbora--inctaksonomijephp).
 - **Meta polja** su registrovana sa `register_meta()` (`inc/meta-polja.php`); spisak svih polja: **Tezgarenje → Meta polja**. Vrednosti ostaju u sopstvenim tabelama `wp_smena_{tip}_meta`, da se ne puni `wp_postmeta`.
 - **Stil meta polja:** jedan fajl `assets/css/backend-meta.css`, isti u administraciji (meta-kutije) i na sajtu (forme, filteri).

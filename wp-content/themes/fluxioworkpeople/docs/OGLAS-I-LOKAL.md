@@ -1,6 +1,6 @@
 # Oglas i profil lokala
 
-Kod: [`inc/cpt-oglas.php`](../inc/cpt-oglas.php) (`smena_oglas_sync_poslodavac`), [`views/partials/lokal-kratko.php`](../views/partials/lokal-kratko.php).
+Kod: [`inc/cpt-oglas.php`](../inc/cpt-oglas.php) (`smena_oglas_sync_poslodavac`), [`single-oglas.php`](../single-oglas.php) (kartica „O lokalu“).
 
 ## Podaci lokala se unose jednom
 

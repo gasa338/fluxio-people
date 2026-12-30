@@ -13,7 +13,7 @@ planer/
 │   ├── podsetnici.php          imejl veče pred smenu + traka „Danas/Sutra radiš…"
 │   └── rest.php                REST API za iskačući prozor
 ├── views/raspored.php          ekran „Moj raspored" (radnik)
-├── views/partials/kalendar-lokal.php   kalendar smena za lokal (Moje smene)
+├── template-parts/kalendar-lokal.php   kalendar smena za lokal (Moje smene)
 ├── assets/planer.js            kalendar + iskačući prozori
 └── README.md
 ```

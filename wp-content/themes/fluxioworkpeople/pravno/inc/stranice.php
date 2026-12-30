@@ -68,7 +68,7 @@ function smena_napravi_pravne_stranice() {
 				'post_title'    => $info[0],
 				'post_excerpt'  => $info[1],
 				'post_content'  => wp_slash( $sadrzaj ),
-				'page_template' => 'page-info',
+				'page_template' => 'page-templates/info.php',
 			)
 		);
 		if ( $id && ! is_wp_error( $id ) ) {

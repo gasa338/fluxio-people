@@ -16,7 +16,7 @@ if ( ! is_wp_error( $smena_teme ) ) {
 	usort( $smena_teme, fn( $a, $b ) => ( $smena_red[ $a->slug ] ?? 99 ) <=> ( $smena_red[ $b->slug ] ?? 99 ) );
 }
 
-echo smena_view( 'partials/profil-hero', array( 'naslov' => 'Pomoć i uputstva', 'mrvice' => array( array( 'Početna', home_url( '/' ) ), array( 'Pomoć' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+get_template_part( 'template-parts/profil-hero', null, array( 'naslov' => 'Pomoć i uputstva', 'mrvice' => array( array( 'Početna', home_url( '/' ) ), array( 'Pomoć' ) ) ) );
 ?>
 <div class="smena-container py-10 md:py-14">
 	<form method="get" action="<?php echo esc_url( smena_page_url( 'pomoc' ) ); ?>" class="mx-auto flex max-w-2xl gap-2" role="search">

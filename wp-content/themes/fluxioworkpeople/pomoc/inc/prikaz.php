@@ -135,8 +135,7 @@ add_action(
 add_filter(
 	'smena_shortcodes',
 	function ( $kodovi ) {
-		$kodovi['smena_pomoc']    = 'pomoc/views/pocetna';
-		$kodovi['smena_uputstvo'] = 'pomoc/views/uputstvo';
+		$kodovi['smena_pomoc'] = 'pomoc/views/pocetna'; // Stranica /pomoc/ i teme (taxonomy-uputstvo_tema.php). Jedno uputstvo: single-uputstvo.php.
 		return $kodovi;
 	}
 );

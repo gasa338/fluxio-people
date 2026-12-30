@@ -176,7 +176,7 @@ add_filter(
  * ---------------------------------------------------------------------- */
 
 /**
- * Forma sa dugmetom "Plati" za paket (koristi se u views/pretplata.php i views/profil.php).
+ * Forma sa dugmetom "Plati" za paket (koristi se u ekrani/pretplata.php i ekrani/profil.php).
  */
 function smena_kupi_form( $paket, $label, $style = 'smena-btn' ) {
 	return smena_form_open( 'smena_kupi' )

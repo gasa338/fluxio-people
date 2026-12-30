@@ -72,20 +72,21 @@ Tokeni su pripremljeni tako da tamni režim može da se doda kasnije: drugi skup
 
 | Deo | Gde | Napomena |
 |---|---|---|
-| Zaglavlje (tamno) | `views/partials/header.php` | Poslovi · Radnici · Lokali + „Više" (Izgled → Meniji → Glavni meni); na mobilnom meni u fioci sleva. U kontrolnoj tabli se ne prikazuje. |
-| Hero sa pretragom | `views/partials/hero.php` | naslov (serif), podnaslov, „Šta tražiš?" + zanimanje/tip lokala + „Traži" |
-| Filteri | `views/partials/berza-filteri.php` | desktop: bočna kolona; **mobilni: fioka koja sa fade efektom ulazi sleva, 86% širine** (`.smena-fioka`), otvara je dugme „Filteri" |
+| Zaglavlje (tamno) | `header.php` | Poslovi · Radnici · Lokali + „Više" (Izgled → Meniji → Glavni meni); na mobilnom meni u fioci sleva. U kontrolnoj tabli se ne prikazuje. |
+| Hero sa pretragom | `template-parts/hero.php` | naslov (serif), podnaslov, „Šta tražiš?" + zanimanje/tip lokala + „Traži" |
+| Filteri | `template-parts/berza-filteri.php` | desktop: bočna kolona; **mobilni: fioka koja sa fade efektom ulazi sleva, 86% širine** (`.smena-fioka`), otvara je dugme „Filteri" |
+| Polje za lozinku | `template-parts/polje-lozinka.php`, `.smena-lozinka` | dugme „oko“ desno u polju prikazuje/sakriva lozinku; „Ponovi lozinku“ se proverava odmah (`data-smena-potvrda`, `smena.js` odeljak 13) |
 | Traka rezultata, paginacija | `partials/rezultati-traka.php`, `partials/pagination.php` | broj, sortiranje, numerisane strane „Prikazano 1–20 od N" |
 | Kartice | `partials/card-oglas.php`, `card-radnik.php`, `card-lokal.php` | logo/fotografija: prava slika, **zamućena slika napravljena na serveru** (radnik bez pretplate – original se ne šalje) ili placeholder krug u boji sa inicijalima (`smena_logo_html()`) |
-| Lokali | `views/berza-lokala.php`, stranica `/lokali/` | broj aktivnih oglasa (oznaka sa pulsirajućom tačkom), sortiranje po broju oglasa |
+| Lokali | `archive-poslodavac.php`, stranica `/lokali/` | broj aktivnih oglasa (oznaka sa pulsirajućom tačkom), sortiranje po broju oglasa |
 | Oznaka vrste | `partials/vrsta-oznaka.php` | zeleno: više smena, sezona; crveno: jedna smena, događaj, part-time |
-| Poziv na akciju + podnožje | `views/partials/footer.php` | |
-| Donja navigacija | `views/partials/nav.php`, `smena_nav_items()` | po ulozi; aktivna stavka = tamna pilula sa ikonicom u limeti; poslodavac ima „Objavi" u sredini |
+| Poziv na akciju + podnožje | `footer.php` | |
+| Donja navigacija | `footer.php`, `smena_nav_items()` | po ulozi; aktivna stavka = tamna pilula sa ikonicom u limeti; poslodavac ima „Objavi" u sredini |
 | Kontrolna tabla | modul [`dashboard/`](../dashboard/README.md) | bočni meni po ulozi, gornja traka, statistike, tabele |
 
 | Prikaz mreža/lista | `smena_prikaz()`, `smena_prikaz_klase()` (`inc/ui.php`), kartice sa `$prikaz = 'lista'` | izbor se pamti u kolačiću `smena_prikaz`; mobilni: jedna kartica u redu |
 | Čet | `chat/views/poruke.php` + `.smena-chat-*`, `.smena-oblacic`, `.smena-razgovor` | sanduče + razgovor, oblačići, razdelnici dana |
-| Profil radnika/lokala | `views/radnik.php`, `views/poslodavac.php`, `partials/profil-hero.php` | `.smena-okvir` (naslov na ivici), `.smena-vremeplov`, `.smena-profil-panel`, `.smena-skrati` („Prikaži još" na mobilnom), `.smena-slajder` (ocene) |
+| Profil radnika/lokala | `single-radnik.php`, `single-poslodavac.php`, `template-parts/profil-hero.php` | `.smena-okvir` (naslov na ivici), `.smena-vremeplov`, `.smena-profil-panel`, `.smena-skrati` („Prikaži još" na mobilnom), `.smena-slajder` (ocene) |
 | Naziv i firma | `SMENA_NAZIV`, `SMENA_FIRMA` u `functions.php` | logo, podnožje, imejlovi |
 
 **Ista navigacija na svim stranicama:** tamno zaglavlje + donji meni se prikazuju svuda, i u kontrolnoj tabli.

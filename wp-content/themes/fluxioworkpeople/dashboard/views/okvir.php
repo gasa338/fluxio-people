@@ -18,7 +18,9 @@ $smena_aktivan = smena_dash_aktivni_tab( $smena_uloga );
 $smena_neproc  = smena_broj_neprocitanih( $smena_profil, $smena_uloga );
 $smena_pop     = smena_dash_popunjenost( $smena_profil, $smena_uloga );
 
-// Bočni meni (isti u koloni na desktopu i u fioci na mobilnom).
+// Bočni meni (isti u koloni na desktopu i u fioci na mobilnom):
+//  1. ime + popunjenost profila (na vrhu), 2. sve stranice naloga (i sve iz „Brze veze“), pomoć, odjava,
+//  3. „Obriši nalog“ – posebno, skroz na dnu.
 ob_start();
 ?>
 <div class="flex flex-col items-center gap-2 text-center">
@@ -30,10 +32,25 @@ ob_start();
 	<span class="text-xs font-semibold text-muted-foreground"><?php echo 'poslodavac' === $smena_uloga ? 'Poslodavac' : esc_html( smena_label( smena_zanimanja(), smena_meta( $smena_profil, 'zanimanje' ) ) ); ?></span>
 </div>
 
-<nav class="mt-7 flex flex-col gap-1" aria-label="Kontrolna tabla">
+<?php // Popunjenost profila – na vrhu, odmah ispod imena. ?>
+<a href="<?php echo esc_url( smena_page_url( 'radnik' === $smena_uloga ? 'cv' : 'profil' ) ); ?>" class="mt-5 block rounded-2xl bg-secondary px-4 py-3 no-underline transition-colors hover:bg-secondary/70">
+	<span class="block text-xs font-semibold text-muted-foreground"><?php echo 'radnik' === $smena_uloga ? 'Popunjenost profila i CV-a' : 'Popunjenost profila lokala'; ?></span>
+	<span class="mt-1 flex items-center gap-3">
+		<span class="block h-1.5 flex-1 overflow-hidden rounded-full bg-brand"><span class="block h-full rounded-full bg-highlight" style="width: <?php echo (int) $smena_pop; ?>%"></span></span>
+		<span class="font-display text-lg font-bold text-foreground"><?php echo (int) $smena_pop; ?>%</span>
+	</span>
+	<?php if ( $smena_pop < 100 ) : ?>
+		<span class="mt-2 block text-xs font-semibold text-primary">Dopuni profil →</span>
+	<?php endif; ?>
+</a>
+
+<nav class="mt-5 flex flex-col gap-1" aria-label="Kontrolna tabla">
 	<?php foreach ( $smena_tabovi as $smena_slug => $smena_tab ) : ?>
 		<?php
-		$smena_klase = 'smena-dash-link' . ( $smena_slug === $smena_aktivan ? ' is-active' : '' ) . ( 'obrisi-nalog' === $smena_slug ? ' is-opasno' : '' );
+		if ( 'obrisi-nalog' === $smena_slug ) {
+			continue; // Prikazuje se posebno, skroz na dnu.
+		}
+		$smena_klase = 'smena-dash-link' . ( $smena_slug === $smena_aktivan ? ' is-active' : '' );
 		?>
 		<a href="<?php echo esc_url( smena_page_url( $smena_slug ) ); ?>" class="<?php echo esc_attr( $smena_klase ); ?>"<?php echo $smena_slug === $smena_aktivan ? ' aria-current="page"' : ''; ?>>
 			<?php echo smena_icon( $smena_tab['ikona'], 'size-5 shrink-0' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -47,11 +64,15 @@ ob_start();
 	<a href="<?php echo esc_url( wp_logout_url( home_url( '/' ) ) ); ?>" class="smena-dash-link text-muted-foreground"><?php echo smena_icon( 'logout', 'size-5 shrink-0' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> Odjavi se</a>
 </nav>
 
-<a href="<?php echo esc_url( smena_page_url( 'radnik' === $smena_uloga ? 'cv' : 'profil' ) ); ?>" class="mt-auto block px-2 pt-8 no-underline">
-	<span class="flex items-baseline justify-between"><span class="font-display text-lg font-bold text-foreground"><?php echo (int) $smena_pop; ?>%</span></span>
-	<span class="mt-2 block h-1.5 overflow-hidden rounded-full bg-brand"><span class="block h-full rounded-full bg-highlight" style="width: <?php echo (int) $smena_pop; ?>%"></span></span>
-	<span class="mt-2 block text-xs text-muted-foreground"><?php echo 'radnik' === $smena_uloga ? 'Popunjenost profila i CV-a' : 'Popunjenost profila lokala'; ?></span>
-</a>
+<?php if ( isset( $smena_tabovi['obrisi-nalog'] ) ) : ?>
+	<?php // Obriši nalog – izdvojeno na dnu, manje istaknuto (nije cilj da se nalog briše). ?>
+	<div class="mt-auto pt-8"><div class="border-t border-border pt-4">
+		<a href="<?php echo esc_url( smena_page_url( 'obrisi-nalog' ) ); ?>" class="smena-dash-link is-opasno text-sm<?php echo 'obrisi-nalog' === $smena_aktivan ? ' is-active' : ''; ?>"<?php echo 'obrisi-nalog' === $smena_aktivan ? ' aria-current="page"' : ''; ?>>
+			<?php echo smena_icon( $smena_tabovi['obrisi-nalog']['ikona'], 'size-4 shrink-0' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<span class="flex-1"><?php echo esc_html( $smena_tabovi['obrisi-nalog']['naziv'] ); ?></span>
+		</a>
+	</div></div>
+<?php endif; ?>
 <?php
 $smena_meni = ob_get_clean();
 ?>

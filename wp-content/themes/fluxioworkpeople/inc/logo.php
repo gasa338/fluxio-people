@@ -104,10 +104,11 @@ add_action( 'customize_register', 'smena_logo_prilagodi', 20 );
 /**
  * <img> logoa u punoj veličini; width/height = pola stvarne veličine (slika je 2×).
  *
- * @param int $id ID slike iz Medija.
+ * @param int    $id    ID slike iz Medija.
+ * @param string $mesto 'zaglavlje' – učitava se odmah i prvo (fetchpriority); 'podnozje' – tek kad se doskroluje (loading="lazy").
  * @return string HTML ili '' ako slika ne postoji.
  */
-function smena_sajt_logo_img( $id ) {
+function smena_sajt_logo_img( $id, $mesto = 'zaglavlje' ) {
 	$slika = $id ? wp_get_attachment_image_src( $id, 'full' ) : false;
 	if ( ! $slika ) {
 		return '';
@@ -121,7 +122,8 @@ function smena_sajt_logo_img( $id ) {
 	if ( $sirina && $visina ) {
 		$mere = ' width="' . (int) round( $sirina / 2 ) . '" height="' . (int) round( $visina / 2 ) . '"';
 	}
-	return '<img src="' . esc_url( $url ) . '"' . $mere . ' alt="' . esc_attr( $alt ) . '" decoding="async">';
+	$ucitaj = 'podnozje' === $mesto ? ' loading="lazy"' : ' fetchpriority="high"';
+	return '<img' . $ucitaj . ' src="' . esc_url( $url ) . '"' . $mere . ' alt="' . esc_attr( $alt ) . '" decoding="async">';
 }
 
 /**
@@ -137,7 +139,7 @@ function smena_sajt_logo_html( $mesto = 'zaglavlje', $klasa = '' ) {
 		$id = (int) get_theme_mod( 'smena_logo_tamna' );
 	}
 	$naziv = get_bloginfo( 'name' );
-	$img   = smena_sajt_logo_img( $id );
+	$img   = smena_sajt_logo_img( $id, $mesto );
 
 	if ( $img ) {
 		$sadrzaj = '<span class="smena-sajt-logo is-' . esc_attr( $mesto ) . '">' . $img . '</span>';

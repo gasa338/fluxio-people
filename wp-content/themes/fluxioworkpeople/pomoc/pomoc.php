@@ -7,7 +7,7 @@
  *   pomoc/inc/sadrzaj.php     – početna uputstva (upisuju se jednom) + teme
  *   pomoc/inc/prikaz.php      – smena_pomoc_link() "Kako?", iskačući prozor, REST, stranice, linkovi u meniju
  *   pomoc/views/pocetna.php   – /pomoc/ (pretraga + teme)
- *   pomoc/views/uputstvo.php  – jedno uputstvo (templates/single-uputstvo.html)
+ *   single-uputstvo.php       – jedno uputstvo (šablon u korenu teme, kao i za ostale tipove sadržaja)
  *   pomoc/README.md           – dokumentacija
  *
  * @package fluxioworkpeople

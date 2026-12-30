@@ -2,15 +2,29 @@
 /**
  * Smena (fluxioworkpeople) – functions and definitions.
  *
- * Ovaj fajl samo učitava fajlove iz /inc. Svaka grupa funkcionalnosti
- * ima svoj fajl, da bi aplikacija bila laka za održavanje:
+ * Ovaj fajl samo učitava fajlove iz /inc i module. Svaka grupa funkcionalnosti
+ * ima svoj fajl, da bi aplikacija bila laka za održavanje.
+ *
+ * ŠABLONI (klasična PHP tema, standardna WordPress hijerarhija):
+ *  header.php, footer.php       – zaglavlje i podnožje (get_header() / get_footer())
+ *  index.php, single.php, page.php, front-page.php, 404.php
+ *  single-{tip}.php             – oglas, radnik, poslodavac, uputstvo: ceo HTML stranice je u fajlu
+ *  archive-{tip}.php            – berza poslova, berza radnika, lokali
+ *  taxonomy-{taksonomija}.php   – liste po zanimanju / tipu lokala / temi uputstva
+ *  ekrani/{slug}.php            – ekrani naloga kao kratki kodovi: stranica /profil/ ima [smena_profil] u sadržaju
+ *                                 (kao WooCommerce stranice); isto moje smene, objavi smenu, istorija, ocene, pretplata
+ *  woocommerce/myaccount/form-login.php – prijava i registracija (stranice imaju [woocommerce_my_account])
+ *  page-templates/              – šabloni stranica koji se biraju u editoru (Informativna, Tekstualna)
+ *  template-parts/              – delovi koji se ponavljaju na 2+ mesta (kartica oglasa, filteri, paginacija…)
+ *
+ * FAJLOVI:
  *
  *  inc/kompatibilnost.php – zamena za PHP mbstring ako ga nema na serveru (učitava se prvi)
  *  inc/setup.php          – podrška teme, fontovi, CSS/JS, uloge korisnika, stranice
  *  inc/meta-tabele.php    – sopstvene meta tabele (wp_smena_*_meta) + funkcije za čitanje/upis/pretragu
  *  inc/taksonomije.php    – taksonomije (zanimanje, specijalnost, tip lokala, angažovanje, doba dana): pojmovi umesto meta vrednosti
  *  inc/info-stranice.php  – informativne SEO stranice (početna, kako funkcioniše…), meniji, kontakt forma
- *  inc/seo.php            – meta opis, Open Graph, strukturirani podaci (JSON-LD), noindex, sitemap
+ *  inc/pretrazivaci.php   – noindex privatnih strana i profila radnika, mapa sajta, JobPosting (SEO radi SEO dodatak)
  *  inc/uvoz.php           – bulk uvoz podataka (CSV / JSON) za testiranje + admin stranica Alati → Smena uvoz
  *  inc/helpers.php        – liste opcija (zanimanja, tipovi lokala…), formatiranje, pomoćne funkcije
  *  inc/ui.php             – ikonice, navigacija, avatar, male forme za akcije
@@ -79,7 +93,7 @@ $smena_files = array(
 	'istorija',
 	'shortcodes',
 	'info-stranice',
-	'seo',
+	'pretrazivaci',
 	'uvoz',
 );
 
@@ -110,6 +124,9 @@ require_once SMENA_DIR . '/pomoc/pomoc.php';
 
 // Modul PRAVNO: zakonske stranice (uslovi, privatnost, kolačići, plaćanje, podaci o firmi) + saglasnost za promotivne imejlove – pravno/README.md.
 require_once SMENA_DIR . '/pravno/pravno.php';
+
+// Modul AKTIVNOSTI: Tezgarenje → Prijave i pozivi – pregled svih prijava i poziva i upravljanje od strane administratora – aktivnosti/README.md.
+require_once SMENA_DIR . '/aktivnosti/aktivnosti.php';
 
 // Modul STANJE SISTEMA: provera servera (imejl, cron, PHP…) + obaveštenje u administraciji – sistem/sistem.php.
 require_once SMENA_DIR . '/sistem/sistem.php';

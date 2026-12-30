@@ -29,6 +29,7 @@ i Zakon o elektronskim komunikacijama (kolačići).
 
 - Stranice se prave **jednom** (opcija `smena_pravne_v1`; pri aktivaciji teme `smena_napravi_pravne_stranice()`). Postojeće stranice se ne diraju – tekst se posle menja u **Stranice → Uredi**, kao svaka stranica.
 - Pri pravljenju: **Podešavanja → Privatnost** pokazuje na Politiku privatnosti (ako izabrana stranica nije objavljena), a **WooCommerce „Uslovi i odredbe“** na Uslove pretplate (ako nije izabrano ništa) – zato na plaćanju postoji polje „Pročitao sam i prihvatam uslove“.
+- **Tezgarenje → Pravni podaci** ima tabelu svih zakonskih stranica sa dugmadima **Uredi tekst** (blok editor) i **Pogledaj**, datumom poslednje izmene i dugmetom „Napravi stranice koje nedostaju“ (ako je neka obrisana).
 - Linkovi na sve stranice su u donjoj traci podnožja (`smena_pravni_linkovi()`), a Uslovi i Politika privatnosti i u formi registracije.
 - Kada bitno promeniš Uslove korišćenja, promeni i datum na vrhu stranice i konstantu `SMENA_USLOVI_VERZIJA` (pamti se uz svakog novog korisnika).
 

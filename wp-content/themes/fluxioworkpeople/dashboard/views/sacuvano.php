@@ -60,7 +60,7 @@ $smena_radn  = 'poslodavac' === $smena_uloga;
 				<article class="grid grid-cols-[auto_1fr_auto] items-center gap-4 rounded-3xl bg-card p-4 shadow-soft md:grid-cols-[auto_1.4fr_1fr_1fr_auto] md:p-6">
 					<?php echo smena_logo_html( $smena_lokal, 'size-14 text-lg' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<div class="min-w-0">
-						<?php echo smena_view( 'partials/vrsta-oznaka', array( 'oglas_id' => $smena_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+						<?php get_template_part( 'template-parts/vrsta-oznaka', null, array( 'oglas_id' => $smena_id ) ); ?>
 						<a class="mt-1 block font-display text-lg font-semibold text-foreground no-underline hover:text-primary" href="<?php echo esc_url( get_permalink( $smena_id ) ); ?>"><?php echo esc_html( get_the_title( $smena_id ) ); ?></a>
 						<p class="text-sm text-muted-foreground"><?php echo esc_html( get_the_title( $smena_lokal ) ); ?></p>
 					</div>

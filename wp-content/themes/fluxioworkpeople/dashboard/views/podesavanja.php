@@ -25,16 +25,16 @@ $smena_user = wp_get_current_user();
 				</div>
 				<div>
 					<label class="smena-label" for="n-nova">Nova lozinka</label>
-					<input id="n-nova" type="password" name="nova" class="smena-input" minlength="8" autocomplete="new-password" placeholder="Prazno = bez promene">
+					<?php get_template_part( 'template-parts/polje-lozinka', null, array( 'id' => 'n-nova', 'name' => 'nova', 'autocomplete' => 'new-password', 'minlength' => 8, 'required' => false, 'placeholder' => 'Prazno = bez promene' ) ); ?>
 				</div>
 				<div>
 					<label class="smena-label" for="n-nova2">Ponovi novu lozinku</label>
-					<input id="n-nova2" type="password" name="nova2" class="smena-input" minlength="8" autocomplete="new-password">
+					<?php get_template_part( 'template-parts/polje-lozinka', null, array( 'id' => 'n-nova2', 'name' => 'nova2', 'autocomplete' => 'new-password', 'minlength' => 8, 'required' => false, 'potvrda' => 'n-nova' ) ); ?>
 				</div>
 			</div>
 			<div class="rounded-2xl bg-secondary p-4">
 				<label class="smena-label" for="n-trenutna">Trenutna lozinka *</label>
-				<input id="n-trenutna" type="password" name="trenutna" class="smena-input" required autocomplete="current-password">
+				<?php get_template_part( 'template-parts/polje-lozinka', null, array( 'id' => 'n-trenutna', 'name' => 'trenutna', 'autocomplete' => 'current-password' ) ); ?>
 				<p class="smena-help">Potrebna za svaku izmenu, radi tvoje sigurnosti.</p>
 			</div>
 			<button type="submit" class="smena-btn sm:w-auto sm:self-start">Sačuvaj izmene</button>

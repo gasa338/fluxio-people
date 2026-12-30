@@ -2,8 +2,10 @@
 /**
  * Tabovi kontrolne table (bočni meni) po ulozi.
  *
- * TAB: 'slug-stranice' => [ 'naziv', 'ikona' (smena_icon), 'pod' => [ stranice koje pripadaju ovom tabu ] ]
- * Redosled = redosled u meniju. Promena naziva ili redosleda = izmena ovde.
+ * TAB: 'slug-stranice' => [ 'naziv', 'ikona' (smena_icon), 'pod' => [ stranice koje pripadaju ovom tabu ],
+ *                           'veza' => true (samo link u meniju, npr. berza – nije stranica kontrolne table) ]
+ * Redosled = redosled u meniju. Sve iz „Brze veze“ (dashboard/views/pregled.php) je i u meniju.
+ * "obrisi-nalog" se u meniju prikazuje posebno, skroz na dnu (dashboard/views/okvir.php).
  *
  * Deo modula dashboard/ (vidi dashboard/README.md).
  *
@@ -18,24 +20,32 @@ defined( 'ABSPATH' ) || exit;
 function smena_dash_tabovi( $uloga ) {
 	if ( 'poslodavac' === $uloga ) {
 		$tabovi = array(
-			'kontrolna-tabla' => array( 'naziv' => 'Kontrolna tabla', 'ikona' => 'dash', 'pod' => array( 'istorija', 'ocene' ) ),
+			'kontrolna-tabla' => array( 'naziv' => 'Kontrolna tabla', 'ikona' => 'dash' ),
 			'profil'          => array( 'naziv' => 'Moj profil', 'ikona' => 'profil' ),
 			'moje-smene'      => array( 'naziv' => 'Moji oglasi', 'ikona' => 'dokument' ),
 			'poruke'          => array( 'naziv' => 'Poruke', 'ikona' => 'poruke' ),
 			'objavi-smenu'    => array( 'naziv' => 'Objavi oglas', 'ikona' => 'olovka' ),
+			'berza-radnika'   => array( 'naziv' => 'Pronađi radnike', 'ikona' => 'pretraga', 'veza' => true ),
 			'sacuvano'        => array( 'naziv' => 'Sačuvani radnici', 'ikona' => 'obelezi' ),
+			'istorija'        => array( 'naziv' => 'Istorija i podaci', 'ikona' => 'lista' ),
+			'ocene'           => array( 'naziv' => 'Ocene i pouzdanost', 'ikona' => 'star' ),
 			'pretplata'       => array( 'naziv' => 'Pretplata', 'ikona' => 'torba' ),
 			'podesavanja'     => array( 'naziv' => 'Podešavanja naloga', 'ikona' => 'podesavanja' ),
 			'obrisi-nalog'    => array( 'naziv' => 'Obriši nalog', 'ikona' => 'kanta' ),
 		);
 	} else {
 		$tabovi = array(
-			'kontrolna-tabla' => array( 'naziv' => 'Kontrolna tabla', 'ikona' => 'dash', 'pod' => array( 'moje-smene', 'raspored', 'istorija', 'ocene', 'pretplata' ) ),
+			'kontrolna-tabla' => array( 'naziv' => 'Kontrolna tabla', 'ikona' => 'dash' ),
 			'profil'          => array( 'naziv' => 'Moj profil', 'ikona' => 'profil' ),
 			'cv'              => array( 'naziv' => 'CV', 'ikona' => 'dokument' ),
+			'moje-smene'      => array( 'naziv' => 'Prijave i pozivi', 'ikona' => 'check' ),
+			'raspored'        => array( 'naziv' => 'Moj raspored', 'ikona' => 'smene' ),
 			'poruke'          => array( 'naziv' => 'Poruke', 'ikona' => 'poruke' ),
 			'obavestenja'     => array( 'naziv' => 'Obaveštenja o poslovima', 'ikona' => 'zvono' ),
 			'sacuvano'        => array( 'naziv' => 'Sačuvani oglasi', 'ikona' => 'obelezi' ),
+			'istorija'        => array( 'naziv' => 'Istorija i podaci', 'ikona' => 'lista' ),
+			'ocene'           => array( 'naziv' => 'Ocene i pouzdanost', 'ikona' => 'star' ),
+			'pretplata'       => array( 'naziv' => 'Paketi', 'ikona' => 'torba' ),
 			'podesavanja'     => array( 'naziv' => 'Podešavanja naloga', 'ikona' => 'podesavanja' ),
 			'obrisi-nalog'    => array( 'naziv' => 'Obriši nalog', 'ikona' => 'kanta' ),
 		);
@@ -50,6 +60,9 @@ function smena_dash_stranice() {
 	$out = array();
 	foreach ( array( 'radnik', 'poslodavac' ) as $uloga ) {
 		foreach ( smena_dash_tabovi( $uloga ) as $slug => $tab ) {
+			if ( ! empty( $tab['veza'] ) ) {
+				continue; // Samo link (npr. berza radnika) – nije stranica kontrolne table.
+			}
 			$out[] = $slug;
 			$out   = array_merge( $out, isset( $tab['pod'] ) ? $tab['pod'] : array() );
 		}
@@ -82,7 +95,7 @@ function smena_dash_aktivna() {
 	if ( $uloga && smena_current_profile_id() && ! is_admin() ) {
 		$slug = smena_dash_slug();
 		foreach ( smena_dash_tabovi( $uloga ) as $s => $tab ) {
-			if ( $slug === $s || in_array( $slug, isset( $tab['pod'] ) ? $tab['pod'] : array(), true ) ) {
+			if ( empty( $tab['veza'] ) && ( $slug === $s || in_array( $slug, isset( $tab['pod'] ) ? $tab['pod'] : array(), true ) ) ) {
 				$da = true;
 			}
 		}
@@ -96,7 +109,7 @@ function smena_dash_aktivna() {
 function smena_dash_aktivni_tab( $uloga ) {
 	$slug = smena_dash_slug();
 	foreach ( smena_dash_tabovi( $uloga ) as $s => $tab ) {
-		if ( $slug === $s || in_array( $slug, isset( $tab['pod'] ) ? $tab['pod'] : array(), true ) ) {
+		if ( empty( $tab['veza'] ) && ( $slug === $s || in_array( $slug, isset( $tab['pod'] ) ? $tab['pod'] : array(), true ) ) ) {
 			return $s;
 		}
 	}

@@ -1,9 +1,13 @@
 <?php
 /**
- * Shortcode-ovi – svaki ekran aplikacije je jedan shortcode koji učitava fajl iz /views.
- *
- * Shortcode-ovi se koriste u blok šablonima (templates/*.html, parts/*.html)
- * i u stranicama koje tema kreira pri aktivaciji (vidi smena_app_pages()).
+ * Kratki kodovi (shortcode) – kao WooCommerce stranice: stranica aplikacije u sadržaju ima svoj kratki kod
+ * (npr. /profil/ → [smena_profil]) i vidi se u Stranice → Uredi. Kratki kod učitava fajl ekrana:
+ *  - ekrani/{slug}.php – ekrani naloga (profil, objavi smenu, moje smene, istorija, ocene, pretplata),
+ *  - ekrani MODULA (chat/, cv/, planer/, dashboard/, pomoc/),
+ *  - delovi koji se ubacuju u sadržaj stranice (kontakt forma, najnovije smene).
+ * Prijava i registracija NISU ovde: stranice imaju WooCommerce kratki kod [woocommerce_my_account],
+ * a izgled je u woocommerce/myaccount/form-login.php (zbog dodataka za Google prijavu i sl.).
+ * Javni tipovi sadržaja (oglas, radnik, lokal) imaju svoje šablone u korenu teme (single-oglas.php…).
  *
  * @package fluxioworkpeople
  */
@@ -16,30 +20,20 @@ defined( 'ABSPATH' ) || exit;
 function smena_shortcodes() {
 	// Filter smena_shortcodes: moduli (npr. dashboard/) dodaju svoje ekrane.
 	return apply_filters( 'smena_shortcodes', array(
-		'smena_header'        => 'partials/header',
-		'smena_nav'           => 'partials/nav',
-		'smena_footer'        => 'partials/footer',
-		'smena_404'           => 'partials/404',
-		'smena_kontakt'       => 'partials/kontakt-forma',
-		'smena_najnovije'     => 'partials/najnovije-smene',
-		'smena_pocetna'       => 'pocetna',
-		'smena_berza_poslova' => 'berza-poslova',
-		'smena_berza_radnika' => 'berza-radnika',
-		'smena_berza_lokala'  => 'berza-lokala',
-		'smena_oglas'         => 'oglas',
-		'smena_radnik'        => 'radnik',
-		'smena_poslodavac'    => 'poslodavac',
-		'smena_forma_oglas'   => 'forma-oglas',
-		'smena_moje_smene'    => 'moje-smene',
-		'smena_raspored'      => 'planer/views/raspored', // Modul planer.
-		'smena_istorija'      => 'istorija',
-		'smena_poruke'        => 'chat/views/poruke', // Modul čet.
-		'smena_profil'        => 'profil',
-		'smena_cv'            => 'cv/views/forma', // Modul CV.
-		'smena_ocene'         => 'ocene',
-		'smena_pretplata'     => 'pretplata',
-		'smena_login'         => 'login',
-		'smena_registracija'  => 'registracija',
+		// Delovi koji se ubacuju u sadržaj stranice blokom "smena/ekran" (Početna, Kontakt).
+		'smena_kontakt'   => 'template-parts/kontakt-forma',
+		'smena_najnovije' => 'template-parts/najnovije-smene',
+		// Ekrani naloga – folder ekrani/ (stranica ima kratki kod u sadržaju; prikazuje je page.php).
+		'smena_profil'       => 'ekrani/profil',
+		'smena_objavi_smenu' => 'ekrani/objavi-smenu',
+		'smena_moje_smene'   => 'ekrani/moje-smene',
+		'smena_istorija'     => 'ekrani/istorija',
+		'smena_ocene'        => 'ekrani/ocene',
+		'smena_pretplata'    => 'ekrani/pretplata',
+		// Ekrani modula (stranica ima kratki kod u sadržaju; prikazuje je page.php).
+		'smena_raspored'  => 'planer/views/raspored', // Modul planer.
+		'smena_poruke'    => 'chat/views/poruke', // Modul čet.
+		'smena_cv'        => 'cv/views/forma', // Modul CV.
 	) );
 }
 
@@ -50,15 +44,11 @@ add_action(
 			add_shortcode(
 				$tag,
 				function ( $atts = array() ) use ( $view ) {
-					$is_partial = 0 === strpos( $view, 'partials/' );
-					$html       = smena_view( $view, array( 'atts' => (array) $atts ) );
-					if ( $is_partial ) {
-						return $html;
+					$html = smena_view( $view, array( 'atts' => (array) $atts ) );
+					if ( 0 === strpos( $view, 'template-parts/' ) ) {
+						return $html; // Deo stranice (kontakt forma, najnovije smene) – bez okvira ekrana.
 					}
-					$notice = smena_notice_html();
-					$notice = $notice ? '<div class="smena-container pt-4">' . $notice . '</div>' : '';
-					// Filter smena_ekran_html: npr. okvir kontrolne table (dashboard/) oko ekrana.
-					return apply_filters( 'smena_ekran_html', '<div class="smena-screen">' . $notice . $html . '</div>', $view );
+					return smena_ekran_omot( $html, $view );
 				}
 			);
 		}
@@ -66,11 +56,47 @@ add_action(
 );
 
 /**
- * Dinamički blok "smena/ekran" – isti ekrani kao shortcode-ovi, ali za blok šablone
- * (templates/*.html, parts/*.html). Shortcode blok u šablonima prolazi kroz wpautop
- * i dobija višak <p>/<br>, a dinamički blok se renderuje čist.
+ * Okvir ekrana aplikacije: poruka (smena_notice_html) + <div class="smena-screen"> + filter smena_ekran_html
+ * (npr. bočni meni kontrolne table oko ekrana – dashboard/dashboard.php).
  *
- * Upotreba u šablonu: <!-- wp:smena/ekran {"ekran":"smena_header"} /-->
+ * @param string $html Sadržaj ekrana.
+ * @param string $ekran Naziv ekrana (npr. "oglas", "profil", "chat/views/poruke").
+ */
+function smena_ekran_omot( $html, $ekran = '' ) {
+	// Tipografski navodnici („…”) i atributi slika (loading, srcset) – kao za sadržaj iz editora.
+	$html   = wp_filter_content_tags( wptexturize( $html ), 'template' );
+	$notice = smena_notice_html();
+	$notice = $notice ? '<div class="smena-container pt-4">' . $notice . '</div>' : '';
+	return apply_filters( 'smena_ekran_html', '<div class="smena-screen">' . $notice . $html . '</div>', $ekran );
+}
+
+/**
+ * Upotreba u šablonu (single-oglas.php, archive-oglas.php…):
+ *
+ *   <?php smena_ekran_pocetak(); ?>
+ *       … ceo HTML ekrana …
+ *   <?php smena_ekran_kraj( 'profil' ); ?>
+ *
+ * Sve između se hvata i ispisuje unutar okvira ekrana (smena_ekran_omot).
+ */
+function smena_ekran_pocetak() {
+	ob_start();
+}
+
+/**
+ * Kraj ekrana – vidi smena_ekran_pocetak().
+ *
+ * @param string $ekran Naziv ekrana.
+ */
+function smena_ekran_kraj( $ekran = '' ) {
+	echo smena_ekran_omot( ob_get_clean(), $ekran ); // phpcs:ignore WordPress.Security.EscapeOutput
+}
+
+/**
+ * Dinamički blok "smena/ekran" – isti ekrani kao shortcode-ovi, za sadržaj stranice u blok editoru.
+ * Shortcode blok prolazi kroz wpautop i dobija višak <p>/<br>, a dinamički blok se renderuje čist.
+ *
+ * Upotreba u sadržaju stranice: <!-- wp:smena/ekran {"ekran":"smena_kontakt"} /-->
  */
 add_action(
 	'init',

@@ -86,8 +86,8 @@ U napomenama porudžbine se upisuje novi datum isteka.
 | `inc/pretplata-mesecna.php` | **mesečna pretplata lokala**: 30 + 2 dana, `smena_aktiviraj_pretplatu()`, `smena_pretplata_status()`, prekidač automatske obnove, porudžbina obnove, dnevna provera, imejlovi pretplate |
 | `inc/naplata-woocommerce.php` | sve vezano za WooCommerce; učitava se **samo** ako je plugin aktivan |
 | `inc/forms.php` | `smena_handle_pretplata` (ručni zahtev bez WooCommerce-a), (prekidač automatske obnove je u `inc/pretplata-mesecna.php`) |
-| `views/pretplata.php` | ekran pretplate (stanja: nije aktivna / čeka uplatu / aktivna) + prekidač automatske obnove |
-| `views/profil.php` | link „Moje uplate i računi" i dodavanje oznake |
+| `ekrani/pretplata.php` (`[smena_pretplata]`) | ekran pretplate (stanja: nije aktivna / čeka uplatu / aktivna) + prekidač automatske obnove |
+| `ekrani/profil.php` (`[smena_profil]`) | link „Moje uplate i računi" i dodavanje oznake |
 
 ### Funkcije u `inc/naplata-woocommerce.php`
 

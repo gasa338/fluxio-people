@@ -12,12 +12,13 @@
  *
  * Tema samo DOPUNJUJE tok kroz zvanične kuke:
  *   - uloga (radnik/poslodavac) i ime          → woocommerce_new_customer_data
- *   - obavezna polja (ime, uslovi, lozinka 8+) → woocommerce_process_registration_errors
+ *   - obavezna polja (ime, uslovi, lozinka 8+, ponovljena lozinka) → woocommerce_process_registration_errors
  *   - profil radnika/lokala posle registracije → woocommerce_created_customer (+ akcija smena_registrovan)
  *   - kuda posle prijave/registracije          → woocommerce_login_redirect / woocommerce_registration_redirect
  *   - poruke na srpskom                        → gettext_woocommerce / gettext_default
  *
- * Izgled formi: views/login.php, views/registracija.php i woocommerce/myaccount/*.php (prepisani WC šabloni).
+ * Stranice /prijava/ i /registracija/ imaju WooCommerce kratki kod [woocommerce_my_account]; izgled obe forme je u
+ * woocommerce/myaccount/form-login.php (prepisan WC šablon), pa se dodaci za Google prijavu kače bez izmena.
  *
  * @package fluxioworkpeople
  */
@@ -86,6 +87,14 @@ add_filter(
 		}
 		if ( 'no' === get_option( 'woocommerce_registration_generate_password' ) && strlen( (string) $password ) < 8 ) {
 			$greske->add( 'smena_lozinka', 'Lozinka mora imati najmanje 8 znakova.' );
+		}
+		// Potvrda lozinke (polje „Ponovi lozinku“ – woocommerce/myaccount/form-login.php).
+		if ( 'no' === get_option( 'woocommerce_registration_generate_password' ) ) {
+			// Bez wp_unslash: WooCommerce i $password daje u istom (neočišćenom) obliku, pa se porede isto.
+			$ponovljena = isset( $_POST['smena_lozinka2'] ) ? (string) $_POST['smena_lozinka2'] : ''; // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+			if ( (string) $password !== $ponovljena ) {
+				$greske->add( 'smena_lozinka2', 'Lozinke se ne poklapaju. Upiši istu lozinku u oba polja.' );
+			}
 		}
 		if ( empty( $_POST['smena_uslovi'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			$greske->add( 'smena_uslovi', 'Potrebno je da prihvatiš Uslove korišćenja i Politiku privatnosti.' );
@@ -203,7 +212,8 @@ add_action(
 		}
 
 		// "Moj nalog" (bez endpointa) za gosta = naša stranica za prijavu. Zaboravljena lozinka ostaje na WooCommerce-u.
-		if ( function_exists( 'is_account_page' ) && is_account_page() && ! is_wc_endpoint_url() && 'GET' === $_SERVER['REQUEST_METHOD'] ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		// Samo stranica "Moj nalog" – /prijava/ i /registracija/ takođe imaju [woocommerce_my_account] (is_account_page() je i tamo tačno).
+		if ( function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'myaccount' ) > 0 && is_page( wc_get_page_id( 'myaccount' ) ) && ! is_wc_endpoint_url() && 'GET' === $_SERVER['REQUEST_METHOD'] ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 			$nova_lozinka = ! empty( $_GET['password-reset'] ); // phpcs:ignore WordPress.Security.NonceVerification -- WooCommerce šalje ovde posle promene lozinke.
 			if ( $nova_lozinka && function_exists( 'wc_clear_notices' ) ) {
 				wc_clear_notices(); // Poruku prikazujemo na prijavi, na srpskom.

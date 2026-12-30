@@ -142,21 +142,46 @@ function smena_pravno_admin() {
 			<?php submit_button( 'Sačuvaj' ); ?>
 		</form>
 
-		<h2>Zakonske stranice</h2>
-		<p>Tekst menjaš kao svaku stranicu (Stranice → Uredi). Stranice su napravljene po srpskim propisima; pre objave ih pročita pravnik.</p>
+		<h2 id="zakonske-stranice">Zakonske stranice</h2>
+		<?php if ( isset( $_GET['napravljeno'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+			<div class="notice notice-success is-dismissible"><p>Stranice koje su nedostajale su napravljene.</p></div>
+		<?php endif; ?>
+		<p>Svaka zakonska stranica je obična WordPress stranica sa punim tekstom: klikni <strong>Uredi tekst</strong> i menjaj je u blok editoru, kao bilo koju stranicu (vide se i u Stranice → Sve stranice). Podaci firme u tekstu (kratki kodovi <code>[smena_firma …]</code>) menjaju se gore, na jednom mestu. Pre objave tekstove neka pročita pravnik.</p>
 		<table class="widefat striped" style="max-width:900px">
-			<thead><tr><th>Stranica</th><th>Adresa</th><th>Stanje</th></tr></thead>
+			<thead><tr><th>Stranica</th><th>Adresa</th><th>Stanje</th><th>Poslednja izmena</th><th></th></tr></thead>
 			<tbody>
+				<?php $smena_nedostaje = false; ?>
 				<?php foreach ( smena_pravne_stranice() as $slug => $info ) : ?>
-					<?php $strana = get_page_by_path( $slug ); ?>
+					<?php
+					$strana = get_page_by_path( $slug );
+					if ( ! $strana ) {
+						$smena_nedostaje = true;
+					}
+					$stanja = array( 'publish' => 'objavljena', 'draft' => 'nacrt', 'private' => 'privatna', 'trash' => 'u otpadu', 'pending' => 'čeka pregled' );
+					?>
 					<tr>
-						<td><?php echo $strana ? '<a href="' . esc_url( get_edit_post_link( $strana->ID ) ) . '">' . esc_html( $info[0] ) . '</a>' : esc_html( $info[0] ); ?></td>
-						<td><?php echo $strana ? '<a href="' . esc_url( get_permalink( $strana ) ) . '" target="_blank">/' . esc_html( $slug ) . '/</a>' : '—'; ?></td>
-						<td><?php echo $strana ? esc_html( 'publish' === $strana->post_status ? 'objavljena' : $strana->post_status ) : 'ne postoji'; ?></td>
+						<td><strong><?php echo esc_html( $info[0] ); ?></strong></td>
+						<td><?php echo $strana ? '/' . esc_html( $slug ) . '/' : '—'; ?></td>
+						<td><?php echo $strana ? esc_html( isset( $stanja[ $strana->post_status ] ) ? $stanja[ $strana->post_status ] : $strana->post_status ) : '<span style="color:#b32d2e">ne postoji</span>'; ?></td>
+						<td><?php echo $strana ? esc_html( get_the_modified_date( 'j. n. Y. H:i', $strana ) ) : '—'; ?></td>
+						<td>
+							<?php if ( $strana ) : ?>
+								<a class="button button-primary" href="<?php echo esc_url( get_edit_post_link( $strana->ID ) ); ?>">Uredi tekst</a>
+								<a class="button" href="<?php echo esc_url( get_permalink( $strana ) ); ?>" target="_blank" rel="noopener">Pogledaj</a>
+							<?php endif; ?>
+						</td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
 		</table>
+		<?php if ( $smena_nedostaje ) : ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:12px">
+				<input type="hidden" name="action" value="smena_pravne_napravi">
+				<?php wp_nonce_field( 'smena_pravne_napravi' ); ?>
+				<?php submit_button( 'Napravi stranice koje nedostaju', 'secondary', 'submit', false ); ?>
+				<span class="description">Prave se iz gotovog teksta (patterns/smena-{adresa}.php). Postojeće stranice se ne menjaju.</span>
+			</form>
+		<?php endif; ?>
 		<?php if ( function_exists( 'smena_promo_mejl_admin_kutija' ) ) : ?>
 			<?php smena_promo_mejl_admin_kutija(); ?>
 		<?php endif; ?>
@@ -182,6 +207,22 @@ add_action(
 		}
 		update_option( 'smena_pravni_podaci', $podaci, false );
 		wp_safe_redirect( admin_url( 'admin.php?page=smena-pravno&sacuvano=1' ) );
+		exit;
+	}
+);
+
+/**
+ * Dugme „Napravi stranice koje nedostaju“ (npr. ako je neka zakonska stranica trajno obrisana).
+ */
+add_action(
+	'admin_post_smena_pravne_napravi',
+	function () {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'Nemaš pristup.' );
+		}
+		check_admin_referer( 'smena_pravne_napravi' );
+		smena_napravi_pravne_stranice();
+		wp_safe_redirect( admin_url( 'admin.php?page=smena-pravno&napravljeno=1#zakonske-stranice' ) );
 		exit;
 	}
 );

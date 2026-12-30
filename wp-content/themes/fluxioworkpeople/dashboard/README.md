@@ -15,16 +15,14 @@ Folder `dashboard/`. Učitava se iz `functions.php` (`require_once SMENA_DIR . '
 
 ## Tabovi
 
-**Poslodavac:** Kontrolna tabla · Moj profil · Moji oglasi · Poruke · Objavi oglas · Sačuvani radnici · Pretplata · Podešavanja naloga · Obriši nalog
+Bočni meni, odozgo nadole: ime i **popunjenost profila** (na vrhu, sa „Dopuni profil →“), zatim sve stranice naloga – **sve iz „Brze veze“ je i u meniju** – pa Pomoć i Odjavi se. **Obriši nalog** je izdvojen skroz na dnu, ispod linije, manjim slovima.
 
-**Radnik:** Kontrolna tabla · Moj profil · CV · Poruke · Obaveštenja o poslovima · Sačuvani oglasi · Podešavanja naloga · Obriši nalog
+**Poslodavac:** Kontrolna tabla · Moj profil · Moji oglasi · Poruke · Objavi oglas · Šabloni · Pronađi radnike · Sačuvani radnici · Istorija i podaci · Ocene i pouzdanost · Pretplata · Podešavanja naloga · (dno) Obriši nalog
 
-Postojeći ekrani koji nisu tab u meniju **ostaju** i otvaraju se iz Kontrolne table („Brze veze"); u meniju je tada označen roditeljski tab (`'pod'`):
+**Radnik:** Kontrolna tabla · Moj profil · CV · Prijave i pozivi · Moj raspored · Poruke · Obaveštenja o poslovima · Sačuvani oglasi · Istorija i podaci · Ocene i pouzdanost · Paketi · Podešavanja naloga · (dno) Obriši nalog
 
-| Uloga | Podstranice „Kontrolne table" |
-|---|---|
-| Radnik | Prijave i pozivi (`moje-smene`), Moj raspored, Istorija, Ocene, Paketi (`pretplata`) |
-| Poslodavac | Istorija, Ocene |
+- `'veza' => true` – stavka je samo link (npr. „Pronađi radnike“ → berza radnika): ta strana nije stranica kontrolne table (nema bočni meni, nije zaštićena ni `noindex`).
+- `'pod' => [ … ]` – stranice koje nisu u meniju, a pripadaju tabu (u meniju se tada označi taj tab). Trenutno se ne koristi.
 
 Promena naziva ili redosleda: `smena_dash_tabovi()` u `inc/tabovi.php` (ili filter `smena_dash_tabovi`). Nov tab = nova stranica + red u nizu.
 

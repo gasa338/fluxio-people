@@ -40,9 +40,15 @@ tema/
     meta-polja.php         – register_meta() + admin stranica "Meta polja"
     uvoz.php               – uvoz CSV/JSON (taksonomije → profili → ostalo)
     helpers.php            – kratke pomoćne funkcije (liste izbora čitaju iz taksonomija)
-  templates/               – šabloni po hijerarhiji (single-*, archive-*, taxonomy-*)
-  parts/                   – header, footer
-  views/                   – PHP ekrani koje šabloni prikazuju
+  header.php, footer.php   – zaglavlje i podnožje (klasična PHP tema)
+  index.php, page.php, single.php, front-page.php, 404.php
+  single-{cpt}.php         – jedan fajl po CPT-u, ceo HTML + PHP ekrana je u njemu
+  archive-{cpt}.php        – lista tog CPT-a
+  taxonomy-{tax}.php       – stranica pojma (obično samo učita archive-{cpt}.php)
+  ekrani/{slug}.php        – ekrani naloga kao kratki kodovi; stranica ima [prj_{slug}] u sadržaju (kao WooCommerce)
+  page-templates/          – šabloni koje urednik bira za stranicu („Template Name:“)
+  template-parts/          – SAMO delovi koji se koriste na 2+ mesta (get_template_part)
+  modul/                   – veći moduli u svom folderu (modul.php, inc/, views/, README.md)
   docs/
     DNEVNIK-RADA.md        – unos posle svakog zadatka
     BAZA-PODATAKA.md       – šta je gde u bazi
@@ -215,30 +221,41 @@ U podacima se čuva **slug**. Naziv pojma administrator menja slobodno; slug se 
 
 ---
 
-## 6. Šabloni po WordPress hijerarhiji
+## 6. Šabloni po WordPress hijerarhiji (klasična PHP tema)
 
-Svaki javni CPT i svaka javna taksonomija ima svoj šablon u `templates/` (blok tema):
+Tema je **klasična** (bez `templates/*.html` i `parts/*.html`). Svaki javni CPT i svaka javna taksonomija ima svoj PHP šablon u korenu teme:
 
 | Šablon | Kada se koristi |
 |---|---|
-| `single-oglas.html` | jedan oglas |
-| `archive-oglas.html` | lista oglasa (`/berza-poslova/`) |
-| `taxonomy-zanimanje.html` | `/zanimanje/konobar/` – oglasi za to zanimanje |
-| `taxonomy-tip_lokala.html` | `/tip-lokala/restoran/` – lokali tog tipa |
+| `single-oglas.php` | jedan oglas |
+| `archive-oglas.php` | lista oglasa (`/berza-poslova/`) |
+| `taxonomy-zanimanje.php` | `/zanimanje/konobar/` – oglasi za to zanimanje |
+| `taxonomy-tip_lokala.php` | `/tip-lokala/restoran/` – lokali tog tipa |
 
-Šablon je tanak – header, ekran, footer:
+Pravila:
 
-```html
-<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
-<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
-<main class="wp-block-group">
-	<!-- wp:prj/ekran {"ekran":"prj_berza_poslova"} /-->
+- **Ceo HTML ekrana je u šablonu** (sa PHP-om koji ga puni). Pomoćne funkcije (upiti, provere, formatiranje) ostaju u `inc/`.
+- Deo koji se koristi samo na jednom mestu piše se direktno u šablonu. Tek kad se isti deo javlja na **2+ mesta**, ide u `template-parts/` i učitava se sa `get_template_part( 'template-parts/x', null, $args )`; u delu: `$x = $args['x'] ?? null;`.
+- Promenljive u šablonima imaju prefiks projekta (`$prj_…`) – šabloni dele globalni opseg.
+- **Ekrani naloga** (prijava, registracija, profil…) nisu `page-{slug}.php`, nego **kratki kodovi** kao kod WooCommerce-a: stranica `/prijava/` u sadržaju ima `[prj_prijava]`, a kratki kod učitava `ekrani/prijava.php` (ceo HTML ekrana). Tako u Stranice → Uredi stranica nije prazna i vidi se šta je na njoj. Kratki kod se upisuje pri aktivaciji teme (i jednokratno u postojeće prazne stranice).
+- **Prijava i registracija** idu kroz WooCommerce kratki kod `[woocommerce_my_account]` i prepisan šablon `woocommerce/myaccount/form-login.php` (sa svim WooCommerce kukama) – samo tako se dodaci za Google / Facebook prijavu povežu bez dorade. Pažnja: `is_account_page()` je tada tačno i na tim stranama (preusmeravanja „Moj nalog“ vezati za ID stranice), a WooCommerce CSS (van slojeva) dodaje okvir formama i `.woocommerce-page img { height: auto }` – poništiti van `@layer`.
+
+```php
+<?php
+get_header();
+$prj_oglas = get_queried_object();
+?>
+<main id="sadrzaj" class="prj-main">
+	<h1><?php echo esc_html( get_the_title( $prj_oglas ) ); ?></h1>
+	<?php get_template_part( 'template-parts/podeli', null, array( 'url' => get_permalink( $prj_oglas ) ) ); ?>
 </main>
-<!-- /wp:group -->
-<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
+<?php
+get_footer();
 ```
 
-Stranica pojma koristi **isti ekran** kao arhiva; pojam sa stranice postaje podrazumevani filter (`is_tax( 'zanimanje' ) ? array( get_queried_object()->slug ) : array()`), a naslov se podesi filterom `document_title_parts` („Poslovi: Konobar“).
+Stranica pojma koristi **isti šablon** kao arhiva (`taxonomy-zanimanje.php` = `get_template_part( 'archive-oglas' );`); pojam sa stranice postaje podrazumevani filter (`is_tax( 'zanimanje' ) ? array( get_queried_object()->slug ) : array()`), a naslov se podesi filterom `document_title_parts` („Poslovi: Konobar“).
+
+**SEO** radi SEO dodatak (Yoast, Rank Math). Tema dodaje samo ono što dodatak ne zna: `noindex` za privatne ekrane i JobPosting (vidi Tezgarenje `inc/pretrazivaci.php`).
 
 ---
 
@@ -329,7 +346,7 @@ Pre predaje:
 | Korisnik preko forme ubaci nepostojeću vrednost i napravi nov pojam | upisivati samo slugove koji već postoje (`get_term_by( 'slug', … )`) |
 | `flush_rewrite_rules()` na svakom učitavanju usporava sajt | samo u jednokratnoj migraciji |
 | Stara STRANICA i nova arhiva imaju istu adresu | stranica u nacrt (ne brisati), pa `flush_rewrite_rules` |
-| Naslovna kao poseban ekran (prijavljeni dobijaju listu) – ne može da se uređuje | naslovna = obična stranica (Podešavanja → Čitanje), `front-page.html` sa blokom „Sadržaj stranice" |
+| Naslovna kao poseban ekran (prijavljeni dobijaju listu) – ne može da se uređuje | naslovna = obična stranica (Podešavanja → Čitanje), `front-page.php` prikazuje sadržaj stranice (`the_content()`) |
 | Meni delom u kodu, delom u Izgled → Meniji | ceo meni iz Izgled → Meniji, dva nivoa (podstavke = padajući meni), ikonica preko CSS klase stavke |
 | SVG otpremljen kroz Safe SVG izgubi senke i delove crteža | u SVG-u ne koristiti `<filter>`/`feDropShadow`; senka = providan oblik |
 | Slike u sadržaju sa apsolutnom adresom puknu posle selidbe na domen | relativne adrese (`wp_make_link_relative`) i prilozi iz Medijateke sa ID-jem |
@@ -344,5 +361,6 @@ Pre predaje:
 - `inc/cpt-radnik.php`, `inc/cpt-oglas.php`, `inc/cpt-poslodavac.php` – CPT i upiti lista (`tax_query`)
 - `inc/meta-polja.php` – `register_meta` i admin stranica
 - `inc/uvoz.php` + `docs/primeri-uvoza/` – uvoz sa taksonomijama
-- `templates/single-*.html`, `archive-*.html`, `taxonomy-*.html`
+- `single-*.php`, `archive-*.php`, `taxonomy-*.php`, `ekrani/` (kratki kodovi), `template-parts/`
+- `inc/pretrazivaci.php` – noindex i JobPosting uz SEO dodatak
 - `docs/BAZA-PODATAKA.md` – opis baze; `docs/DNEVNIK-RADA.md` Unosi 28–29 – tok prelaza

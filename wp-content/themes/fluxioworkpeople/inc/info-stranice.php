@@ -6,7 +6,7 @@
  *    i "smena_futer" (podnožje). Uređuju se u Izgled → Meniji.
  *  - Stranice: Početna (landing za goste), Kako funkcioniše, Za radnike, Za poslodavce,
  *    O nama, Česta pitanja, Kontakt. Sadržaj dolazi iz šablona u /patterns (smena-*.php),
- *    a stranica koristi šablon "Informativna stranica (SEO)" (templates/page-info.html).
+ *    a stranica koristi šablon "Informativna stranica (SEO)" (page-templates/info.php).
  *
  * Dokumentacija: docs/STRANICE-I-SEO.md
  *
@@ -223,7 +223,7 @@ function smena_napravi_info_stranice() {
 				'post_title'    => $info[0],
 				'post_excerpt'  => $info[2],
 				'post_content'  => smena_pattern_sadrzaj( $info[1] ),
-				'page_template' => 'page-info',
+				'page_template' => 'page-templates/info.php',
 			)
 		);
 	}
@@ -357,7 +357,7 @@ add_action(
 /* -------------------------------------------------------------------------
  * Naslovna strana = obična WordPress stranica (Podešavanja → Čitanje → "Statična stranica")
  *
- * Šablon templates/front-page.html prikazuje sadržaj te stranice (blok "Sadržaj"), pa se naslovna
+ * Šablon front-page.php prikazuje sadržaj te stranice, pa se naslovna
  * uređuje u blok editoru kao svaka druga stranica. Isto vidi svaki posetilac (gost, radnik, poslodavac, Google).
  * ---------------------------------------------------------------------- */
 
@@ -440,18 +440,6 @@ add_action(
 		}
 	}
 );
-
-/**
- * Sadržaj naslovne stranice (za stari ekran [smena_pocetna]; ili šablon ako stranica ne postoji).
- */
-function smena_landing_html() {
-	$strana  = get_post( smena_pocetna_id() );
-	$sadrzaj = ( $strana && 'publish' === $strana->post_status ) ? $strana->post_content : smena_pattern_sadrzaj( 'pocetna' );
-	if ( false !== strpos( $sadrzaj, 'smena_pocetna' ) ) {
-		$sadrzaj = smena_pattern_sadrzaj( 'pocetna' ); // Stranica koja prikazuje samu sebe bi išla u beskonačnu petlju.
-	}
-	return do_blocks( $sadrzaj );
-}
 
 /* -------------------------------------------------------------------------
  * Pomoćnici za šablone (patterns/smena-*.php)

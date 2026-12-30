@@ -69,7 +69,7 @@ add_filter(
 // Ekrani kontrolne table su samo za prijavljene i ne indeksiraju se.
 // Izuzetak: Pretplata je i javni cenovnik (gost je vidi, Google je indeksira) – u kontrolnoj tabli je samo tab.
 add_filter( 'smena_zasticene_stranice', fn( $s ) => array_merge( $s, array_diff( smena_dash_stranice(), smena_dash_javne_stranice() ) ) );
-add_filter( 'smena_seo_noindex_stranice', fn( $s ) => array_merge( $s, array_diff( smena_dash_stranice(), smena_dash_javne_stranice() ) ) );
+add_filter( 'smena_noindex_stranice', fn( $s ) => array_merge( $s, array_diff( smena_dash_stranice(), smena_dash_javne_stranice() ) ) );
 
 /**
  * Stranice iz menija kontrolne table koje su ujedno javne.
